@@ -60,7 +60,7 @@
       <span class="side-arrow">▶</span>
       <a href="problems.html" class="side-title ">全部题目</a>
     </span>
-    <span class="side-count">22</span>
+    <span class="side-count">26</span>
   </summary>
   <div class="side-body">
     <a href="problems.html" class="">题目总览</a>
@@ -90,8 +90,14 @@
     <a href="problems/irregular-gather-prefetch.html" class=""><span class="num">12</span>不规则聚集：为随机访问提前预取</a>
     <div class="side-subhead">ROB 与乱序执行</div>
     <a href="problems/bottleneck-triage.html" class=""><span class="num">05</span>瓶颈会诊：一次修好三个问题</a>
+    <a href="problems/single-bottleneck-rob.html" class=""><span class="num">25</span>ROB：单瓶颈前置分析</a>
+    <div class="side-subhead">前端与指令缓存</div>
+    <a href="problems/loop-unroll-uop-cache.html" class=""><span class="num">23</span>前端：循环展开与微指令缓存</a>
     <div class="side-subhead">TLB 与地址转换</div>
     <a href="problems/gather-reorder-cache-clustering.html" class=""><span class="num">19</span>聚集重排：按页聚簇访问</a>
+    <a href="problems/huge-page-benefit.html" class=""><span class="num">26</span>TLB：大页（Huge Pages）的收益判定</a>
+    <div class="side-subhead">SIMD 与向量化</div>
+    <a href="problems/gather-efficiency-threshold.html" class=""><span class="num">24</span>SIMD：向量收集（Gather）的效率阈值</a>
   </div>
 </details>
 <details class="side-group" name="side-tab">
@@ -100,18 +106,20 @@
       <span class="side-arrow">▶</span>
       <a href="reading.html" class="side-title ">扩展阅读</a>
     </span>
-    <span class="side-count">9</span>
+    <span class="side-count">13</span>
   </summary>
   <div class="side-body">
     <a href="reading.html" class="">文章总览</a>
     <div class="side-subhead">分支预测</div>
     <a href="reading/branch-prediction-guide.html" class="" title="分支预测完全指南：从一次数据重排优化说起">分支预测完全指南：从一次数据重排优化说起</a>
     <a href="reading/compiler-branch-optimization.html" class="" title="编译器如何自动优化分支预测">编译器如何自动优化分支预测</a>
+    <a href="reading/speculative-execution-security-cost.html" class="" title="推测执行的安全代价完全指南：从一次 MariaDB 掉 54% 到 Zen 5 的免费缓解">推测执行的安全代价完全指南：从一次 MariaDB 掉 54% 到 Zen 5 的免费缓解</a>
     <div class="side-subhead">缓存层次</div>
     <a href="reading/cache-hierarchy-complete-guide.html" class="" title="缓存层次完全指南：从一次矩阵乘法分块说起">缓存层次完全指南：从一次矩阵乘法分块说起</a>
     <div class="side-subhead">ILP 与流水线</div>
     <a href="reading/ilp-and-pipeline-complete-guide.html" class="" title="ILP 与流水线完全指南：从八累加器点积说起">ILP 与流水线完全指南：从八累加器点积说起</a>
     <div class="side-subhead">内存层次与延迟隐藏</div>
+    <a href="reading/interconnect-topology-numa.html" class="" title="跨 CCD/跨 socket 的互连拓扑 (Cross-CCD/socket Interconnect Topology)">跨 CCD/跨 socket 的互连拓扑 (Cross-CCD/socket Interconnect Topology)</a>
     <a href="reading/memory-hierarchy-latency-hiding.html" class="" title="内存层次与延迟隐藏：从指针追逐说起">内存层次与延迟隐藏：从指针追逐说起</a>
     <div class="side-subhead">ROB 与乱序执行</div>
     <a href="reading/rob-out-of-order-complete-guide.html" class="" title="ROB 与乱序执行完全指南：一次瓶颈会诊的完整拆解">ROB 与乱序执行完全指南：一次瓶颈会诊的完整拆解</a>
@@ -120,16 +128,19 @@
     <div class="side-subhead">TLB 与地址转换</div>
     <a href="reading/tlb-address-translation-guide.html" class="" title="TLB 与地址转换：从一次聚集重排说起">TLB 与地址转换：从一次聚集重排说起</a>
     <div class="side-subhead">SIMD 与向量化</div>
+    <a href="reading/power-and-frequency-management.html" class="" title="功耗与频率管理：性能的无形缰绳">功耗与频率管理：性能的无形缰绳</a>
     <a href="reading/simd-vectorization-complete-guide.html" class="" title="SIMD 与向量化完全指南：从 SAXPY 到 AVX10 与矩阵扩展">SIMD 与向量化完全指南：从 SAXPY 到 AVX10 与矩阵扩展</a>
+    <div class="side-subhead">其他文章</div>
+    <a href="reading/memory-order-and-lock-free.html" class="" title=""内存序与无锁编程：从缓存一致性到硬件底层"">"内存序与无锁编程：从缓存一致性到硬件底层"</a>
   </div>
 </details></nav>
   <main>
 <h1>知识模块</h1>
 <p class="lead">每个模块讲解一个 CPU 微架构主题：它是什么、为什么会成为瓶颈、怎么修、该看哪些计数器。</p>
-<div class="grid g2"><a class="card" href="modules/branch.html"><span class="badge mod" style="background:#a78bfa">BP</span> <h3>分支预测 <span class="sub">Branch Prediction</span></h3><p>让 CPU 提前猜中程序的下一步。</p><p class="sub" style="margin-top:8px">4 道题目 · 3 节讲解 · 3 个关键指标</p></a><a class="card" href="modules/cache.html"><span class="badge mod" style="background:#5b9cf6">L1</span> <h3>缓存层次 <span class="sub">Cache Hierarchy</span></h3><p>在数据被用到之前，先把它搬到近处。</p><p class="sub" style="margin-top:8px">7 道题目 · 3 节讲解 · 4 个关键指标</p></a><a class="card" href="modules/ilp.html"><span class="badge mod" style="background:#00b8a3">IPC</span> <h3>ILP 与流水线 <span class="sub">IPC &amp; Instruction-Level Parallelism</span></h3><p>一个时钟周期内做不止一件事。</p><p class="sub" style="margin-top:8px">6 道题目 · 3 节讲解 · 3 个关键指标</p></a><a class="card" href="modules/memory.html"><span class="badge mod" style="background:#ffa116">LLC</span> <h3>内存层次与延迟隐藏 <span class="sub">Memory Hierarchy &amp; Latency Hiding</span></h3><p>容忍 CPU 与内存之间的速度鸿沟。</p><p class="sub" style="margin-top:8px">3 道题目 · 3 节讲解 · 3 个关键指标</p></a><a class="card" href="modules/rob.html"><span class="badge mod" style="background:#2dd4bf">ROB</span> <h3>ROB 与乱序执行 <span class="sub">ROB &amp; Out-of-Order Execution</span></h3><p>CPU 如何在飞行中管理数百条指令。</p><p class="sub" style="margin-top:8px">1 道题目 · 3 节讲解 · 3 个关键指标</p></a><a class="card" href="modules/frontend.html"><span class="badge mod" style="background:#ef4743">FE</span> <h3>前端与指令缓存 <span class="sub">Frontend &amp; Instruction Cache</span></h3><p>保证下一条指令永远已经在路上。</p><p class="sub" style="margin-top:8px">0 道题目 · 3 节讲解 · 3 个关键指标</p></a><a class="card" href="modules/tlb.html"><span class="badge mod" style="background:#2dd4bf">TLB</span> <h3>TLB 与地址转换 <span class="sub">TLB &amp; Address Translation</span></h3><p>每一次访存背后都藏着的一层缓存。</p><p class="sub" style="margin-top:8px">1 道题目 · 3 节讲解 · 3 个关键指标</p></a><a class="card" href="modules/simd.html"><span class="badge mod" style="background:#00b8a3">SIMD</span> <h3>SIMD 与向量化 <span class="sub">SIMD &amp; Vectorization</span></h3><p>一条指令，同时处理多个数据。</p><p class="sub" style="margin-top:8px">0 道题目 · 3 节讲解 · 3 个关键指标</p></a></div>
+<div class="grid g2"><a class="card" href="modules/branch.html"><span class="badge mod" style="background:#a78bfa">BP</span> <h3>分支预测 <span class="sub">Branch Prediction</span></h3><p>让 CPU 提前猜中程序的下一步。</p><p class="sub" style="margin-top:8px">4 道题目 · 3 节讲解 · 3 个关键指标</p></a><a class="card" href="modules/cache.html"><span class="badge mod" style="background:#5b9cf6">L1</span> <h3>缓存层次 <span class="sub">Cache Hierarchy</span></h3><p>在数据被用到之前，先把它搬到近处。</p><p class="sub" style="margin-top:8px">7 道题目 · 3 节讲解 · 4 个关键指标</p></a><a class="card" href="modules/ilp.html"><span class="badge mod" style="background:#00b8a3">IPC</span> <h3>ILP 与流水线 <span class="sub">IPC &amp; Instruction-Level Parallelism</span></h3><p>一个时钟周期内做不止一件事。</p><p class="sub" style="margin-top:8px">6 道题目 · 3 节讲解 · 3 个关键指标</p></a><a class="card" href="modules/memory.html"><span class="badge mod" style="background:#ffa116">LLC</span> <h3>内存层次与延迟隐藏 <span class="sub">Memory Hierarchy &amp; Latency Hiding</span></h3><p>容忍 CPU 与内存之间的速度鸿沟。</p><p class="sub" style="margin-top:8px">3 道题目 · 3 节讲解 · 3 个关键指标</p></a><a class="card" href="modules/rob.html"><span class="badge mod" style="background:#2dd4bf">ROB</span> <h3>ROB 与乱序执行 <span class="sub">ROB &amp; Out-of-Order Execution</span></h3><p>CPU 如何在飞行中管理数百条指令。</p><p class="sub" style="margin-top:8px">2 道题目 · 3 节讲解 · 3 个关键指标</p></a><a class="card" href="modules/frontend.html"><span class="badge mod" style="background:#ef4743">FE</span> <h3>前端与指令缓存 <span class="sub">Frontend &amp; Instruction Cache</span></h3><p>保证下一条指令永远已经在路上。</p><p class="sub" style="margin-top:8px">1 道题目 · 3 节讲解 · 3 个关键指标</p></a><a class="card" href="modules/tlb.html"><span class="badge mod" style="background:#2dd4bf">TLB</span> <h3>TLB 与地址转换 <span class="sub">TLB &amp; Address Translation</span></h3><p>每一次访存背后都藏着的一层缓存。</p><p class="sub" style="margin-top:8px">2 道题目 · 3 节讲解 · 3 个关键指标</p></a><a class="card" href="modules/simd.html"><span class="badge mod" style="background:#00b8a3">SIMD</span> <h3>SIMD 与向量化 <span class="sub">SIMD &amp; Vectorization</span></h3><p>一条指令，同时处理多个数据。</p><p class="sub" style="margin-top:8px">1 道题目 · 3 节讲解 · 3 个关键指标</p></a></div>
 <h2 id="map">模块与题目的对应关系</h2>
 <table><thead><tr><th style="width:130px">模块</th><th>相关题目</th></tr></thead><tbody>
-<tr><td><a href="modules/branch.html">分支预测</a></td><td><a href="problems/stable-partition-branches.html">稳定划分：让分支变得可预测</a>、<a href="problems/branchless-score-window.html">区间计分：用无符号技巧消除分支</a>、<a href="problems/masked-saxpy-branchless.html">掩码 SAXPY：去分支换取吞吐</a>、<a href="problems/lookup-table-grade-bands.html">等级分档：用查表替代嵌套分支</a></td></tr><tr><td><a href="modules/cache.html">缓存层次</a></td><td><a href="problems/matrix-multiply-tiling.html">矩阵乘法：分块与转置</a>、<a href="problems/particle-struct-repacking.html">粒子结构体：AoS 转 SoA</a>、<a href="problems/image-blur-tiling.html">图像模糊：让工作集留在缓存里</a>、<a href="problems/ece-jacobi-stencil-lab.html">Jacobi 五点 stencil：二维分块</a>、<a href="problems/3d-loop-interchange.html">三维数组：修正循环顺序</a>、<a href="problems/row-major-cache-locality.html">二维网格求和：修正列优先遍历</a>、<a href="problems/binary-search-eytzinger.html">二分查找：Eytzinger 布局 + 预取</a></td></tr><tr><td><a href="modules/ilp.html">ILP 与流水线</a></td><td><a href="problems/reduction-tree-ilp.html">规约树：打断依赖链</a>、<a href="problems/bitset-popcount-throughput.html">位图统计：用 popcount 硬件替代逐位扫描</a>、<a href="problems/streaming-square-sum.html">流式平方和：多累加器提升 ILP</a>、<a href="problems/dot-product-eight-accumulators.html">点积：八个累加器</a>、<a href="problems/saxpy-auto-vectorize.html">SAXPY：解锁自动向量化</a>、<a href="problems/histogram-dependency-chains.html">直方图：打断写依赖链</a></td></tr><tr><td><a href="modules/memory.html">内存层次与延迟隐藏</a></td><td><a href="problems/interleaved-pointer-chasing.html">指针追逐：恢复内存级并行</a>、<a href="problems/strided-sum-prefetch.html">跨步求和：用预取隐藏延迟</a>、<a href="problems/irregular-gather-prefetch.html">不规则聚集：为随机访问提前预取</a></td></tr><tr><td><a href="modules/rob.html">ROB 与乱序执行</a></td><td><a href="problems/bottleneck-triage.html">瓶颈会诊：一次修好三个问题</a></td></tr><tr><td><a href="modules/frontend.html">前端与指令缓存</a></td><td><a href="problems/bottleneck-triage.html">瓶颈会诊：一次修好三个问题</a>、<a href="problems/lookup-table-grade-bands.html">等级分档：用查表替代嵌套分支</a></td></tr><tr><td><a href="modules/tlb.html">TLB 与地址转换</a></td><td><a href="problems/gather-reorder-cache-clustering.html">聚集重排：按页聚簇访问</a>、<a href="problems/irregular-gather-prefetch.html">不规则聚集：为随机访问提前预取</a></td></tr><tr><td><a href="modules/simd.html">SIMD 与向量化</a></td><td><a href="problems/saxpy-auto-vectorize.html">SAXPY：解锁自动向量化</a>、<a href="problems/masked-saxpy-branchless.html">掩码 SAXPY：去分支换取吞吐</a>、<a href="problems/particle-struct-repacking.html">粒子结构体：AoS 转 SoA</a></td></tr>
+<tr><td><a href="modules/branch.html">分支预测</a></td><td><a href="problems/stable-partition-branches.html">稳定划分：让分支变得可预测</a>、<a href="problems/branchless-score-window.html">区间计分：用无符号技巧消除分支</a>、<a href="problems/masked-saxpy-branchless.html">掩码 SAXPY：去分支换取吞吐</a>、<a href="problems/lookup-table-grade-bands.html">等级分档：用查表替代嵌套分支</a></td></tr><tr><td><a href="modules/cache.html">缓存层次</a></td><td><a href="problems/matrix-multiply-tiling.html">矩阵乘法：分块与转置</a>、<a href="problems/particle-struct-repacking.html">粒子结构体：AoS 转 SoA</a>、<a href="problems/image-blur-tiling.html">图像模糊：让工作集留在缓存里</a>、<a href="problems/ece-jacobi-stencil-lab.html">Jacobi 五点 stencil：二维分块</a>、<a href="problems/3d-loop-interchange.html">三维数组：修正循环顺序</a>、<a href="problems/row-major-cache-locality.html">二维网格求和：修正列优先遍历</a>、<a href="problems/binary-search-eytzinger.html">二分查找：Eytzinger 布局 + 预取</a></td></tr><tr><td><a href="modules/ilp.html">ILP 与流水线</a></td><td><a href="problems/reduction-tree-ilp.html">规约树：打断依赖链</a>、<a href="problems/bitset-popcount-throughput.html">位图统计：用 popcount 硬件替代逐位扫描</a>、<a href="problems/streaming-square-sum.html">流式平方和：多累加器提升 ILP</a>、<a href="problems/dot-product-eight-accumulators.html">点积：八个累加器</a>、<a href="problems/saxpy-auto-vectorize.html">SAXPY：解锁自动向量化</a>、<a href="problems/histogram-dependency-chains.html">直方图：打断写依赖链</a></td></tr><tr><td><a href="modules/memory.html">内存层次与延迟隐藏</a></td><td><a href="problems/interleaved-pointer-chasing.html">指针追逐：恢复内存级并行</a>、<a href="problems/strided-sum-prefetch.html">跨步求和：用预取隐藏延迟</a>、<a href="problems/irregular-gather-prefetch.html">不规则聚集：为随机访问提前预取</a></td></tr><tr><td><a href="modules/rob.html">ROB 与乱序执行</a></td><td><a href="problems/bottleneck-triage.html">瓶颈会诊：一次修好三个问题</a>、<a href="problems/single-bottleneck-rob.html">ROB：单瓶颈前置分析</a></td></tr><tr><td><a href="modules/frontend.html">前端与指令缓存</a></td><td><a href="problems/bottleneck-triage.html">瓶颈会诊：一次修好三个问题</a>、<a href="problems/lookup-table-grade-bands.html">等级分档：用查表替代嵌套分支</a>、<a href="problems/loop-unroll-uop-cache.html">前端：循环展开与微指令缓存</a></td></tr><tr><td><a href="modules/tlb.html">TLB 与地址转换</a></td><td><a href="problems/gather-reorder-cache-clustering.html">聚集重排：按页聚簇访问</a>、<a href="problems/irregular-gather-prefetch.html">不规则聚集：为随机访问提前预取</a>、<a href="problems/huge-page-benefit.html">TLB：大页（Huge Pages）的收益判定</a></td></tr><tr><td><a href="modules/simd.html">SIMD 与向量化</a></td><td><a href="problems/saxpy-auto-vectorize.html">SAXPY：解锁自动向量化</a>、<a href="problems/masked-saxpy-branchless.html">掩码 SAXPY：去分支换取吞吐</a>、<a href="problems/particle-struct-repacking.html">粒子结构体：AoS 转 SoA</a>、<a href="problems/gather-efficiency-threshold.html">SIMD：向量收集（Gather）的效率阈值</a></td></tr>
 </tbody></table>
 </main>
   <aside class="toc"><h4>本页目录</h4><a href="#map">模块与题目的对应关系</a></aside>

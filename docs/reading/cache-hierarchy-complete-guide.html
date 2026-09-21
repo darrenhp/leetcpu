@@ -60,7 +60,7 @@
       <span class="side-arrow">▶</span>
       <a href="../problems.html" class="side-title ">全部题目</a>
     </span>
-    <span class="side-count">22</span>
+    <span class="side-count">26</span>
   </summary>
   <div class="side-body">
     <a href="../problems.html" class="">题目总览</a>
@@ -90,8 +90,14 @@
     <a href="../problems/irregular-gather-prefetch.html" class=""><span class="num">12</span>不规则聚集：为随机访问提前预取</a>
     <div class="side-subhead">ROB 与乱序执行</div>
     <a href="../problems/bottleneck-triage.html" class=""><span class="num">05</span>瓶颈会诊：一次修好三个问题</a>
+    <a href="../problems/single-bottleneck-rob.html" class=""><span class="num">25</span>ROB：单瓶颈前置分析</a>
+    <div class="side-subhead">前端与指令缓存</div>
+    <a href="../problems/loop-unroll-uop-cache.html" class=""><span class="num">23</span>前端：循环展开与微指令缓存</a>
     <div class="side-subhead">TLB 与地址转换</div>
     <a href="../problems/gather-reorder-cache-clustering.html" class=""><span class="num">19</span>聚集重排：按页聚簇访问</a>
+    <a href="../problems/huge-page-benefit.html" class=""><span class="num">26</span>TLB：大页（Huge Pages）的收益判定</a>
+    <div class="side-subhead">SIMD 与向量化</div>
+    <a href="../problems/gather-efficiency-threshold.html" class=""><span class="num">24</span>SIMD：向量收集（Gather）的效率阈值</a>
   </div>
 </details>
 <details class="side-group" name="side-tab" open>
@@ -100,18 +106,20 @@
       <span class="side-arrow">▶</span>
       <a href="../reading.html" class="side-title on">扩展阅读</a>
     </span>
-    <span class="side-count">9</span>
+    <span class="side-count">13</span>
   </summary>
   <div class="side-body">
     <a href="../reading.html" class="">文章总览</a>
     <div class="side-subhead">分支预测</div>
     <a href="../reading/branch-prediction-guide.html" class="" title="分支预测完全指南：从一次数据重排优化说起">分支预测完全指南：从一次数据重排优化说起</a>
     <a href="../reading/compiler-branch-optimization.html" class="" title="编译器如何自动优化分支预测">编译器如何自动优化分支预测</a>
+    <a href="../reading/speculative-execution-security-cost.html" class="" title="推测执行的安全代价完全指南：从一次 MariaDB 掉 54% 到 Zen 5 的免费缓解">推测执行的安全代价完全指南：从一次 MariaDB 掉 54% 到 Zen 5 的免费缓解</a>
     <div class="side-subhead">缓存层次</div>
     <a href="../reading/cache-hierarchy-complete-guide.html" class="on" title="缓存层次完全指南：从一次矩阵乘法分块说起">缓存层次完全指南：从一次矩阵乘法分块说起</a>
     <div class="side-subhead">ILP 与流水线</div>
     <a href="../reading/ilp-and-pipeline-complete-guide.html" class="" title="ILP 与流水线完全指南：从八累加器点积说起">ILP 与流水线完全指南：从八累加器点积说起</a>
     <div class="side-subhead">内存层次与延迟隐藏</div>
+    <a href="../reading/interconnect-topology-numa.html" class="" title="跨 CCD/跨 socket 的互连拓扑 (Cross-CCD/socket Interconnect Topology)">跨 CCD/跨 socket 的互连拓扑 (Cross-CCD/socket Interconnect Topology)</a>
     <a href="../reading/memory-hierarchy-latency-hiding.html" class="" title="内存层次与延迟隐藏：从指针追逐说起">内存层次与延迟隐藏：从指针追逐说起</a>
     <div class="side-subhead">ROB 与乱序执行</div>
     <a href="../reading/rob-out-of-order-complete-guide.html" class="" title="ROB 与乱序执行完全指南：一次瓶颈会诊的完整拆解">ROB 与乱序执行完全指南：一次瓶颈会诊的完整拆解</a>
@@ -120,7 +128,10 @@
     <div class="side-subhead">TLB 与地址转换</div>
     <a href="../reading/tlb-address-translation-guide.html" class="" title="TLB 与地址转换：从一次聚集重排说起">TLB 与地址转换：从一次聚集重排说起</a>
     <div class="side-subhead">SIMD 与向量化</div>
+    <a href="../reading/power-and-frequency-management.html" class="" title="功耗与频率管理：性能的无形缰绳">功耗与频率管理：性能的无形缰绳</a>
     <a href="../reading/simd-vectorization-complete-guide.html" class="" title="SIMD 与向量化完全指南：从 SAXPY 到 AVX10 与矩阵扩展">SIMD 与向量化完全指南：从 SAXPY 到 AVX10 与矩阵扩展</a>
+    <div class="side-subhead">其他文章</div>
+    <a href="../reading/memory-order-and-lock-free.html" class="" title=""内存序与无锁编程：从缓存一致性到硬件底层"">"内存序与无锁编程：从缓存一致性到硬件底层"</a>
   </div>
 </details></nav>
   <main>

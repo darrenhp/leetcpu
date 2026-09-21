@@ -22,8 +22,9 @@ sys.path.insert(0, str(HERE / "content"))
 from modules_zh import MODULES, MODULE_PROBLEMS          # noqa: E402
 from problems_zh_a import PROBLEMS_ZH as ZH_A            # noqa: E402
 from problems_zh_b import PROBLEMS_ZH as ZH_B            # noqa: E402
+from problems_zh_c import PROBLEMS_ZH as ZH_C            # noqa: E402
 
-ZH: dict = {**ZH_A, **ZH_B}
+ZH: dict = {**ZH_A, **ZH_B, **ZH_C}
 def _data(name: str) -> Path:
     """定位源数据：优先仓库内 data/ 快照，回退到抓取器输出目录。
 

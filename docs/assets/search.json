@@ -270,6 +270,42 @@
   "url": "problems/lookup-table-grade-bands.html"
  },
  {
+  "kind": "题目",
+  "mod": "前端与指令缓存",
+  "zh": "前端：循环展开与微指令缓存",
+  "title": "Loop Unrolling",
+  "bottleneck": "前端取指延迟",
+  "sum": "通过不同的循环展开倍数，可以看到前端取指瓶颈在 LSD、uop cache、L1I 之间的逐级后退。",
+  "url": "problems/loop-unroll-uop-cache.html"
+ },
+ {
+  "kind": "题目",
+  "mod": "SIMD 与向量化",
+  "zh": "SIMD：向量收集（Gather）的效率阈值",
+  "title": "Gather Efficiency",
+  "bottleneck": "内存带宽与微指令阻塞",
+  "sum": "Gather 并非免费的午餐，在纯搬运场景往往表现极差，只有在计算密集型且能掩盖延迟的场景才值得使用。",
+  "url": "problems/gather-efficiency-threshold.html"
+ },
+ {
+  "kind": "题目",
+  "mod": "ROB 与乱序执行",
+  "zh": "ROB：单瓶颈前置分析",
+  "title": "Single Bottleneck",
+  "bottleneck": "ROB 占用率限制",
+  "sum": "单点瓶颈的排查：LFB 是限制未命中加载并发数的实际硬件阀门，在 LFB 满载时，更大的 ROB 也无法提供更多并行度。",
+  "url": "problems/single-bottleneck-rob.html"
+ },
+ {
+  "kind": "题目",
+  "mod": "TLB 与地址转换",
+  "zh": "TLB：大页（Huge Pages）的收益判定",
+  "title": "Huge Page Benefit",
+  "bottleneck": "TLB 命中率与页表遍历",
+  "sum": "大规模随机访问是 TLB 的梦魇，使用大页能将表项数缩减 512 倍，有效规避高昂的 Page Walk 成本。",
+  "url": "problems/huge-page-benefit.html"
+ },
+ {
   "kind": "文章",
   "mod": "分支预测",
   "zh": "分支预测完全指南：从一次数据重排优化说起",
@@ -286,6 +322,42 @@
   "bottleneck": "",
   "sum": "从代码布局、cmov 分支消除到掩码向量化，逐层拆开编译器在分支预测上能自动做到哪一步，以及它为什么会在向量化与语义重写处止步。",
   "url": "reading/compiler-branch-optimization.html"
+ },
+ {
+  "kind": "文章",
+  "mod": "内存层次与延迟隐藏",
+  "zh": "跨 CCD/跨 socket 的互连拓扑 (Cross-CCD/socket Interconnect Topology)",
+  "title": "跨 CCD/跨 socket 的互连拓扑 (Cross-CCD/socket Interconnect Topology)",
+  "bottleneck": "",
+  "sum": "探讨互连拓扑对访存性能的影响，分析 UPI、Infinity Fabric 等架构在 NUMA 环境下的延迟和带宽特征，以及硬件互连的发展。",
+  "url": "reading/interconnect-topology-numa.html"
+ },
+ {
+  "kind": "文章",
+  "mod": "SIMD 与向量化",
+  "zh": "功耗与频率管理：性能的无形缰绳",
+  "title": "功耗与频率管理：性能的无形缰绳",
+  "bottleneck": "",
+  "sum": "探讨现代处理器中的功耗与频率管理机制，从DVFS和睿频算法，到C-States/P-States的延迟影响，再到AVX-512的降频策略以及真实的处理器电源管理对比。",
+  "url": "reading/power-and-frequency-management.html"
+ },
+ {
+  "kind": "文章",
+  "mod": "分支预测",
+  "zh": "推测执行的安全代价完全指南：从一次 MariaDB 掉 54% 到 Zen 5 的免费缓解",
+  "title": "推测执行的安全代价完全指南：从一次 MariaDB 掉 54% 到 Zen 5 的免费缓解",
+  "bottleneck": "",
+  "sum": "同一个 SRSO 补丁，在一台 EPYC 7763 上让 MariaDB 掉 54%，却只让 Blender 慢 1.4%。本文把这个差距拆成可手算的两个因子，按微架构部件逐个清点推测执行留下的痕迹与缓解打在哪一级，复盘 2018 到 2026 被逐个打破的五个假设，最后横向对比 Intel、AMD、Arm、Apple 与 RISC-V 各家默认扛着哪些税。",
+  "url": "reading/speculative-execution-security-cost.html"
+ },
+ {
+  "kind": "文章",
+  "mod": "",
+  "zh": "\"内存序与无锁编程：从缓存一致性到硬件底层\"",
+  "title": "\"内存序与无锁编程：从缓存一致性到硬件底层\"",
+  "bottleneck": "",
+  "sum": "\"深入剖析内存序与无锁编程背后的硬件原理。探讨x86 TSO与ARM/RISC-V弱内存模型的差异，分析LOCK指令与LL/SC机制的硬件开销，并对比自旋锁与互斥锁的取舍与CAS重试风暴问题。\"",
+  "url": "reading/memory-order-and-lock-free.html"
  },
  {
   "kind": "文章",

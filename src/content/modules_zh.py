@@ -375,8 +375,8 @@ MODULE_PROBLEMS = {
     "ilp": ["reduction-tree-ilp", "bitset-popcount-throughput", "streaming-square-sum",
             "dot-product-eight-accumulators", "saxpy-auto-vectorize", "histogram-dependency-chains"],
     "memory": ["interleaved-pointer-chasing", "strided-sum-prefetch", "irregular-gather-prefetch"],
-    "rob": ["bottleneck-triage"],
-    "frontend": ["bottleneck-triage", "lookup-table-grade-bands"],
-    "tlb": ["gather-reorder-cache-clustering", "irregular-gather-prefetch"],
-    "simd": ["saxpy-auto-vectorize", "masked-saxpy-branchless", "particle-struct-repacking"],
+    "rob": ["bottleneck-triage", "single-bottleneck-rob"],
+    "frontend": ["bottleneck-triage", "lookup-table-grade-bands", "loop-unroll-uop-cache"],
+    "tlb": ["gather-reorder-cache-clustering", "irregular-gather-prefetch", "huge-page-benefit"],
+    "simd": ["saxpy-auto-vectorize", "masked-saxpy-branchless", "particle-struct-repacking", "gather-efficiency-threshold"],
 }
