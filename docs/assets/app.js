@@ -4,7 +4,8 @@
 
   /* ---------- 主题 ---------- */
   const THEME_KEY = "leetcpu-theme";
-  const saved = localStorage.getItem(THEME_KEY);
+  let saved;
+  try { saved = localStorage.getItem(THEME_KEY); } catch {}
   // 默认浅色主题：不跟随系统的 prefers-color-scheme，仅在用户手动切换后记住选择。
   document.documentElement.dataset.theme = saved || "light";
 
@@ -12,7 +13,7 @@
     btn.addEventListener("click", () => {
       const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
       document.documentElement.dataset.theme = next;
-      localStorage.setItem(THEME_KEY, next);
+      try { localStorage.setItem(THEME_KEY, next); } catch {}
     });
   });
 
@@ -121,50 +122,187 @@
   }
 
   function render(q) {
-    const items = index.filter((it) => {
-      const hay = (it.title + " " + it.zh + " " + it.mod + " " + it.bottleneck + " " + it.sum).toLowerCase();
-      return hay.includes(q);
-    }).slice(0, 12);
+    const terms = q.split(/\s+/);
+    const items = index.map(it => {
+      const title = (it.title + " " + it.zh).toLowerCase();
+      const summary = [title, it.mod, it.bottleneck, it.sum].join(" ").toLowerCase();
+      const body = (it.text || "").toLowerCase();
+      let score = 0;
+      for (const term of terms) {
+        if (title.includes(term)) score += 10;
+        else if (summary.includes(term)) score += 4;
+        else if (body.includes(term)) score++;
+        else return null;
+      }
+      return {it, score};
+    }).filter(Boolean).sort((a,b) => b.score - a.score).map(match => match.it);
     if (!items.length) { box.innerHTML = '<div class="empty">没有匹配的内容</div>'; return; }
     // 索引里的 url 是相对站点根的，子页面（如 problems/xxx.html）要补上 data-root
     const root = document.body.dataset.root || "";
     box.innerHTML = items.map((it) => `
       <a href="${root}${it.url}">
-        <div class="t">${it.zh}</div>
-        <div class="d"><span class="kind" data-kind="${it.kind}">${it.kind}</span>${it.mod ? " · " + it.mod : ""}${it.bottleneck ? " · " + it.bottleneck : ""}</div>
+        <div class="t">${esc(it.zh)}</div>
+        <div class="d"><span class="kind" data-kind="${it.kind}">${it.kind}</span>${it.mod ? " · " + esc(it.mod) : ""}${it.bottleneck ? " · " + esc(it.bottleneck) : ""}</div>
       </a>`).join("");
   }
 
   if (input && box) {
     let timer = null;
     input.addEventListener("input", async () => {
+      clearTimeout(timer);
       const q = input.value.trim().toLowerCase();
       if (!q) { box.classList.remove("show"); return; }
       await loadIndex();
-      clearTimeout(timer);
       timer = setTimeout(() => { render(q); box.classList.add("show"); }, 90);
     });
+    input.addEventListener("keydown", e => {
+      if (e.key === "Escape") { clearTimeout(timer); box.classList.remove("show"); }
+    });
     document.addEventListener("click", (e) => {
-      if (!e.target.closest(".searchbox")) box.classList.remove("show");
+      if (!e.target.closest(".searchbox")) { clearTimeout(timer); box.classList.remove("show"); }
     });
     input.addEventListener("focus", async () => {
       if (input.value.trim()) { await loadIndex(); render(input.value.trim().toLowerCase()); box.classList.add("show"); }
     });
   }
 
-  /* ---------- 题目列表筛选 ---------- */
+  const root = document.body.dataset.root;
+  const catalog = window.__INDEX__ || [];
+  const key = "leetcpu-study-v1:" + new URL(root || "./", location.href).pathname;
+  const labels = {done: "已完成", star: "收藏", later: "稍后读"};
+  function readState() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(key));
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) return parsed;
+    } catch {}
+    return {};
+  }
+  let state = readState();
+  const flags = item => state[item.url] || {};
+  function save(item, fields) {
+    state = readState();
+    state[item.url] = {...flags(item), ...fields};
+    try { localStorage.setItem(key, JSON.stringify(state)); }
+    catch {
+      if (!document.querySelector("#storage-error")) {
+        document.querySelector("main").insertAdjacentHTML("afterbegin", '<p id="storage-error">浏览器未允许存储，无法保存本次记录。</p>');
+      }
+    }
+  }
+  const current = catalog.find(item => new URL(root + item.url, location.href).pathname === location.pathname);
+  const progress = document.querySelector("#progress");
+  function renderStudy() {
+    if (current) {
+      const bar = document.querySelector("#actions");
+      bar.replaceChildren();
+      for (const [flag, title] of Object.entries(labels)) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const active = !!flags(current)[flag];
+        button.textContent = (active ? "✓ " : "") + (flag === "done" && !active ? "标记完成" : title);
+        button.setAttribute("aria-pressed", String(active));
+        button.onclick = () => {
+          save(current, {[flag]: !active});
+          renderStudy();
+          document.querySelectorAll("#actions button")[Object.keys(labels).indexOf(flag)].focus();
+        };
+        bar.append(button);
+      }
+    }
+    if (!progress) return;
+    const problems = catalog.filter(it => it.kind === "题目");
+    const done = problems.filter(it => flags(it).done).length;
+    progress.innerHTML = `<h2>完成 ${done} / ${problems.length} 题</h2><progress value="${done}" max="${problems.length}"></progress>`;
+    for (const [flag, title] of Object.entries({visited:"最近访问", ...labels})) {
+      const list = catalog.filter(it => flags(it)[flag]).sort((a,b) => flags(b).visited - flags(a).visited);
+      const shown = flag === "visited" ? list.slice(0,10) : list;
+      const heading = document.createElement("h2");
+      heading.textContent = title + " · " + shown.length;
+      progress.append(heading);
+      if (!shown.length) progress.insertAdjacentHTML("beforeend", '<p class="sub">暂无记录</p>');
+      for (const it of shown) {
+        const link = document.createElement("a");
+        link.href = it.url;
+        link.textContent = it.kind + "　" + it.zh;
+        progress.append(link);
+      }
+    }
+  }
+  if (current) {
+    document.querySelector("main h1").insertAdjacentHTML("afterend", '<div id="actions" class="controls"></div>');
+    save(current, {visited: Date.now()});
+  }
+  renderStudy();
+
   const filterBar = document.querySelector("#filters");
+  let selectedModule = "all";
+  function filterProblems() {
+    if (!filterBar) return;
+    const kind = document.querySelector("#kind").value;
+    const level = document.querySelector("#level").value;
+    const status = document.querySelector("#status").value;
+    let count = 0;
+    for (const row of document.querySelectorAll("#plist tr")) {
+      const link = row.querySelector("a");
+      const record = state[link.getAttribute("href")] || {};
+      link.classList.toggle("completed", !!record.done);
+      row.hidden = (selectedModule !== "all" && selectedModule !== row.dataset.mod) ||
+        (kind && kind !== row.dataset.kind) || (level && level !== row.dataset.level) ||
+        (status && (status === "todo" ? !!record.done : !record[status]));
+      if (!row.hidden) count++;
+    }
+    document.querySelector("#match").textContent = "匹配 " + count + " 题";
+    for (const btn of filterBar.querySelectorAll("button")) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.filter === selectedModule));
+    }
+  }
   if (filterBar) {
-    filterBar.addEventListener("click", (e) => {
+    filterBar.addEventListener("click", e => {
       const btn = e.target.closest("button[data-filter]");
       if (!btn) return;
-      const f = btn.dataset.filter;
-      filterBar.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === btn));
-      document.querySelectorAll("#plist tr[data-mod]").forEach((tr) => {
-        tr.style.display = (f === "all" || tr.dataset.mod === f) ? "" : "none";
-      });
+      selectedModule = btn.dataset.filter;
+      filterProblems();
     });
+    document.querySelectorAll("main select").forEach(el => el.addEventListener("change", filterProblems));
+    filterProblems();
   }
+
+  function refresh() {
+    state = readState();
+    renderStudy();
+    filterProblems();
+  }
+  window.addEventListener("storage", refresh);
+  window.addEventListener("pageshow", refresh);
+
+  for (const cmd of document.querySelectorAll("#commands code")) {
+    const btn = document.createElement("button");
+    btn.textContent = "复制";
+    btn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(cmd.textContent);
+        btn.textContent = "已复制";
+      } catch { btn.textContent = "请手动复制"; }
+      setTimeout(() => btn.textContent = "复制", 1600);
+    };
+    cmd.after(btn);
+  }
+  for (const table of document.querySelectorAll("main table")) {
+    const scroll = document.createElement("div");
+    scroll.className = "table-scroll";
+    table.before(scroll);
+    scroll.append(table);
+  }
+  function openAnswer() {
+    const section = document.getElementById(location.hash.slice(1));
+    const answer = section?.closest("details.answer");
+    if (answer) {
+      answer.open = true;
+      section.scrollIntoView();
+    }
+  }
+  window.addEventListener("hashchange", openAnswer);
+  openAnswer();
 
   /* ---------- 侧边栏交互 ---------- */
   // 1. 点击分组标题链接直接跳转，不触发 <summary> 折叠

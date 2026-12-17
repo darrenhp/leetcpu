@@ -19,26 +19,24 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "content"))
 
-from modules_zh import MODULES, MODULE_PROBLEMS          # noqa: E402
+from modules_zh import MODULES, MODULE_PROBLEMS as BASE_MAPPING          # noqa: E402
 from problems_zh_a import PROBLEMS_ZH as ZH_A            # noqa: E402
 from problems_zh_b import PROBLEMS_ZH as ZH_B            # noqa: E402
-from problems_zh_c import PROBLEMS_ZH as ZH_C            # noqa: E402
+from problems_zh_c import EXERCISES
+from expected import EXPECTED
 
-ZH: dict = {**ZH_A, **ZH_B, **ZH_C}
-def _data(name: str) -> Path:
-    """定位源数据：优先仓库内 data/ 快照，回退到抓取器输出目录。
+if ZH_A.keys() & ZH_B.keys():
+    raise ValueError("原站翻译 slug 重复")
+MODULE_PROBLEMS = {mid: list(slugs) for mid, slugs in BASE_MAPPING.items()}
+ZH = {**ZH_A, **ZH_B}
+for item in EXERCISES:
+    slug = item["slug"]
+    if slug in ZH or item["module"] not in MODULES:
+        raise ValueError(f"重复题目或无效模块 {slug}")
+    ZH[slug] = item["translation"]
+    MODULE_PROBLEMS[item["module"]].append(slug)
 
-    仓库自带快照，因此克隆后无需跑抓取器即可重建站点；
-    若本地有更新的抓取产物，则自动优先使用它。
-    """
-    local = HERE / "data" / name
-    if local.exists():
-        return local
-    return HERE.parent / "tools" / "leetcpu-scraper" / "output" / name
-
-
-PROBLEMS_JSON = _data("problems.json")
-CURRICULUM_JSON = _data("dataset_curriculum.json")
+PROBLEMS_JSON = HERE / "data" / "problems.json"
 
 # 扩展阅读：Markdown 源文件目录（新增文章只需往这里丢 .md）
 READING_DIR = HERE / "content" / "reading"
@@ -62,12 +60,11 @@ METRIC = {
 }
 
 SITE_TITLE = "LeetCPU 中文站"
-SITE_DESC = "CPU 性能优化题库：8 个知识模块、22 道实战题目，每道附完整优化报告。"
 
 
 # ---------------------------------------------------------------- 工具
 def esc(s: str) -> str:
-    return html.escape(str(s), quote=False)
+    return html.escape(str(s), quote=True)
 
 
 def md_inline(s: str) -> str:
@@ -289,6 +286,13 @@ def md_render(text: str, toc: list = None) -> str:
     return _md_blocks(text.splitlines(), ctx)
 
 
+def _unquote(value: str) -> str:
+    text = value.strip()
+    if len(text) >= 2 and text[0] == text[-1] and text[0] in ("'", '"'):
+        return text[1:-1]
+    return text
+
+
 def parse_front_matter(text: str) -> tuple:
     """解析文件头部由 --- 包裹的 `key: value` front matter。
 
@@ -303,7 +307,7 @@ def parse_front_matter(text: str) -> tuple:
                 for raw in lines[1:i]:
                     if ":" in raw:
                         k, v = raw.split(":", 1)
-                        meta[k.strip()] = v.strip()
+                        meta[k.strip()] = _unquote(v)
                 return meta, "\n".join(lines[i + 1:]).lstrip("\n")
     return meta, text
 
@@ -313,7 +317,7 @@ def _fm_tags(value: str) -> list:
     v = (value or "").strip()
     if v.startswith("[") and v.endswith("]"):
         v = v[1:-1]
-    return [x.strip() for x in v.split(",") if x.strip()]
+    return [_unquote(x) for x in v.split(",") if x.strip()]
 
 
 def _fm_order(value: str) -> "int | None":
@@ -361,20 +365,29 @@ def load_reading() -> list:
 # ---------------------------------------------------------------- 数据
 def load():
     problems = json.loads(PROBLEMS_JSON.read_text(encoding="utf-8"))
+    for problem in problems:
+        slug = problem["slug"]
+        if not EXPECTED.get(slug) or (slug not in ZH_A and slug not in ZH_B):
+            raise ValueError(f"缺少题面或正确性翻译 {slug}")
+        for field in ("starterCode", "solutionCode", "expectedOutput", "targets"):
+            if not problem.get(field) or not str(problem[field]).strip():
+                raise ValueError(f"原站题目 {slug} 缺少 {field}")
+        problem["kind"] = "code"
+        problem["source"] = "原站 · " + problem["simConfig"]
+    problems.extend(EXERCISES)
     problems.sort(key=lambda p: p["id"])
     by_slug = {p["slug"]: p for p in problems}
-    mod_of: dict[str, str] = {}
+    if len(by_slug) != len(problems) or len({p["id"] for p in problems}) != len(problems):
+        raise ValueError("题号或 slug 重复")
+    mod_of = {}
     for mid, slugs in MODULE_PROBLEMS.items():
-        for s in slugs:
-            mod_of.setdefault(s, mid)
-    for p in problems:                      # 兜底：未显式映射的按分类归到首个匹配模块
-        if p["slug"] not in mod_of:
-            for mid, m in MODULES.items():
-                if m["en"] == p["category"]:
-                    mod_of[p["slug"]] = mid
-                    break
-            else:
-                mod_of[p["slug"]] = "cache"
+        for slug in slugs:
+            mod_of.setdefault(slug, mid)
+    if set(by_slug) != set(mod_of) or set(by_slug) != set(ZH):
+        raise ValueError("题库、模块映射和翻译不一致，请检查新增或删除的题目")
+    for slug in by_slug:
+        if not re.fullmatch(r"[a-z0-9-]+", slug):
+            raise ValueError(f"无效 slug {slug}")
     return problems, by_slug, mod_of
 
 
@@ -398,6 +411,8 @@ def sidebar(root: str, active: str, problems, mod_of, articles) -> str:
     <a href="{root}index.html#overview">题目总览</a>
     <a href="{root}index.html#modules">知识模块</a>
     <a href="{root}index.html#reading">扩展阅读</a>
+    <a href="{root}tools.html" class="{_on(active, 'tools')}">工具与实验</a>
+    <a href="{root}study.html" class="{_on(active, 'study')}">学习记录</a>
   </div>"""
     groups.append(f"""<details class="side-group" name="side-tab"{open_idx}>
   <summary>
@@ -503,11 +518,16 @@ def layout(*, root: str, title: str, active: str, body: str, toc: str = "",
     elif active == "reading" or active.startswith("art:"):
         active_tab = "reading"
 
+    if active in ("tools", "study"):
+        active_tab = active
+    desc = desc or f"CPU 性能优化题库，{len(MODULES)} 个知识模块、{len(problems)} 道题、{len(articles)} 篇扩展阅读。"
     nav = [
         ("index", "概览", f"{root}index.html"),
         ("modules", "知识模块", f"{root}modules.html"),
         ("problems", "全部题目", f"{root}problems.html"),
         ("reading", "扩展阅读", f"{root}reading.html"),
+        ("tools", "工具与实验", f"{root}tools.html"),
+        ("study", "学习记录", f"{root}study.html"),
     ]
     navhtml = "".join(
         f'<a href="{u}" class="{_on(active_tab, k)}">{t}</a>' for k, t, u in nav)
@@ -519,7 +539,7 @@ def layout(*, root: str, title: str, active: str, body: str, toc: str = "",
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} · {SITE_TITLE}</title>
-<meta name="description" content="{esc(desc or SITE_DESC)}">
+<meta name="description" content="{esc(desc)}">
 <link rel="stylesheet" href="{root}assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6feb'/><text x='16' y='23' font-size='19' font-family='monospace' fill='white' text-anchor='middle'>C</text></svg>">
 </head>
@@ -528,7 +548,7 @@ def layout(*, root: str, title: str, active: str, body: str, toc: str = "",
   <a class="brand" href="{root}index.html"><span class="dot">C</span>LeetCPU 中文站</a>
   <nav class="topnav">{navhtml}</nav>
   <div class="searchbox">
-    <input id="q" type="search" placeholder="搜索题目 / 模块 / 文章…" autocomplete="off">
+    <input id="q" type="search" aria-label="全文搜索" placeholder="全文搜索 / 代码 / 指标…" autocomplete="off">
     <div id="results"></div>
   </div>
   <button class="iconbtn" data-theme-toggle title="切换明暗主题">◐</button>
@@ -536,14 +556,15 @@ def layout(*, root: str, title: str, active: str, body: str, toc: str = "",
 <div class="wrap">
   <nav class="sidebar">{side}</nav>
   <main>{body}</main>
-  {toc_html}
+{toc_html}
 </div>
 <footer>
   本站为 <a href="https://www.leetcpu.com/">leetcpu.com</a> 课程与题目的中文整理版，
-  仅用于学习交流；题目、代码版权归原站所有。内容由程序从公开页面整理并人工撰写优化报告。
+  原站编程题与代码版权归原作者所有。分析题、中文解析与交互实验由本站补充，仅供学习交流。
 </footer>
 <script src="{root}assets/search.js"></script>
 <script src="{root}assets/app.js"></script>
+{'<script src="assets/labs.js"></script>' if active == "tools" else ""}
 </body>
 </html>
 """
@@ -586,8 +607,8 @@ def _reading_cards(root: str, articles: list) -> str:
 def page_index(root, problems, mod_of, articles) -> str:
     stats = "".join(
         f'<div class="stat"><b>{v}</b><span>{t}</span></div>'
-        for v, t in [("22", "道实战题目"), ("8", "个知识模块"),
-                     ("12", "项性能指标"), (str(len(articles)), "篇扩展阅读")])
+        for v, t in [(len(problems), "道题目"), (len(MODULES), "个知识模块"),
+                     (len(articles), "篇扩展阅读")])
     cards = "".join(
         f'<a class="card" href="{root}modules/{mid}.html">'
         f'<span class="badge mod" style="background:{m["color"]}">{esc(m["icon"])}</span> '
@@ -596,7 +617,7 @@ def page_index(root, problems, mod_of, articles) -> str:
         for mid, m in MODULES.items())
 
     rows = "".join(
-        f'<tr data-mod="{mod_of[p["slug"]]}">'
+        f'<tr data-mod="{mod_of[p["slug"]]}" data-kind="{p["kind"]}" data-level="{p["difficulty"]}">'
         f'<td>{p["id"]:02d}</td>'
         f'<td><a href="{root}problems/{p["slug"]}.html">{esc(ZH[p["slug"]]["zh"])}</a></td>'
         f'<td><span class="badge {p["difficulty"].lower()}">{DIFF.get(p["difficulty"], p["difficulty"])}</span></td>'
@@ -606,8 +627,8 @@ def page_index(root, problems, mod_of, articles) -> str:
 
     body = f"""
 <h1>LeetCPU 中文站</h1>
-<p class="lead">面向 CPU 微架构性能优化的中文题库：{len(problems)} 道实战题目、{len(MODULES)} 个知识模块，
-每道题都附带一份<strong>完整的优化报告</strong>，讲清楚“慢在哪里、怎么改、为什么更快、什么时候不该这么改”。</p>
+<p class="lead">面向 CPU 微架构性能优化的中文题库：{len(problems)} 道题目、{len(MODULES)} 个知识模块。
+从代码和性能数据出发，逐步定位瓶颈，验证优化效果。</p>
 <div class="grid g3" style="margin:22px 0 30px">{stats}</div>
 
 <h2 id="how">怎么用这个站</h2>
@@ -616,8 +637,7 @@ def page_index(root, problems, mod_of, articles) -> str:
   <li>再按模块进入对应的<strong>题目</strong>：先读题面与约束，自己想一想瓶颈在哪。</li>
   <li>最后对照<strong>优化报告</strong>：先看“瓶颈定位”，再看“关键改动”，最后看“常见误区”。</li>
 </ol>
-<div class="callout">本站<strong>不提供代码提交与仿真</strong>。所有代码均为静态展示，可一键复制到你本地的
-ChampSim / perf 环境中实测。想跑在线仿真请访问 <a href="https://www.leetcpu.com/">leetcpu.com</a>。</div>
+<div class="callout"><a href="tools.html">工具与实验</a> 提供实测指南与可调参数的教学模型。编程题可复制到本地验证，在线提交和 ChampSim 仿真请访问 <a href="https://www.leetcpu.com/">原站</a>。</div>
 
 <h2 id="overview">题目总览</h2>
 <p class="sub">共 {len(problems)} 题。点击标题进入题目页与优化报告。</p>
@@ -718,7 +738,7 @@ def page_module(root, mid, problems, mod_of, articles) -> str:
 <div class="callout"><b>动手提示</b><br>{md_inline(m["tip"])}</div>
 
 <h2 id="problems">配套题目</h2>
-{"<table><thead><tr><th>题目</th><th style='width:64px'>难度</th><th>一句话思路</th></tr></thead><tbody>" + rel + "</tbody></table>" if rel else "<p class='sub'>该模块暂无直接配套题目，可先阅读概念讲解。</p>"}
+{"<table><thead><tr><th>题目</th><th style='width:64px'>难度</th><th>解题线索</th></tr></thead><tbody>" + rel + "</tbody></table>" if rel else "<p class='sub'>该模块暂无直接配套题目，可先阅读概念讲解。</p>"}
 
 {_module_reading(root, mid, articles)}
 """
@@ -737,21 +757,26 @@ def page_problems(root, problems, mod_of, articles) -> str:
         if n:
             btns.append(f'<button class="badge" data-filter="{mid}" style="cursor:pointer">{esc(m["zh"])} ({n})</button>')
     rows = "".join(
-        f'<tr data-mod="{mod_of[p["slug"]]}">'
+        f'<tr data-mod="{mod_of[p["slug"]]}" data-kind="{p["kind"]}" data-level="{p["difficulty"]}">'
         f'<td>{p["id"]:02d}</td>'
         f'<td><a href="{root}problems/{p["slug"]}.html">{esc(ZH[p["slug"]]["zh"])}</a>'
         f'<div class="sub">{esc(ZH[p["slug"]]["one_liner"])}</div></td>'
         f'<td><span class="badge {p["difficulty"].lower()}">{DIFF.get(p["difficulty"], p["difficulty"])}</span></td>'
         f'<td><a href="{root}modules/{mod_of[p["slug"]]}.html">{esc(MODULES[mod_of[p["slug"]]]["zh"])}</a></td>'
         f'<td>{esc(ZH[p["slug"]]["bottleneck"])}</td>'
-        f'<td class="sub">{esc(p["simConfig"])}</td></tr>'
+        f'<td class="sub">{esc(p["source"])}</td></tr>'
         for p in problems)
     body = f"""
 <h1>全部题目</h1>
-<p class="lead">共 {len(problems)} 题，每题含中文题面、约束、指标目标、起始代码、参考解答与优化报告。</p>
+<p class="lead">共 {len(problems)} 题，其中原站编程题 {len(problems)-len(EXERCISES)} 道，本站分析题 {len(EXERCISES)} 道。</p>
+<div class="controls">
+<label>题型<select id="kind"><option value="">全部</option><option value="code">原站编程题</option><option value="analysis">本站分析题</option></select></label>
+<label>难度<select id="level"><option value="">全部</option>{"".join(f'<option value="{k}">{v}</option>' for k,v in DIFF.items())}</select></label>
+<label>进度<select id="status"><option value="">全部</option><option value="done">已完成</option><option value="todo">未完成</option><option value="star">已收藏</option><option value="later">稍后读</option></select></label>
+<output id="match"></output></div>
 <div id="filters" style="display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 18px">{"".join(btns)}</div>
-<table><thead><tr><th style="width:44px">#</th><th>题目 / 一句话思路</th><th style="width:64px">难度</th>
-<th style="width:100px">模块</th><th style="width:150px">核心瓶颈</th><th style="width:190px">仿真配置</th></tr></thead>
+<table><thead><tr><th style="width:44px">#</th><th>题目 / 解题线索</th><th style="width:64px">难度</th>
+<th style="width:100px">模块</th><th style="width:150px">核心瓶颈</th><th style="width:190px">来源与配置</th></tr></thead>
 <tbody id="plist">{rows}</tbody></table>
 """
     return layout(root=root, title="全部题目", active="problems", body=body, toc="",
@@ -768,44 +793,36 @@ def page_problem(root, p, prev_p, next_p, problems, mod_of, articles) -> str:
         f'<tr><td><b>{esc(METRIC.get(t.get("key", ""), (t.get("label", ""), ""))[0])}</b></td>'
         f'<td><code>{esc(t.get("op", ""))} {esc(t.get("value", ""))}{esc(t.get("unit", ""))}</code></td>'
         f'<td class="sub">{esc(METRIC.get(t.get("key", ""), ("", ""))[1] or t.get("label", ""))}</td></tr>'
-        for t in p["targets"])
+        for t in p.get("targets", []))
 
     ex = "".join(
         f'<div class="kv"><div><b>输入</b>{md_inline(e["input"])}</div>'
         f'<div><b>输出</b>{md_inline(e["output"])}</div>'
         f'<div><b>说明</b>{md_inline(e["explanation"])}</div></div>'
-        for e in z["examples"])
+        for e in z.get("examples", []))
 
-    secs, anchors = [], []
+    secs = []
     for i, s in enumerate(rep["sections"], 1):
         a = f"r{i}"          # 中文标题无法转 ASCII slug，用序号保证锚点唯一
-        anchors.append((a, s["h"]))
         paras = "".join(f"<p>{md_inline(x)}</p>" for x in s["p"])
         secs.append(f'<h3 id="{a}">{esc(s["h"])}</h3>{paras}')
 
     kp = "".join(f"<li>{md_inline(x)}</li>" for x in rep["keypoints"])
     pf = "".join(f"<li>{md_inline(x)}</li>" for x in rep["pitfalls"])
 
-    body = f"""
-<div class="meta">
-  <span class="badge">{p["id"]:02d}</span>
-  <span class="badge {p["difficulty"].lower()}">{DIFF.get(p["difficulty"], p["difficulty"])}</span>
-  <span class="badge mod" style="background:{m["color"]}">{esc(m["zh"])}</span>
-  <span class="sub">{esc(CAT.get(p["category"], p["category"]))} · {esc(p["simConfig"])}</span>
-</div>
-<h1>{esc(z["zh"])}</h1>
-<p class="lead">{md_inline(z["one_liner"])}</p>
-<p class="sub">原始英文标题：{esc(p["title"])}</p>
-
-<h2 id="statement">题面</h2>
-{"".join(f"<p>{md_inline(x)}</p>" for x in z["desc"])}
-<div class="callout"><b>任务</b><br>{md_inline(z["prompt"])}</div>
-
+    local = p["kind"] == "analysis"
+    intro = "" if local else f'<p class="lead">{md_inline(z["one_liner"])}</p><p class="sub">{esc(p["title"])}</p>'
+    details = ""
+    if not local:
+        examples = '<h3 id="examples">示例</h3>' + ex if ex else ""
+        details = f"""
+<h3 id="expected">正确性要求</h3>
+<p>{md_inline(EXPECTED[p["slug"]])}</p>
+<details><summary>查看原文</summary><p>{esc(p["expectedOutput"])}</p></details>
 <h3 id="constraints">约束</h3>
 <ul>{"".join(f"<li>{md_inline(c)}</li>" for c in z["constraints"])}</ul>
 
-<h3 id="examples">示例</h3>
-{ex}
+{examples}
 
 <h2 id="targets">指标目标</h2>
 <table><thead><tr><th style="width:170px">指标</th><th style="width:130px">目标</th><th>含义</th></tr></thead>
@@ -817,27 +834,44 @@ def page_problem(root, p, prev_p, next_p, problems, mod_of, articles) -> str:
 <h2 id="solution">参考解答</h2>
 {codeblock("optimized.c", p["solutionCode"])}
 
-<h2 id="report">优化报告</h2>
+"""
+    body = f"""
+<div class="meta">
+  <span class="badge">{p["id"]:02d}</span>
+  <span class="badge {p["difficulty"].lower()}">{DIFF.get(p["difficulty"], p["difficulty"])}</span>
+  <span class="badge mod" style="background:{m["color"]}">{esc(m["zh"])}</span>
+  <span class="sub">{esc(CAT.get(p["category"], p["category"]))} · {esc(p["source"])}</span>
+</div>
+<h1>{esc(z["zh"])}</h1>
+
+{intro}
+
+<h2 id="statement">题面</h2>
+{"".join(f"<p>{md_inline(x)}</p>" for x in z["desc"])}
+<div class="callout"><b>任务</b><br>{md_inline(z["prompt"])}</div>
+
+{details}
+{'<details class="answer"><summary>查看答案与推导</summary>' if local else ""}
+<h2 id="report">{"参考解析" if local else "优化报告"}</h2>
 <table><thead><tr><th style="width:120px">维度</th><th>内容</th></tr></thead><tbody>
 <tr><td><b>核心瓶颈</b></td><td>{esc(z["bottleneck"])}</td></tr>
-<tr><td><b>一句话思路</b></td><td>{md_inline(z["one_liner"])}</td></tr>
+
 <tr><td><b>报告摘要</b></td><td>{md_inline(rep["summary"])}</td></tr>
 </tbody></table>
 
 {"".join(secs)}
 
-<div class="callout"><b>要点速记</b><ul style="margin:6px 0 0">{kp}</ul></div>
+{"" if local else f'<div class="callout"><b>要点速记</b><ul>{kp}</ul></div>'}
 <div class="callout warn"><b>常见误区与边界条件</b><ul style="margin:6px 0 0">{pf}</ul></div>
 
+{"</details>" if local else ""}
 <div class="pager">
   {f'<a href="{root}problems/{prev_p["slug"]}.html"><span class="k">← 上一题</span>{esc(ZH[prev_p["slug"]]["zh"])}</a>' if prev_p else "<span></span>"}
   {f'<a class="next" href="{root}problems/{next_p["slug"]}.html"><span class="k">下一题 →</span>{esc(ZH[next_p["slug"]]["zh"])}</a>' if next_p else "<span></span>"}
 </div>
 """
-    toc = ('<a href="#statement">题面</a><a href="#constraints">约束</a><a href="#examples">示例</a>'
-           '<a href="#targets">指标目标</a><a href="#starter">起始代码</a><a href="#solution">参考解答</a>'
-           '<a href="#report">优化报告</a>'
-           + "".join(f'<a href="#{a}">· {esc(h)}</a>' for a, h in anchors))
+    toc = "".join(f'<a href="#{key}">{label}</a>'
+                  for key, label in re.findall(r'<h[23] id="([^"]+)">([^<]+)</h[23]>', body))
     return layout(root=root, title=z["zh"], active=f"prob:{p['slug']}", body=body, toc=toc,
                   problems=problems, mod_of=mod_of, articles=articles, desc=z["one_liner"])
 
@@ -858,6 +892,12 @@ def page_article(root, art, problems, mod_of, articles) -> str:
     """文章页。标题由正文的 H1 提供，这里不再重复输出一个 H1。"""
     m = MODULES.get(art["module"] or "")
     tags = _tag_html(art["tags"])
+    i = articles.index(art)
+    links = []
+    for j, label in ((i-1, "← 上一篇"), (i+1, "下一篇 →")):
+        if 0 <= j < len(articles):
+            other = articles[j]
+            links.append(f'<a href="{other["slug"]}.html"><span class="k">{label}</span>{esc(other["title"])}</a>')
     toc = "".join(f'<a href="#{a}" class="lv{lv}">{esc(t)}</a>'
                   for lv, t, a in art["toc"])
     body = f"""
@@ -866,7 +906,9 @@ def page_article(root, art, problems, mod_of, articles) -> str:
   {_mod_badge(root, art["module"])}
   <span class="sub">{esc(art["date"])}</span>
 </div>
+{"" if "<h1" in art["html"] else f'<h1>{esc(art["title"])}</h1>'}
 {art["html"]}
+<div class="pager">{"".join(links)}</div>
 {f'<p class="tags">{tags}</p>' if tags else ""}
 <div class="pager">
   <a href="{root}reading.html"><span class="k">← 返回</span>扩展阅读</a>
@@ -879,9 +921,11 @@ def page_article(root, art, problems, mod_of, articles) -> str:
 
 
 # ---------------------------------------------------------------- 构建
-def build(out: Path) -> None:
-    problems, by_slug, mod_of = load()
+def build(out: Path) -> dict:
+    problems, _, mod_of = load()
     articles = load_reading()
+    if len({a["slug"] for a in articles}) != len(articles):
+        raise ValueError("文章 slug 重复")
     # 只清理本生成器的已知产物，绝不 rmtree 整个 out：
     # docs/ 处于 git 版本控制下，误删整个目录会有丢数据风险。
     for name in ("modules", "problems", "reading", "assets"):
@@ -899,7 +943,7 @@ def build(out: Path) -> None:
     # 禁用 Jekyll：否则 Pages 会忽略下划线开头的文件并拖慢构建
     (out / ".nojekyll").write_text("", encoding="utf-8")
 
-    for f in ("style.css", "app.js"):
+    for f in ("style.css", "app.js", "labs.js", "scan.c"):
         shutil.copy(HERE / "static" / f, out / "assets" / f)
 
     # 搜索索引（同时内嵌为 JS，保证 file:// 直接打开也能用）
@@ -917,11 +961,8 @@ def build(out: Path) -> None:
         index.append({"kind": "文章", "mod": m["zh"] if m else "", "zh": a["title"],
                       "title": a["title"], "bottleneck": "", "sum": a["summary"],
                       "url": f"reading/{a['slug']}.html"})
-    (out / "assets" / "search.json").write_text(
-        json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
-    (out / "assets" / "search.js").write_text(
-        "window.__INDEX__=" + json.dumps(index, ensure_ascii=False) + ";", encoding="utf-8")
-
+    index.append({"kind": "工具", "zh": "工具与实验", "title": "Cache Branch Roofline perf",
+                  "mod": "", "bottleneck": "", "sum": "性能分析工具与教学实验", "url": "tools.html"})
     pages = {
         out / "index.html": page_index("", problems, mod_of, articles),
         out / "modules.html": page_modules("", problems, mod_of, articles),
@@ -940,20 +981,34 @@ def build(out: Path) -> None:
         pages[out / "reading" / f"{a['slug']}.html"] = page_article(
             "../", a, problems, mod_of, articles)
 
+    for name, title in (("tools", "工具与实验"), ("study", "学习记录")):
+        pages[out / f"{name}.html"] = layout(
+            root="", title=title, active=name, problems=problems, mod_of=mod_of, articles=articles,
+            body=(HERE / "content" / f"{name}.html").read_text(encoding="utf-8"))
+
+    for item in index:
+        main = pages[out / item["url"]].split("<main>", 1)[1].split("</main>", 1)[0]
+        code = " ".join(re.findall(r'data-code="([^"]*)"', main))
+        item["text"] = html.unescape(re.sub(r"<[^>]+>", " ", main) + " " + code).strip()
+    (out / "assets" / "search.json").write_text(
+        json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / "assets" / "search.js").write_text(
+        "window.__INDEX__=" + json.dumps(index, ensure_ascii=False) + ";", encoding="utf-8")
+
     for path, html_text in pages.items():
         path.write_text(html_text, encoding="utf-8")
 
     broken = check_internal_links(out)
     print(f"生成完成：{out}")
-    print(f"  页面 {len(pages)} 个：首页 1 + 模块总览 1 + 题目总览 1 + 扩展阅读 1 "
+    print(f"  页面 {len(pages)} 个：首页 1 + 模块总览 1 + 题目总览 1 + 扩展阅读 1 + 工具与记录 2 "
           f"+ 模块 {len(MODULES)} + 题目 {len(problems)} + 文章 {len(articles)}")
-    print(f"  资源：assets/style.css, assets/app.js, assets/search.json, assets/search.js")
+    print(f"  资源：assets/style.css, assets/app.js, assets/labs.js, assets/scan.c, assets/search.json, assets/search.js")
     if broken:
-        # 只告警不中断：分批协作时，尚未落盘的篇目被引用是正常中间态。
-        # 全部篇目定稿后，如需强制门禁，把这里改成 sys.exit(1) 即可。
-        print(f"  [警告] 站内链接失效 {len(broken)} 条：")
+        print(f"  [错误] 页面校验失败 {len(broken)} 条：")
         for src, href in broken:
             print(f"         {src} -> {href}")
+
+        raise SystemExit(1)
 
     # 与「失效校验」分开输出的「建议」：链接都通，但文章之间可能根本没连起来。
     isolated = find_isolated_articles(out)
@@ -974,18 +1029,20 @@ SKIP_SCHEMES = ("http://", "https://", "mailto:", "data:", "javascript:", "//")
 
 
 def check_internal_links(out: Path) -> list:
-    broken: list = []
-    for path in sorted(out.rglob("*.html")):
-        text = path.read_text(encoding="utf-8")
+    out = out.resolve()
+    broken = []
+    files = {path.resolve(): path.read_text(encoding="utf-8") for path in out.rglob("*.html")}
+    ids = {path: set(re.findall(r' id="([^"]+)"', source)) for path, source in files.items()}
+    for path, source in files.items():
         rel = path.relative_to(out).as_posix()
-        for href in RE_HREF.findall(text):
-            href = href.strip()
-            if not href or href.startswith(SKIP_SCHEMES) or href.startswith("#"):
+        if re.search(r'data-code="\s*"|<tbody>\s*</tbody>', source):
+            broken.append((rel, "空代码块或空表格"))
+        for href in RE_HREF.findall(source) + re.findall(r'<script src="([^"]+)"', source):
+            if href.startswith(SKIP_SCHEMES):
                 continue
-            target = href.split("#", 1)[0]
-            if not target:                      # 纯锚点，如 href="#sec-4"
-                continue
-            if not (path.parent / target).resolve().exists():
+            name, _, anchor = html.unescape(href).partition("#")
+            target = (path.parent / name).resolve() if name else path
+            if not target.is_file() or anchor and anchor not in ids.get(target, set()):
                 broken.append((rel, href))
     return broken
 
@@ -1004,7 +1061,8 @@ def find_isolated_articles(out: Path, min_links: int = ISLAND_MIN_OUT_LINKS) -> 
     isolated: list = []
     for path in sorted(reading.glob("*.html")):
         links = set()
-        for href in RE_HREF.findall(path.read_text(encoding="utf-8")):
+        body = path.read_text(encoding="utf-8").split("<main>", 1)[-1].split('<div class="pager">', 1)[0]
+        for href in RE_HREF.findall(body):
             href = href.strip()
             if not href or href.startswith(SKIP_SCHEMES) or href.startswith("#"):
                 continue

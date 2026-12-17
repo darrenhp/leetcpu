@@ -11,9 +11,9 @@
 <body data-root="../">
 <header class="topbar">
   <a class="brand" href="../index.html"><span class="dot">C</span>LeetCPU 中文站</a>
-  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../reading.html" class="on">扩展阅读</a></nav>
+  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../reading.html" class="on">扩展阅读</a><a href="../tools.html" class="">工具与实验</a><a href="../study.html" class="">学习记录</a></nav>
   <div class="searchbox">
-    <input id="q" type="search" placeholder="搜索题目 / 模块 / 文章…" autocomplete="off">
+    <input id="q" type="search" aria-label="全文搜索" placeholder="全文搜索 / 代码 / 指标…" autocomplete="off">
     <div id="results"></div>
   </div>
   <button class="iconbtn" data-theme-toggle title="切换明暗主题">◐</button>
@@ -32,6 +32,8 @@
     <a href="../index.html#overview">题目总览</a>
     <a href="../index.html#modules">知识模块</a>
     <a href="../index.html#reading">扩展阅读</a>
+    <a href="../tools.html" class="">工具与实验</a>
+    <a href="../study.html" class="">学习记录</a>
   </div>
 </details>
 <details class="side-group" name="side-tab">
@@ -60,7 +62,7 @@
       <span class="side-arrow">▶</span>
       <a href="../problems.html" class="side-title ">全部题目</a>
     </span>
-    <span class="side-count">26</span>
+    <span class="side-count">40</span>
   </summary>
   <div class="side-body">
     <a href="../problems.html" class="">题目总览</a>
@@ -69,6 +71,8 @@
     <a href="../problems/branchless-score-window.html" class=""><span class="num">10</span>区间计分：用无符号技巧消除分支</a>
     <a href="../problems/masked-saxpy-branchless.html" class=""><span class="num">20</span>掩码 SAXPY：去分支换取吞吐</a>
     <a href="../problems/lookup-table-grade-bands.html" class=""><span class="num">22</span>等级分档：用查表替代嵌套分支</a>
+    <a href="../problems/indirect-targets.html" class=""><span class="num">30</span>间接跳转的目标序列</a>
+    <a href="../problems/sort-branch-break-even.html" class=""><span class="num">31</span>排序何时回本</a>
     <div class="side-subhead">缓存层次</div>
     <a href="../problems/matrix-multiply-tiling.html" class=""><span class="num">02</span>矩阵乘法：分块与转置</a>
     <a href="../problems/particle-struct-repacking.html" class=""><span class="num">08</span>粒子结构体：AoS 转 SoA</a>
@@ -77,6 +81,10 @@
     <a href="../problems/3d-loop-interchange.html" class=""><span class="num">14</span>三维数组：修正循环顺序</a>
     <a href="../problems/binary-search-eytzinger.html" class=""><span class="num">15</span>二分查找：Eytzinger 布局 + 预取</a>
     <a href="../problems/row-major-cache-locality.html" class=""><span class="num">17</span>二维网格求和：修正列优先遍历</a>
+    <a href="../problems/false-sharing.html" class=""><span class="num">27</span>两个计数器为何互相拖慢</a>
+    <a href="../problems/cache-set-stride.html" class=""><span class="num">28</span>多一列消除组冲突</a>
+    <a href="../problems/atomic-contention.html" class=""><span class="num">38</span>热点原子计数器分片</a>
+    <a href="../problems/publish-acquire.html" class=""><span class="num">39</span>发布数据需要什么内存序</a>
     <div class="side-subhead">ILP 与流水线</div>
     <a href="../problems/reduction-tree-ilp.html" class=""><span class="num">03</span>规约树：打断依赖链</a>
     <a href="../problems/bitset-popcount-throughput.html" class=""><span class="num">07</span>位图统计：用 popcount 硬件替代逐位扫描</a>
@@ -84,20 +92,28 @@
     <a href="../problems/streaming-square-sum.html" class=""><span class="num">16</span>流式平方和：多累加器提升 ILP</a>
     <a href="../problems/saxpy-auto-vectorize.html" class=""><span class="num">18</span>SAXPY：解锁自动向量化</a>
     <a href="../problems/dot-product-eight-accumulators.html" class=""><span class="num">21</span>点积：八个累加器</a>
+    <a href="../problems/port-pressure.html" class=""><span class="num">32</span>执行端口的分配下界</a>
+    <a href="../problems/recurrence-chains.html" class=""><span class="num">33</span>需要多少独立累加器</a>
     <div class="side-subhead">内存层次与延迟隐藏</div>
     <a href="../problems/interleaved-pointer-chasing.html" class=""><span class="num">04</span>指针追逐：恢复内存级并行</a>
     <a href="../problems/strided-sum-prefetch.html" class=""><span class="num">06</span>跨步求和：用预取隐藏延迟</a>
     <a href="../problems/irregular-gather-prefetch.html" class=""><span class="num">12</span>不规则聚集：为随机访问提前预取</a>
+    <a href="../problems/streaming-stores.html" class=""><span class="num">29</span>流式写入能省多少带宽</a>
+    <a href="../problems/prefetch-distance.html" class=""><span class="num">36</span>预取应该提前多远</a>
+    <a href="../problems/numa-first-touch.html" class=""><span class="num">37</span>谁先触页，谁拥有本地数据</a>
     <div class="side-subhead">ROB 与乱序执行</div>
     <a href="../problems/bottleneck-triage.html" class=""><span class="num">05</span>瓶颈会诊：一次修好三个问题</a>
-    <a href="../problems/single-bottleneck-rob.html" class=""><span class="num">25</span>ROB：单瓶颈前置分析</a>
+    <a href="../problems/single-bottleneck-rob.html" class=""><span class="num">25</span>ROB 与并发未命中</a>
+    <a href="../problems/perf-diagnosis.html" class=""><span class="num">40</span>IPC 降了，程序却更快</a>
     <div class="side-subhead">前端与指令缓存</div>
-    <a href="../problems/loop-unroll-uop-cache.html" class=""><span class="num">23</span>前端：循环展开与微指令缓存</a>
+    <a href="../problems/loop-unroll-uop-cache.html" class=""><span class="num">23</span>循环展开与微指令缓存</a>
     <div class="side-subhead">TLB 与地址转换</div>
     <a href="../problems/gather-reorder-cache-clustering.html" class=""><span class="num">19</span>聚集重排：按页聚簇访问</a>
-    <a href="../problems/huge-page-benefit.html" class=""><span class="num">26</span>TLB：大页（Huge Pages）的收益判定</a>
+    <a href="../problems/huge-page-benefit.html" class=""><span class="num">26</span>大页收益判定</a>
     <div class="side-subhead">SIMD 与向量化</div>
-    <a href="../problems/gather-efficiency-threshold.html" class=""><span class="num">24</span>SIMD：向量收集（Gather）的效率阈值</a>
+    <a href="../problems/gather-efficiency-threshold.html" class=""><span class="num">24</span>向量收集的效率阈值</a>
+    <a href="../problems/vector-alignment.html" class=""><span class="num">34</span>跨行向量加载</a>
+    <a href="../problems/vector-tail.html" class=""><span class="num">35</span>向量尾部的安全边界</a>
   </div>
 </details>
 <details class="side-group" name="side-tab" open>
@@ -106,7 +122,7 @@
       <span class="side-arrow">▶</span>
       <a href="../reading.html" class="side-title on">扩展阅读</a>
     </span>
-    <span class="side-count">13</span>
+    <span class="side-count">17</span>
   </summary>
   <div class="side-body">
     <a href="../reading.html" class="">文章总览</a>
@@ -121,8 +137,11 @@
     <div class="side-subhead">内存层次与延迟隐藏</div>
     <a href="../reading/interconnect-topology-numa.html" class="" title="跨 CCD/跨 socket 的互连拓扑 (Cross-CCD/socket Interconnect Topology)">跨 CCD/跨 socket 的互连拓扑 (Cross-CCD/socket Interconnect Topology)</a>
     <a href="../reading/memory-hierarchy-latency-hiding.html" class="" title="内存层次与延迟隐藏：从指针追逐说起">内存层次与延迟隐藏：从指针追逐说起</a>
+    <a href="../reading/benchmark-practice.html" class="" title="基准测试：如何判断 3% 的提升是否可信">基准测试：如何判断 3% 的提升是否可信</a>
     <div class="side-subhead">ROB 与乱序执行</div>
     <a href="../reading/rob-out-of-order-complete-guide.html" class="" title="ROB 与乱序执行完全指南：一次瓶颈会诊的完整拆解">ROB 与乱序执行完全指南：一次瓶颈会诊的完整拆解</a>
+    <a href="../reading/perf-practice.html" class="" title="Linux perf：从整段计数到热点指令">Linux perf：从整段计数到热点指令</a>
+    <a href="../reading/topdown-practice.html" class="" title="Top-Down：用流水线槽位定位瓶颈">Top-Down：用流水线槽位定位瓶颈</a>
     <div class="side-subhead">前端与指令缓存</div>
     <a href="../reading/frontend-and-instruction-cache.html" class="" title="前端与指令缓存：为什么过度展开反而更慢">前端与指令缓存：为什么过度展开反而更慢</a>
     <div class="side-subhead">TLB 与地址转换</div>
@@ -130,8 +149,9 @@
     <div class="side-subhead">SIMD 与向量化</div>
     <a href="../reading/power-and-frequency-management.html" class="" title="功耗与频率管理：性能的无形缰绳">功耗与频率管理：性能的无形缰绳</a>
     <a href="../reading/simd-vectorization-complete-guide.html" class="" title="SIMD 与向量化完全指南：从 SAXPY 到 AVX10 与矩阵扩展">SIMD 与向量化完全指南：从 SAXPY 到 AVX10 与矩阵扩展</a>
+    <a href="../reading/assembly-practice.html" class="" title="从 C 到汇编：判断分支和向量化是否生效">从 C 到汇编：判断分支和向量化是否生效</a>
     <div class="side-subhead">其他文章</div>
-    <a href="../reading/memory-order-and-lock-free.html" class="" title=""内存序与无锁编程：从缓存一致性到硬件底层"">"内存序与无锁编程：从缓存一致性到硬件底层"</a>
+    <a href="../reading/memory-order-and-lock-free.html" class="" title="内存序与无锁编程：从缓存一致性到硬件底层">内存序与无锁编程：从缓存一致性到硬件底层</a>
   </div>
 </details></nav>
   <main>
@@ -140,6 +160,7 @@
   <a class="badge mod" style="background:#a78bfa" href="../modules/branch.html">分支预测</a>
   <span class="sub">2026-09-21</span>
 </div>
+
 <h1 id="mariadb-54-zen-5">推测执行的安全代价完全指南：从一次 MariaDB 掉 54% 到 Zen 5 的免费缓解</h1>
 <blockquote><p>同一颗 Zen 3 上，把 SRSO 缓解开到最重的一档，MariaDB 掉 54%，Blender 只慢 1.4%——而最贵的那一档并不意味着最彻底，它只是把预测器冲刷得最狠，代价也全部压在返回指令上。同一条指令的跨代差同样不讲道理：IBPB 在 Broadwell 上约 5600 周期，到 Cascade Lake 只剩 340，差了一个数量级。可见"缓解有多贵"从来不是一条曲线，而是两个因子的乘积：它打在哪一级微操作上（硬件常数），以及你的负载每秒触发多少次这类微操作（负载属性）。本文沿这个乘积往下走——先用四档实测把两个因子拆开，再进流水线数清每一类缓解究竟打在哪一级，然后回到 2018→2026，看五个"总该安全了"的假设如何被逐个打破，最后落到 2024–2026 年的真实处理器横向对比上。</p></blockquote>
 <hr>
@@ -350,19 +371,22 @@ perf stat -e cycles,instructions,branch-misses,dtlb_load_misses.miss_causes_a_wa
 <ul><li><a href="https://docs.kernel.org/admin-guide/hw-vuln/index.html" target="_blank" rel="noopener">Linux 内核 hw-vuln 文档索引</a> —— <code>/sys/devices/system/cpu/vulnerabilities/</code> 下全部条目的官方清单（2025）</li><li><a href="https://docs.kernel.org/admin-guide/hw-vuln/attack_vector_controls.html" target="_blank" rel="noopener">Linux 内核：Attack Vector Controls</a> —— 五类攻击面划分与 <code>mitigations=auto,nosmt</code> 等参数语义，Linux 6.17+ 引入（2025）</li><li><a href="https://docs.kernel.org/admin-guide/hw-vuln/indirect-target-selection.html" target="_blank" rel="noopener">Linux 内核：Indirect Target Selection (ITS)</a> —— cacheline 上半对齐 thunk 的实现思路、对所有 guest 默认部署、以及 IPU 2025.1 微码依赖（2025）</li><li><a href="https://docs.kernel.org/admin-guide/hw-vuln/mds.html" target="_blank" rel="noopener">Linux 内核：MDS</a> —— VERW 微码缓解在内核中的具体触发点（返回用户态 / 进入 guest 等）（2019）</li><li><a href="https://docs.kernel.org/admin-guide/hw-vuln/vmscape.html" target="_blank" rel="noopener">Linux 内核：VMSCAPE</a> —— 条件 IBPB 策略与受影响 CPU 列表，Linux 6.18+ 引入（2025）</li><li><a href="https://docs.kernel.org/admin-guide/hw-vuln/reg-file-data-sampling.html" target="_blank" rel="noopener">Linux 内核：Register File Data Sampling (RFDS)</a> —— 受影响 Family_Model 清单与 VERW 触发点（2024）</li><li><a href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/admin-guide/hw-vuln/srso.rst" target="_blank" rel="noopener">Linux 内核：SRSO（git.kernel.org 永久链接）</a> —— safe RET / IBPB / 微码三档缓解的官方定义与 <code>srso=</code> 参数取值（2023）</li><li><a href="https://www.kernel.org/doc/html/v5.4/x86/pti.html" target="_blank" rel="noopener">Linux 内核：Page Table Isolation (PTI)</a> —— "Moves to CR3 are on the order of a hundred cycles" 的原话、global pages 损失不超过 1% 的估算、以及 PCID 机制的说明（2019）</li><li>[Dave Hansen: [PATCH 00/30] [v3] KAISER（LKML 2017-11）](https://lkml.kernel.org/lkml/20171110193058.BECA7D88@viggo.jf.intel.com/) —— lseek 基准 5.2M / 3.0M / 2.2M 三档数据与 "5% 是个合适的整数……最差约 30%" 的开发者原话（2017）</li><li><a href="https://prod.lwn.net/Articles/752621" target="_blank" rel="noopener">LWN: A page-table isolation update（2018）</a> —— PTI 成本构成的背景报道与 PCID / ASID 的取舍（2018）</li><li>[Anand K Mistry (Google): [RFC PATCH v2 0/2] x86/speculation: Add finer control for when to issue IBPB（LKML 2021-04-29）](https://lore.kernel.org/linux-kselftest/20210429084410.783998-1-amistry@google.com/) —— ping-pong 延迟 7 µs → 91 µs、按 100 Hz 折算 0.9% 开销、双人视频通话中 IBPB 占 9% CPU（2021）</li><li><a href="https://lkml.org/lkml/2021/1/20/465" target="_blank" rel="noopener">Anand K. Mistry v1 RFC（lkml.org 归档，2021-01-20）</a> —— 同一主题的早期讨论：Chrome IPC 50,000 次 ping-pong 从 5579.49 ms 退化到 21396 ms（2021）</li><li><a href="https://lore.kernel.org/r/kvm/50c5d627-8975-184b-b50f-4cc02c5816c5c@intel.com/T/" target="_blank" rel="noopener">LKML 2018：Linus Torvalds 谈 IBPB / STIBP / IBRS 与 retpoline 取舍</a> —— "IBPB 约 4000 周期" 的量级估计与内核社区权衡 retpoline 的直接史料（2018）</li><li><a href="https://lkml.iu.edu/1905.2/00800.html" target="_blank" rel="noopener">LKML: x86/speculation/mds: Add mds_clear_cpu_buffers()（2019）</a> —— 补丁说明中 VERW 必须使用内存操作数变体 <code>verw m16</code> 的关键实现细节（2019）</li><li><a href="https://seclists.org/oss-sec/2023/q3/112" target="_blank" rel="noopener">oss-sec: Xen XSA-433 Zenbleed 讨论（2023）</a> —— "The microcode fix is far more performant than the chickenbit" 的直接引述（2023）</li><li><a href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/kernel/proton-pack.c" target="_blank" rel="noopener">Linux 内核源码 arch/arm64/kernel/proton-pack.c（git.kernel.org 永久链接）</a> —— 源码中的 BHB 清空循环 K 值清单，以及哪些 Arm 核不在受影响清单内（2025）</li></ul>
 <h4 id="sec-48">实测数据与工具</h4>
 <ul><li><a href="https://www.phoronix.com/review/amd-inception-benchmarks" target="_blank" rel="noopener">Phoronix: Benchmarking The Performance Impact To AMD Inception Mitigations（2023）</a> —— EPYC 7763 上四档缓解的定义，以及"off 档其余缓解保持默认"这一对比口径（2023）</li><li><a href="https://openbenchmarking.org/result/2308112-NE-EPYC7763124" target="_blank" rel="noopener">OpenBenchmarking 结果 2308112-NE-EPYC7763124</a> —— 上述四档配置的逐项原始基准结果（图表形式，可核对 54% 这一最坏值来自哪几项）（2023）</li><li><a href="https://www.tomshardware.com/news/amds-inception-fix-causes-up-to-54-performance-drop" target="_blank" rel="noopener">Tom's Hardware: AMD's Inception Fix Causes Up to 54% Performance Drop（2023）</a> —— 最坏档（IBPB）的汇总数字，即本文标题中"掉 54%"的直接出处（2023）</li><li><a href="https://www.tomshardware.com/news/intel-downfall-mitigation-performance-drop-linux" target="_blank" rel="noopener">Tom's Hardware: Intel Downfall 缓解实测</a> —— Xeon Platinum 8380 上 OSPRay 最高 −34%、i7-1165G7 上 −11%~−39%（2023）</li><li><a href="https://www.phoronix.com/review/amd-zen5-mitigations-off" target="_blank" rel="noopener">Phoronix: AMD Zen 5 Not Affected By Inception/SRSO, mitigations=off Yields No Benefit（2024）</a> —— 140+ 项基准在 Zen 5 上 <code>mitigations=off</code> 无收益，并列出 Zen 5 默认缓解清单（2024）</li><li><a href="https://www.phoronix.com/review/amd-zen5-eraps" target="_blank" rel="noopener">Phoronix: New AMD ERAPS Feature Yields Additional Performance Gains On Zen 5（2024）</a> —— ERAPS 的语义及其在 Zen 5 上带来的额外性能收益（2024）</li><li><a href="http://www.phoronix.com/news/Attack-Vector-Controls-6.17" target="_blank" rel="noopener">Phoronix: Attack Vector Controls 合入 Linux 6.17</a> —— 该特性合入主线的时间点与社区定位（2025）</li><li><a href="https://www.theregister.com/security/2026/08/07/mit-boffins-tontou-attack-slips-through-spectre-defenses-on-intel-and-amd-cpus/" target="_blank" rel="noopener">The Register: MIT boffins' TONTOU attack（2026-08-07）</a> —— 媒体佐证：端到端约 18 分钟的报道口径，以及 Intel / AMD / Arm 三方对 TONTOU 的公开立场（2026）</li><li><a href="https://theregister.com/2025/09/11/vmscape_spectre_vulnerability" target="_blank" rel="noopener">The Register: VMSCAPE（2025-09-11）</a> —— 32 B/s 泄漏率、772 秒提取密钥，以及约 10% 与约 1% 两档缓解开销（2025）</li><li><a href="https://www.theregister.com/security/2026/08/12/spectre-rears-its-ugly-head-again-as-researchers-show-some-risc-v-chips-are-susceptible/5286978" target="_blank" rel="noopener">The Register: RISC-V chips susceptible（2026-08-12）</a> —— 338 B/s 的报道口径，以及顺序核（in-order core）不受影响这一关键边界（2026）</li><li><a href="https://thehackernews.com/2025/01/new-slap-flop-attacks-expose-apple-m.html" target="_blank" rel="noopener">The Hacker News: New SLAP &amp; FLOP Attacks（2025-01）</a> —— SLAP / FLOP 如何利用 Apple LAP / LVP 特性构造新的指针解引用攻击面（2025）</li><li><a href="http://predictors.fail/" target="_blank" rel="noopener">SLAP / FLOP 作者站点（predictors.fail）</a> —— Georgia Tech 与 Ruhr University Bochum 团队论文的原始出处与复现材料（2025）</li><li><a href="https://www.hkcert.org/tc/security-news/new-hertzbleed-side-channel-attack-affects-intel-amd-cpus" target="_blank" rel="noopener">HKCERT: Hertzbleed</a> —— Intel / AMD 均不打算发布微码修复的立场，以及 CIRCL +5%、PQCrypto-SIDH +11% 的软件缓解实测（2022）</li><li><a href="https://www.zdnet.com/article/new-spectre-variant-4-our-patches-cause-up-to-8-performance-hit-warns-intel" target="_blank" rel="noopener">ZDNet: Intel 官方称 SSBD 代价 2–8%（2018）</a> —— SYSmark 2014 SE 总体 4%、SPECint_rate_base2006 上 2%（旧）/ 8%（新）的官方数字（2018）</li><li><a href="https://access.redhat.com/solutions/7027704" target="_blank" rel="noopener">Red Hat: GDS (CVE-2022-40982)</a> —— "真实向量化应用上为低个位数百分比"的厂商判断，以及 Skylake 上 CLWB 相关损失永久存在这一注意点（2023）</li><li><a href="https://ubuntu.com/security/vulnerabilities/gds-downfall" target="_blank" rel="noopener">Ubuntu: GDS / Downfall</a> —— 发行版对微码缓解默认开启的处置与 CVE 对应关系（2023）</li><li><a href="https://documentation.suse.com/sbp/security/html/SBP-Spectre-Meltdown-L1TF/index.html" target="_blank" rel="noopener">SUSE: Meltdown/Spectre/L1TF 性能影响白皮书</a> —— 发行版视角下各缓解开关的选择理由与实测数据（2019）</li><li><a href="https://www.bleepingcomputer.com/news/security/new-intel-cpu-flaws-leak-sensitive-data-from-privileged-memory/" target="_blank" rel="noopener">BleepingComputer: Intel BPI（CVE-2024-45332）</a> —— 5.6 KB/s、99.8% 准确率，固件缓解 2.7% 与软件缓解 1.6%–8.3% 的媒体口径（2025）</li><li><a href="https://www.qubes-os.org/news/2025/07/11/qsb-108" target="_blank" rel="noopener">Qubes OS QSB-108 / XSA-471（TSA）</a> —— TSA 仅影响 Zen 3/Zen 4（CPUID family 0x19）的判定与用户侧缓解建议（2025）</li><li><a href="https://git.irsamc.ups-tlse.fr/dsanchez/spectre-meltdown-checker/" target="_blank" rel="noopener">Spectre &amp; Meltdown Checker（speed47）</a> —— 逐 CVE 给出"是否需要微码 / 是否需要内核 / 性能影响"三栏的自查工具（2025）</li></ul>
+<p>结合<a href="branch-prediction-guide.html">分支预测</a>和<a href="rob-out-of-order-complete-guide.html">乱序执行</a>两篇文章，区分预测路径的选择、微操作执行与最终退休。</p>
+<div class="pager"><a href="power-and-frequency-management.html"><span class="k">← 上一篇</span>功耗与频率管理：性能的无形缰绳</a><a href="memory-order-and-lock-free.html"><span class="k">下一篇 →</span>内存序与无锁编程：从缓存一致性到硬件底层</a></div>
 <p class="tags"><span class="tag">推测执行</span><span class="tag">Spectre</span><span class="tag">Meltdown</span><span class="tag">retpoline</span><span class="tag">KPTI</span><span class="tag">IBPB</span><span class="tag">侧信道</span><span class="tag">微架构</span></p>
 <div class="pager">
   <a href="../reading.html"><span class="k">← 返回</span>扩展阅读</a>
   <a class="next" href="../modules/branch.html"><span class="k">所属模块 →</span>分支预测</a>
 </div>
 </main>
-  <aside class="toc"><h4>本页目录</h4><a href="#srso-mariadb-54-blender-1-4" class="lv2">一、现象：同一个 SRSO 补丁，MariaDB 掉 54% 而 Blender 只 +1.4%</a><a href="#sec-3" class="lv3">论点</a><a href="#epyc-7763" class="lv3">论据一：四档配置下，同一台 EPYC 7763 的九条曲线</a><a href="#ibpb-zen-93-1-239-2" class="lv3">论据二：IBPB 这条兜底路径，在最老的 Zen 上要付 93.1%–239.2%</a><a href="#cpu" class="lv3">论据三：一个反直觉的硬件事实——新旧 CPU 上，同一种缓解的贵贱会反转</a><a href="#google-lkml" class="lv3">论据四：一条完整可核的手算样本——Google 在 LKML 上报的那组数字</a><a href="#54" class="lv3">分析：把 −54% 拆开算一遍</a><a href="#kpti" class="lv3">KPTI：另一笔账，打在地址转换上</a><a href="#sec-10" class="lv3">小结：给你一台自测路径</a><a href="#sec-11" class="lv2">二、硬件全景：推测执行在哪些部件上留下痕迹，缓解又打在哪一级</a><a href="#2-1-pht" class="lv3">2.1 PHT / 方向预测器</a><a href="#2-2-btb" class="lv3">2.2 BTB / 间接分支预测器</a><a href="#2-3-bhb" class="lv3">2.3 BHB / 分支历史缓冲</a><a href="#2-4-rsb" class="lv3">2.4 RSB / 返回栈缓冲</a><a href="#2-5-store-buffer-line-fill-buffer" class="lv3">2.5 store buffer / Line Fill Buffer / 存储转发</a><a href="#2-6" class="lv3">2.6 调度器"错误完成"</a><a href="#2-7" class="lv3">2.7 向量寄存器文件</a><a href="#2-8-fp" class="lv3">2.8 FP 除法器</a><a href="#2-9-bug-zenbleed" class="lv3">2.9 寄存器清零 bug —— Zenbleed</a><a href="#2-10-apple" class="lv3">2.10 Apple 独有：数据依赖预测器</a><a href="#2-11-dvfs" class="lv3">2.11 DVFS / 频率侧信道</a><a href="#2-12" class="lv3">2.12 地址标记 / 地址转换</a><a href="#2-13" class="lv3">2.13 同步原语与虚拟化边界</a><a href="#2-14" class="lv3">2.14 缓解自身的时序窗口 —— 最新的一类</a><a href="#2-15-isa-barrier" class="lv3">2.15 ISA 级 barrier 横向表</a><a href="#sec-27" class="lv3">数据缺口清单（供最终「待完善事项」直接引用）</a><a href="#2018-2026" class="lv2">三、演进史：2018→2026 被逐个打破的五个假设</a><a href="#2018" class="lv3">假设一："推测执行的副作用看不见"（2018 之前 → 被打破）</a><a href="#ret-rsb-btb-retpoline" class="lv3">假设二："RET 走 RSB，不走 BTB"（retpoline 的基石 → 被打破）</a><a href="#sec-31" class="lv3">假设三："硬件按特权级隔离就安全了"（→ 被打穿）</a><a href="#sec-32" class="lv3">假设四："缓解是持续的"（→ 时间维度被打穿）</a><a href="#x86" class="lv3">假设五："非 x86 更安全"（→ 两条独立佐证同时打脸）</a><a href="#sec-34" class="lv3">被淘汰与被降级的思路</a><a href="#linux-6-17-attack-vector-controls-avc" class="lv3">收尾：Linux 6.17 的 Attack Vector Controls（AVC）</a><a href="#sec-36" class="lv3">小结：五个假设的保质期</a><a href="#2024-2026" class="lv2">四、真实处理器对比（2024–2026）：各家默认扛着哪些税</a><a href="#sec-38" class="lv3">横向对比表</a><a href="#sec-39" class="lv3">表后「数据来源」脚注区（逐行可点）</a><a href="#sec-40" class="lv3">逐家展开（按"当前状态"口径）</a><a href="#sec-41" class="lv3">可操作的结论：怎么判断自己在付哪些税</a><a href="#sec-42" class="lv2">收束：回到那个 −54%</a><a href="#sec-43" class="lv2">五、延伸知识点</a><a href="#sec-44" class="lv2">参考来源</a></aside>
+<aside class="toc"><h4>本页目录</h4><a href="#srso-mariadb-54-blender-1-4" class="lv2">一、现象：同一个 SRSO 补丁，MariaDB 掉 54% 而 Blender 只 +1.4%</a><a href="#sec-3" class="lv3">论点</a><a href="#epyc-7763" class="lv3">论据一：四档配置下，同一台 EPYC 7763 的九条曲线</a><a href="#ibpb-zen-93-1-239-2" class="lv3">论据二：IBPB 这条兜底路径，在最老的 Zen 上要付 93.1%–239.2%</a><a href="#cpu" class="lv3">论据三：一个反直觉的硬件事实——新旧 CPU 上，同一种缓解的贵贱会反转</a><a href="#google-lkml" class="lv3">论据四：一条完整可核的手算样本——Google 在 LKML 上报的那组数字</a><a href="#54" class="lv3">分析：把 −54% 拆开算一遍</a><a href="#kpti" class="lv3">KPTI：另一笔账，打在地址转换上</a><a href="#sec-10" class="lv3">小结：给你一台自测路径</a><a href="#sec-11" class="lv2">二、硬件全景：推测执行在哪些部件上留下痕迹，缓解又打在哪一级</a><a href="#2-1-pht" class="lv3">2.1 PHT / 方向预测器</a><a href="#2-2-btb" class="lv3">2.2 BTB / 间接分支预测器</a><a href="#2-3-bhb" class="lv3">2.3 BHB / 分支历史缓冲</a><a href="#2-4-rsb" class="lv3">2.4 RSB / 返回栈缓冲</a><a href="#2-5-store-buffer-line-fill-buffer" class="lv3">2.5 store buffer / Line Fill Buffer / 存储转发</a><a href="#2-6" class="lv3">2.6 调度器&quot;错误完成&quot;</a><a href="#2-7" class="lv3">2.7 向量寄存器文件</a><a href="#2-8-fp" class="lv3">2.8 FP 除法器</a><a href="#2-9-bug-zenbleed" class="lv3">2.9 寄存器清零 bug —— Zenbleed</a><a href="#2-10-apple" class="lv3">2.10 Apple 独有：数据依赖预测器</a><a href="#2-11-dvfs" class="lv3">2.11 DVFS / 频率侧信道</a><a href="#2-12" class="lv3">2.12 地址标记 / 地址转换</a><a href="#2-13" class="lv3">2.13 同步原语与虚拟化边界</a><a href="#2-14" class="lv3">2.14 缓解自身的时序窗口 —— 最新的一类</a><a href="#2-15-isa-barrier" class="lv3">2.15 ISA 级 barrier 横向表</a><a href="#sec-27" class="lv3">数据缺口清单（供最终「待完善事项」直接引用）</a><a href="#2018-2026" class="lv2">三、演进史：2018→2026 被逐个打破的五个假设</a><a href="#2018" class="lv3">假设一：&quot;推测执行的副作用看不见&quot;（2018 之前 → 被打破）</a><a href="#ret-rsb-btb-retpoline" class="lv3">假设二：&quot;RET 走 RSB，不走 BTB&quot;（retpoline 的基石 → 被打破）</a><a href="#sec-31" class="lv3">假设三：&quot;硬件按特权级隔离就安全了&quot;（→ 被打穿）</a><a href="#sec-32" class="lv3">假设四：&quot;缓解是持续的&quot;（→ 时间维度被打穿）</a><a href="#x86" class="lv3">假设五：&quot;非 x86 更安全&quot;（→ 两条独立佐证同时打脸）</a><a href="#sec-34" class="lv3">被淘汰与被降级的思路</a><a href="#linux-6-17-attack-vector-controls-avc" class="lv3">收尾：Linux 6.17 的 Attack Vector Controls（AVC）</a><a href="#sec-36" class="lv3">小结：五个假设的保质期</a><a href="#2024-2026" class="lv2">四、真实处理器对比（2024–2026）：各家默认扛着哪些税</a><a href="#sec-38" class="lv3">横向对比表</a><a href="#sec-39" class="lv3">表后「数据来源」脚注区（逐行可点）</a><a href="#sec-40" class="lv3">逐家展开（按&quot;当前状态&quot;口径）</a><a href="#sec-41" class="lv3">可操作的结论：怎么判断自己在付哪些税</a><a href="#sec-42" class="lv2">收束：回到那个 −54%</a><a href="#sec-43" class="lv2">五、延伸知识点</a><a href="#sec-44" class="lv2">参考来源</a></aside>
 </div>
 <footer>
   本站为 <a href="https://www.leetcpu.com/">leetcpu.com</a> 课程与题目的中文整理版，
-  仅用于学习交流；题目、代码版权归原站所有。内容由程序从公开页面整理并人工撰写优化报告。
+  原站编程题与代码版权归原作者所有。分析题、中文解析与交互实验由本站补充，仅供学习交流。
 </footer>
 <script src="../assets/search.js"></script>
 <script src="../assets/app.js"></script>
+
 </body>
 </html>

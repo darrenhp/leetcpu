@@ -626,3 +626,4 @@ MariaDB 从 590 掉到 274，不是因为 SRSO 缓解"很贵"，而是因为两�
 - [Qubes OS QSB-108 / XSA-471（TSA）](https://www.qubes-os.org/news/2025/07/11/qsb-108) —— TSA 仅影响 Zen 3/Zen 4（CPUID family 0x19）的判定与用户侧缓解建议（2025）
 - [Spectre & Meltdown Checker（speed47）](https://git.irsamc.ups-tlse.fr/dsanchez/spectre-meltdown-checker/) —— 逐 CVE 给出"是否需要微码 / 是否需要内核 / 性能影响"三栏的自查工具（2025）
 
+结合[分支预测](branch-prediction-guide.html)和[乱序执行](rob-out-of-order-complete-guide.html)两篇文章，区分预测路径的选择、微操作执行与最终退休。

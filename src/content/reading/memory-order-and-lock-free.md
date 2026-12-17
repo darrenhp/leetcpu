@@ -110,4 +110,6 @@ ARM（特别是早期的 ARMv7/v8）和 RISC-V 采用弱内存模型，允许几
 3. **理解内存序语义**：在 C++11/Rust 中，合理使用 `memory_order_relaxed`、`acquire` 和 `release`。在 ARM/RISC-V 架构下，过度使用 `memory_order_seq_cst` 会导致性能灾难。
 
 **扩展阅读：**
-关于缓存行在多核间传递的具体状态流转（M/E/S/I 的转换过程），请参考我们的 [《缓存一致性协议全景图》](./cache-hierarchy-and-mesi.md)。理解了 MESI 状态机的底层开销，你就能真正明白为什么即使是无锁操作，在发生核心争用时也会极其昂贵。
+关于缓存行在多核间传递的具体状态流转（M/E/S/I 的转换过程），请参考我们的 [《缓存层次完全指南》的一致性章节](cache-hierarchy-complete-guide.html#2-4-mesi-moesi)。理解了 MESI 状态机的底层开销，你就能真正明白为什么即使是无锁操作，在发生核心争用时也会极其昂贵。
+
+写入热点跨越两个处理器插槽时，还要考虑[互连与 NUMA](interconnect-topology-numa.html)的传输成本。可用[发布与获取练习](../problems/publish-acquire.html)检查同步关系。

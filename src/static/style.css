@@ -351,3 +351,60 @@ details[open] summary { margin-bottom: 8px; }
 h2:hover .section-anchor, h3:hover .section-anchor { opacity: 1; }
 
 footer { border-top: 1px solid var(--border); padding: 22px 40px; color: var(--text-dim); font-size: 13.2px; }
+
+/* 学习记录、筛选和工具 */
+html { scroll-padding-top: 74px; }
+main { overflow-wrap: anywhere; }
+main summary { cursor: pointer; color: var(--accent); }
+.answer > summary { padding: 14px; background: var(--accent-soft); border-radius: var(--radius); }
+.table-scroll, .visual { max-width: 100%; overflow-x: auto; }
+.table-scroll table { min-width: 510px; }
+#plist td:nth-child(2) { min-width: 190px; }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin: 14px 0 20px; }
+.controls label { font-size: 13px; color: var(--text-soft); max-width: 100%; }
+.controls input, .controls select, .controls button, #commands button {
+  display: block; border-radius: 6px; padding: 7px 12px; font: inherit;
+  font-size: 14px; color: var(--text); border: 1px solid var(--border-strong); background: var(--panel);
+}
+.controls input, .controls select { width: 100%; margin-top: 4px; }
+.controls input[type=number] { width: 134px; }
+.controls button, #commands button { cursor: pointer; }
+.controls button:hover, #commands button:hover { border-color: var(--accent); }
+main button[aria-pressed=true] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.completed::before { content: "✓ "; color: var(--ok); }
+#progress progress { accent-color: var(--accent); width: 100%; }
+#progress a { display: block; padding: 9px 0; border-bottom: 1px solid var(--border); }
+#commands { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+#commands code { padding: 8px; white-space: pre-wrap; }
+.lab { margin-top: 32px; padding: 22px; border: 1px solid var(--border); border-radius: 12px; }
+.lab h2 { margin-top: 0; }
+.lab output { display: block; color: var(--accent); font-weight: 600; background: var(--accent-soft); padding: 14px; border-radius: 6px; }
+.visual { max-height: 360px; margin: 12px 0; }
+.visual svg { display: block; width: 100%; max-width: 680px; }
+.visual th { position: sticky; top: 0; background: var(--bg-soft); }
+.trace { display: flex; flex-wrap: wrap; gap: 5px; }
+.trace span { font: 13px var(--mono); padding: 5px 8px; border-radius: 5px; border: 1px solid; }
+.hit { color: var(--ok); }
+.miss { color: var(--danger); }
+@media (max-width: 1080px) {
+  html { scroll-padding-top: 112px; }
+  .topbar { flex-wrap: wrap; height: auto; gap: 5px; padding: 8px 12px; }
+  .topnav { order: 5; margin: 0; width: 100%; overflow-x: auto; white-space: nowrap; }
+  .topnav a { padding: 5px 8px; }
+  .searchbox { position: static; }
+  #results { top: 45px; right: 10px; width: min(400px, 95vw); }
+  .sidebar { top: 100px; }
+}
+@media (min-width: 701px) {
+  .guides { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .topnav { gap: 0; justify-content: space-between; }
+  .topnav a { font-size: clamp(11px, 3.2vw, 14px); padding: 6px 2px; }
+  .brand { font-size: 14px; gap: 5px; }
+  .searchbox input { width: 32vw; }
+  .g2, .g3 { grid-template-columns: 1fr; }
+  .lab { padding: 12px; }
+  .controls { gap: 6px; }
+  .controls input[type=number] { width: 112px; }
+}

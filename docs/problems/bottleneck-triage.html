@@ -11,9 +11,9 @@
 <body data-root="../">
 <header class="topbar">
   <a class="brand" href="../index.html"><span class="dot">C</span>LeetCPU 中文站</a>
-  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="">知识模块</a><a href="../problems.html" class="on">全部题目</a><a href="../reading.html" class="">扩展阅读</a></nav>
+  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="">知识模块</a><a href="../problems.html" class="on">全部题目</a><a href="../reading.html" class="">扩展阅读</a><a href="../tools.html" class="">工具与实验</a><a href="../study.html" class="">学习记录</a></nav>
   <div class="searchbox">
-    <input id="q" type="search" placeholder="搜索题目 / 模块 / 文章…" autocomplete="off">
+    <input id="q" type="search" aria-label="全文搜索" placeholder="全文搜索 / 代码 / 指标…" autocomplete="off">
     <div id="results"></div>
   </div>
   <button class="iconbtn" data-theme-toggle title="切换明暗主题">◐</button>
@@ -32,6 +32,8 @@
     <a href="../index.html#overview">题目总览</a>
     <a href="../index.html#modules">知识模块</a>
     <a href="../index.html#reading">扩展阅读</a>
+    <a href="../tools.html" class="">工具与实验</a>
+    <a href="../study.html" class="">学习记录</a>
   </div>
 </details>
 <details class="side-group" name="side-tab">
@@ -60,7 +62,7 @@
       <span class="side-arrow">▶</span>
       <a href="../problems.html" class="side-title on">全部题目</a>
     </span>
-    <span class="side-count">26</span>
+    <span class="side-count">40</span>
   </summary>
   <div class="side-body">
     <a href="../problems.html" class="">题目总览</a>
@@ -69,6 +71,8 @@
     <a href="../problems/branchless-score-window.html" class=""><span class="num">10</span>区间计分：用无符号技巧消除分支</a>
     <a href="../problems/masked-saxpy-branchless.html" class=""><span class="num">20</span>掩码 SAXPY：去分支换取吞吐</a>
     <a href="../problems/lookup-table-grade-bands.html" class=""><span class="num">22</span>等级分档：用查表替代嵌套分支</a>
+    <a href="../problems/indirect-targets.html" class=""><span class="num">30</span>间接跳转的目标序列</a>
+    <a href="../problems/sort-branch-break-even.html" class=""><span class="num">31</span>排序何时回本</a>
     <div class="side-subhead">缓存层次</div>
     <a href="../problems/matrix-multiply-tiling.html" class=""><span class="num">02</span>矩阵乘法：分块与转置</a>
     <a href="../problems/particle-struct-repacking.html" class=""><span class="num">08</span>粒子结构体：AoS 转 SoA</a>
@@ -77,6 +81,10 @@
     <a href="../problems/3d-loop-interchange.html" class=""><span class="num">14</span>三维数组：修正循环顺序</a>
     <a href="../problems/binary-search-eytzinger.html" class=""><span class="num">15</span>二分查找：Eytzinger 布局 + 预取</a>
     <a href="../problems/row-major-cache-locality.html" class=""><span class="num">17</span>二维网格求和：修正列优先遍历</a>
+    <a href="../problems/false-sharing.html" class=""><span class="num">27</span>两个计数器为何互相拖慢</a>
+    <a href="../problems/cache-set-stride.html" class=""><span class="num">28</span>多一列消除组冲突</a>
+    <a href="../problems/atomic-contention.html" class=""><span class="num">38</span>热点原子计数器分片</a>
+    <a href="../problems/publish-acquire.html" class=""><span class="num">39</span>发布数据需要什么内存序</a>
     <div class="side-subhead">ILP 与流水线</div>
     <a href="../problems/reduction-tree-ilp.html" class=""><span class="num">03</span>规约树：打断依赖链</a>
     <a href="../problems/bitset-popcount-throughput.html" class=""><span class="num">07</span>位图统计：用 popcount 硬件替代逐位扫描</a>
@@ -84,20 +92,28 @@
     <a href="../problems/streaming-square-sum.html" class=""><span class="num">16</span>流式平方和：多累加器提升 ILP</a>
     <a href="../problems/saxpy-auto-vectorize.html" class=""><span class="num">18</span>SAXPY：解锁自动向量化</a>
     <a href="../problems/dot-product-eight-accumulators.html" class=""><span class="num">21</span>点积：八个累加器</a>
+    <a href="../problems/port-pressure.html" class=""><span class="num">32</span>执行端口的分配下界</a>
+    <a href="../problems/recurrence-chains.html" class=""><span class="num">33</span>需要多少独立累加器</a>
     <div class="side-subhead">内存层次与延迟隐藏</div>
     <a href="../problems/interleaved-pointer-chasing.html" class=""><span class="num">04</span>指针追逐：恢复内存级并行</a>
     <a href="../problems/strided-sum-prefetch.html" class=""><span class="num">06</span>跨步求和：用预取隐藏延迟</a>
     <a href="../problems/irregular-gather-prefetch.html" class=""><span class="num">12</span>不规则聚集：为随机访问提前预取</a>
+    <a href="../problems/streaming-stores.html" class=""><span class="num">29</span>流式写入能省多少带宽</a>
+    <a href="../problems/prefetch-distance.html" class=""><span class="num">36</span>预取应该提前多远</a>
+    <a href="../problems/numa-first-touch.html" class=""><span class="num">37</span>谁先触页，谁拥有本地数据</a>
     <div class="side-subhead">ROB 与乱序执行</div>
     <a href="../problems/bottleneck-triage.html" class="on"><span class="num">05</span>瓶颈会诊：一次修好三个问题</a>
-    <a href="../problems/single-bottleneck-rob.html" class=""><span class="num">25</span>ROB：单瓶颈前置分析</a>
+    <a href="../problems/single-bottleneck-rob.html" class=""><span class="num">25</span>ROB 与并发未命中</a>
+    <a href="../problems/perf-diagnosis.html" class=""><span class="num">40</span>IPC 降了，程序却更快</a>
     <div class="side-subhead">前端与指令缓存</div>
-    <a href="../problems/loop-unroll-uop-cache.html" class=""><span class="num">23</span>前端：循环展开与微指令缓存</a>
+    <a href="../problems/loop-unroll-uop-cache.html" class=""><span class="num">23</span>循环展开与微指令缓存</a>
     <div class="side-subhead">TLB 与地址转换</div>
     <a href="../problems/gather-reorder-cache-clustering.html" class=""><span class="num">19</span>聚集重排：按页聚簇访问</a>
-    <a href="../problems/huge-page-benefit.html" class=""><span class="num">26</span>TLB：大页（Huge Pages）的收益判定</a>
+    <a href="../problems/huge-page-benefit.html" class=""><span class="num">26</span>大页收益判定</a>
     <div class="side-subhead">SIMD 与向量化</div>
-    <a href="../problems/gather-efficiency-threshold.html" class=""><span class="num">24</span>SIMD：向量收集（Gather）的效率阈值</a>
+    <a href="../problems/gather-efficiency-threshold.html" class=""><span class="num">24</span>向量收集的效率阈值</a>
+    <a href="../problems/vector-alignment.html" class=""><span class="num">34</span>跨行向量加载</a>
+    <a href="../problems/vector-tail.html" class=""><span class="num">35</span>向量尾部的安全边界</a>
   </div>
 </details>
 <details class="side-group" name="side-tab">
@@ -106,7 +122,7 @@
       <span class="side-arrow">▶</span>
       <a href="../reading.html" class="side-title ">扩展阅读</a>
     </span>
-    <span class="side-count">13</span>
+    <span class="side-count">17</span>
   </summary>
   <div class="side-body">
     <a href="../reading.html" class="">文章总览</a>
@@ -121,8 +137,11 @@
     <div class="side-subhead">内存层次与延迟隐藏</div>
     <a href="../reading/interconnect-topology-numa.html" class="" title="跨 CCD/跨 socket 的互连拓扑 (Cross-CCD/socket Interconnect Topology)">跨 CCD/跨 socket 的互连拓扑 (Cross-CCD/socket Interconnect Topology)</a>
     <a href="../reading/memory-hierarchy-latency-hiding.html" class="" title="内存层次与延迟隐藏：从指针追逐说起">内存层次与延迟隐藏：从指针追逐说起</a>
+    <a href="../reading/benchmark-practice.html" class="" title="基准测试：如何判断 3% 的提升是否可信">基准测试：如何判断 3% 的提升是否可信</a>
     <div class="side-subhead">ROB 与乱序执行</div>
     <a href="../reading/rob-out-of-order-complete-guide.html" class="" title="ROB 与乱序执行完全指南：一次瓶颈会诊的完整拆解">ROB 与乱序执行完全指南：一次瓶颈会诊的完整拆解</a>
+    <a href="../reading/perf-practice.html" class="" title="Linux perf：从整段计数到热点指令">Linux perf：从整段计数到热点指令</a>
+    <a href="../reading/topdown-practice.html" class="" title="Top-Down：用流水线槽位定位瓶颈">Top-Down：用流水线槽位定位瓶颈</a>
     <div class="side-subhead">前端与指令缓存</div>
     <a href="../reading/frontend-and-instruction-cache.html" class="" title="前端与指令缓存：为什么过度展开反而更慢">前端与指令缓存：为什么过度展开反而更慢</a>
     <div class="side-subhead">TLB 与地址转换</div>
@@ -130,8 +149,9 @@
     <div class="side-subhead">SIMD 与向量化</div>
     <a href="../reading/power-and-frequency-management.html" class="" title="功耗与频率管理：性能的无形缰绳">功耗与频率管理：性能的无形缰绳</a>
     <a href="../reading/simd-vectorization-complete-guide.html" class="" title="SIMD 与向量化完全指南：从 SAXPY 到 AVX10 与矩阵扩展">SIMD 与向量化完全指南：从 SAXPY 到 AVX10 与矩阵扩展</a>
+    <a href="../reading/assembly-practice.html" class="" title="从 C 到汇编：判断分支和向量化是否生效">从 C 到汇编：判断分支和向量化是否生效</a>
     <div class="side-subhead">其他文章</div>
-    <a href="../reading/memory-order-and-lock-free.html" class="" title=""内存序与无锁编程：从缓存一致性到硬件底层"">"内存序与无锁编程：从缓存一致性到硬件底层"</a>
+    <a href="../reading/memory-order-and-lock-free.html" class="" title="内存序与无锁编程：从缓存一致性到硬件底层">内存序与无锁编程：从缓存一致性到硬件底层</a>
   </div>
 </details></nav>
   <main>
@@ -139,21 +159,24 @@
   <span class="badge">05</span>
   <span class="badge hard">困难</span>
   <span class="badge mod" style="background:#2dd4bf">ROB 与乱序执行</span>
-  <span class="sub">综合诊断 · Perceptron BP · realistic config</span>
+  <span class="sub">综合诊断 · 原站 · Perceptron BP · realistic config</span>
 </div>
 <h1>瓶颈会诊：一次修好三个问题</h1>
-<p class="lead">访存跨行、分支随机、冗余依赖 —— 三处病灶需要同时处理。</p>
-<p class="sub">原始英文标题：Bottleneck Triage — Diagnose and Fix</p>
+
+<p class="lead">访存跨行、分支随机、冗余依赖 —— 三处病灶需要同时处理。</p><p class="sub">Bottleneck Triage — Diagnose and Fix</p>
 
 <h2 id="statement">题面</h2>
 <p>这个负载之所以慢，有几个相互独立的原因。基线指标：IPC 0.7（目标 &gt; 3.0）、L1 MPKI 36.0（目标 &lt; 4.0）、Branch MPKI 18.0（目标 &lt; 2.0）。</p><p>起始代码同时混合了三种瓶颈：局部性差、分支不可预测、以及不必要的依赖压力。</p><p>请结合计数器、源码与汇编定位这些问题，并重写循环使三个目标<strong>同时</strong>达成。</p>
 <div class="callout"><b>任务</b><br>重写 <code>long solve(int *arr, int n)</code>，返回正确的总和，同时修复基线中的分支、缓存局部性与依赖问题。</div>
 
+
+<h3 id="expected">正确性要求</h3>
+<p>返回精确的参考总和，并在同一次运行中达到所有性能目标。</p>
+<details><summary>查看原文</summary><p>Return the exact reference total and satisfy every published performance target in the same run.</p></details>
 <h3 id="constraints">约束</h3>
 <ul><li>输出必须匹配参考总和</li><li>N = 100000，固定种子</li><li>三个目标必须同时达成</li><li>允许 SIMD</li><li>允许改变遍历顺序与控制流</li></ul>
 
-<h3 id="examples">示例</h3>
-<div class="kv"><div><b>输入</b>arr = 100,000 个整数，以步长 16 采样</div><div><b>输出</b>所有满足 <code>val &amp; 1</code> 的元素之和</div><div><b>说明</b>基线中的 <code>sum = sum + (val * 0)</code> 是人为制造的冗余依赖，实际不改变结果，必须识别并删除。</div></div>
+<h3 id="examples">示例</h3><div class="kv"><div><b>输入</b>arr = 100,000 个整数，以步长 16 采样</div><div><b>输出</b>所有满足 <code>val &amp; 1</code> 的元素之和</div><div><b>说明</b>基线中的 <code>sum = sum + (val * 0)</code> 是人为制造的冗余依赖，实际不改变结果，必须识别并删除。</div></div>
 
 <h2 id="targets">指标目标</h2>
 <table><thead><tr><th style="width:170px">指标</th><th style="width:130px">目标</th><th>含义</th></tr></thead>
@@ -217,30 +240,34 @@ long solve(int *arr, int n) {
 "></pre>
 </div>
 
+
+
 <h2 id="report">优化报告</h2>
 <table><thead><tr><th style="width:120px">维度</th><th>内容</th></tr></thead><tbody>
 <tr><td><b>核心瓶颈</b></td><td>复合瓶颈（分支 + 缓存 + 依赖）</td></tr>
-<tr><td><b>一句话思路</b></td><td>访存跨行、分支随机、冗余依赖 —— 三处病灶需要同时处理。</td></tr>
+
 <tr><td><b>报告摘要</b></td><td>三个病灶逐一清除：①把 <code>arr[i*16]</code> 打包成连续数组消除跨行访问；②把 <code>if (val &amp; 1)</code> 改写成算术掩码消除分支；③删除 <code>sum + (val*0)</code> 冗余依赖并引入 4 个累加器。</td></tr>
 </tbody></table>
 
 <h3 id="r1">瓶颈定位</h3><p><strong>缓存</strong>：<code>arr[i * 16]</code> 的相邻访问间隔 64 字节，每次恰好落在一条新的缓存行上，L1 MPKI 高达 36。</p><p><strong>分支</strong>：<code>if (val &amp; 1)</code> 在随机数据上接近 50/50，Branch MPKI 达 18，每次误预测清空流水线。</p><p><strong>依赖</strong>：<code>sum = sum + (val * 0)</code> 既无意义又在累加器上制造了一次额外的串行依赖，把关键路径硬生生拉长一倍。</p><h3 id="r2">优化思路</h3><p>先把要用的数据<strong>打包</strong>到连续数组 <code>packed[i] = arr[i*16]</code>：一次 O(n) 的顺序化预处理，把跨行随机访问变成流式扫描。</p><p>把条件累加改写成 <code>s += (long)(v &amp; 1) * v</code>：<code>v &amp; 1</code> 得到 0 或 1，乘法天然实现了"条件相加"，无需任何分支。</p><p>删除 <code>val * 0</code>，并用 4 个独立累加器 + 4 路展开打破累加链。</p><h3 id="r3">关键改动</h3><p>预处理阶段把稀疏采样结果紧凑存放，后续所有访问都是 stride-1，缓存行利用率 100%。</p><p>热循环中不再有任何条件跳转，Branch MPKI 降到接近 0。</p><p>4 路展开让 4 组「与、乘、加」彼此独立，乱序核可以充分重叠。</p><h3 id="r4">为什么更快</h3><p>打包后每条缓存行承载 16 个整数，L1 MPKI 从 36 降到个位数。</p><p>分支消除后不再有流水线清空，前端可以全速供指。</p><p>依赖链被拆成 4 条，IPC 从 0.7 提升到 3 以上。</p><p>三个指标必须一起看：只修其中一项时，另外两项会成为新的瓶颈，目标仍无法达成。</p><h3 id="r5">常见误区</h3><p>只优化一处：本题刻意让三个瓶颈相当，任何单点优化都会被剩下的瓶颈顶住。</p><p>忽略 <code>val * 0</code> 看似无害：编译器在 <code>-O0</code> 或未开启优化时不会消除它，它会真实出现在热循环的关键路径上。</p><p>认为打包需要额外内存就不划算：相对于 100 轮/多次复用，这一次 O(n) 拷贝的收益远大于成本。</p>
 
-<div class="callout"><b>要点速记</b><ul style="margin:6px 0 0"><li>先打包后计算</li><li>掩码乘法替代分支</li><li>删除无意义的依赖</li></ul></div>
+<div class="callout"><b>要点速记</b><ul><li>先打包后计算</li><li>掩码乘法替代分支</li><li>删除无意义的依赖</li></ul></div>
 <div class="callout warn"><b>常见误区与边界条件</b><ul style="margin:6px 0 0"><li>单点优化无法达成复合目标</li><li>必须三项指标同时验证</li></ul></div>
+
 
 <div class="pager">
   <a href="../problems/interleaved-pointer-chasing.html"><span class="k">← 上一题</span>指针追逐：恢复内存级并行</a>
   <a class="next" href="../problems/strided-sum-prefetch.html"><span class="k">下一题 →</span>跨步求和：用预取隐藏延迟</a>
 </div>
 </main>
-  <aside class="toc"><h4>本页目录</h4><a href="#statement">题面</a><a href="#constraints">约束</a><a href="#examples">示例</a><a href="#targets">指标目标</a><a href="#starter">起始代码</a><a href="#solution">参考解答</a><a href="#report">优化报告</a><a href="#r1">· 瓶颈定位</a><a href="#r2">· 优化思路</a><a href="#r3">· 关键改动</a><a href="#r4">· 为什么更快</a><a href="#r5">· 常见误区</a></aside>
+<aside class="toc"><h4>本页目录</h4><a href="#statement">题面</a><a href="#expected">正确性要求</a><a href="#constraints">约束</a><a href="#examples">示例</a><a href="#targets">指标目标</a><a href="#starter">起始代码</a><a href="#solution">参考解答</a><a href="#report">优化报告</a><a href="#r1">瓶颈定位</a><a href="#r2">优化思路</a><a href="#r3">关键改动</a><a href="#r4">为什么更快</a><a href="#r5">常见误区</a></aside>
 </div>
 <footer>
   本站为 <a href="https://www.leetcpu.com/">leetcpu.com</a> 课程与题目的中文整理版，
-  仅用于学习交流；题目、代码版权归原站所有。内容由程序从公开页面整理并人工撰写优化报告。
+  原站编程题与代码版权归原作者所有。分析题、中文解析与交互实验由本站补充，仅供学习交流。
 </footer>
 <script src="../assets/search.js"></script>
 <script src="../assets/app.js"></script>
+
 </body>
 </html>

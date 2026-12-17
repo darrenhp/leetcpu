@@ -1,112 +1,94 @@
 # LeetCPU 中文站
 
-把 [leetcpu.com](https://www.leetcpu.com/) 的课程与题库整理成中文静态站点：**8 个知识模块 + 22 道题目**，
-每题配一份完整的**优化报告**，说明「慢在哪、怎么改、为什么更快、什么时候不该这么改」。
-**不做代码提交与在线仿真** —— 所有代码静态展示，可一键复制。
+[访问站点](https://darrenhp.github.io/leetcpu/) · [题库](https://darrenhp.github.io/leetcpu/problems.html) · [工具与实验](https://darrenhp.github.io/leetcpu/tools.html)
 
-## 生成与预览
+全站 71 页，包含 8 个知识模块、22 道原站编程题、18 道本站分析题和 17 篇扩展阅读。编程题提供中文正确性要求、原文、指标目标、起始代码、参考实现与优化报告。分析题可先独立推导，再展开答案查看验证方法与适用边界。
 
-```bash
-cd leetcpu
-python src/build.py                # 生成到仓库根的 ./docs（约 1 秒，仅标准库）
-python src/build.py --out ../docs  # 也可以显式指定输出目录
+## 运行
+
+使用 Python 3.12 或更高版本，构建只依赖标准库。在仓库根目录运行以下命令。
+
+```sh
+python3 src/build.py
+python3 -m http.server 8000 --directory docs
 ```
 
-直接用浏览器打开 `docs/index.html` 即可（搜索、主题切换、代码高亮在 `file://` 下同样可用）。
+访问 <http://localhost:8000/>。直接打开 `docs/index.html` 也能搜索正文、代码和指标，运行三个教学实验。收藏、完成状态、稍后读和最近访问由 localStorage 按站点路径保存，浏览器在 file 模式下可能隔离各页记录。记录不会上传或跨设备同步。
 
-## 在线地址
+站点使用 GitHub Pages 从 main 的 docs 目录发布。提交源码改动时请一并提交重建的 docs。自定义输出可使用 `python3 src/build.py --out /tmp/leetcpu-preview`，生成器会重建目标目录下的 assets、modules、problems 和 reading 子目录。
 
-<https://darrenhp.github.io/leetcpu/>
+## 工具与实验
 
-GitHub Pages 从本仓库 `main` 分支的 `/docs` 目录发布，推送后约 1–2 分钟生效。
+四篇指南用 [scan.c](src/static/scan.c) 串起基准测试、Linux perf、Top-Down 和汇编分析。示例程序的校验和为 `6584622808884`。硬件事件取决于处理器、系统和权限。
 
-## 目录结构
+| 实验 | 可调参数 | 观察结果 |
+| --- | --- | --- |
+| Cache | 容量、相联度、步长、访问次数 | 组映射、两轮命中情况 |
+| 分支预测 | 1 位或 2 位预测器、T/N 序列 | 状态变化和预测准确率 |
+| Roofline | 计算峰值、带宽、算术强度 | 理论上限、拐点和受限因素 |
 
-仓库分为三层：`src/`（源码与内容）、`docs/`（生成产物）、`tools/`（辅助工具）。
+实验采用简化模型。在线提交 C 代码与 ChampSim 仿真请使用 [LeetCPU 原站](https://www.leetcpu.com/)。
 
-```
-leetcpu/
-├── src/                        站点生成器与全部内容资产
-│   ├── build.py                站点生成器（Python 标准库，无依赖）
-│   ├── content/
-│   │   ├── modules_zh.py       8 个知识模块的中文讲解 + 模块↔题目映射
-│   │   ├── problems_zh_a.py    第 1–11 题的中文题面与优化报告
-│   │   ├── problems_zh_b.py    第 12–22 题的中文题面与优化报告
-│   │   └── reading/            扩展阅读：Markdown 源文件（front matter + 正文）
-│   ├── data/                   源数据快照（仓库自包含，克隆即可重建）
-│   │   ├── problems.json
-│   │   └── dataset_curriculum.json
-│   └── static/
-│       ├── style.css           明暗双主题样式
-│       └── app.js              搜索 / 主题 / C 代码高亮 / 复制 / 筛选
-├── docs/                       生成产物（33 个页面 + 4 个资源 + .nojekyll）
-│   ├── index.html              首页：概览、题目总览表、模块卡片
-│   ├── modules.html            模块总览与模块↔题目对应表
-│   ├── modules/<id>.html       8 个模块页
-│   ├── problems.html           22 题列表（按模块筛选）
-│   ├── problems/<slug>.html    22 个题目页
-│   ├── reading.html            扩展阅读首页
-│   ├── reading/<slug>.html     文章页（由 Markdown 渲染，右侧 TOC 自动生成）
-│   └── assets/                 style.css / app.js / search.json / search.js
-└── tools/
-    └── leetcpu-scraper/        上游抓取器源码 + 结构化数据产物
-        ├── leetcpu_scraper/    抓取器实现
-        ├── main.py
-        ├── tests/
-        ├── requirements.txt
-        └── output/
-            ├── problems.json          题面 / 指标 / 代码的原始快照
-            ├── problems.csv
-            ├── problems.jsonl
-            ├── dataset_curriculum.json
-            ├── SUMMARY.md             抓取结果概览
-            └── page_text.txt
-```
+## 内容维护
 
-## 扩展阅读
+| 路径 | 用途 |
+| --- | --- |
+| `src/build.py` | HTML 生成、Markdown 渲染、全文索引、页面检查 |
+| `src/data/` | 原站 problems.json 与 dataset_curriculum.json 快照 |
+| `src/content/modules_zh.py` | 中文课程与原站题目映射 |
+| `src/content/problems_zh_a.py`、`problems_zh_b.py`、`expected.py` | 原站题面中文整理、优化报告和正确性要求 |
+| `src/content/problems_zh_c.py` | 本站分析题、编号、模块和解析 |
+| `src/content/reading/` | 扩展阅读 Markdown |
+| `src/content/tools.html`、`study.html` | 工具和学习记录页 |
+| `src/static/` | 样式、浏览器脚本与示例程序 |
+| `tools/leetcpu-scraper/` | 原站抓取器和历史输出 |
+| `tools/upstream.py` | 对比原站和显式导入快照 |
 
-比题目页更长、更完整的专题文章，源文件是 `src/content/reading/*.md`（带 front matter 的 Markdown，
-正文原样保留，由 `src/build.py` 内的纯标准库渲染器转成 HTML）。新增文章只需往该目录放一个 `.md`：
+新增文章可按下列格式创建 Markdown 文件，文件名作为页面 slug。module 使用 modules_zh.py 中的模块 ID，order 较小的文章靠前。文章间使用相对链接并以 .html 结尾。
 
-```
+```markdown
 ---
 title: 文章标题
-module: branch        # 可选：关联的模块 id，留空则不挂模块
-date: 2026-09-14
+module: branch
+date: 2026-12-18
+order: 30
 summary: 一句话摘要
-tags: [标签1, 标签2]
+tags: [分支预测, 实验]
 ---
+
+# 文章标题
 ```
 
-front matter 里填了 `module` 的文章会自动出现在对应知识模块页底部；反之模块页不显示该区块。
+## 原站同步
 
-## 题目页结构
+普通构建只从 src/data 读取原站题库。课程快照用于差异检查，中文模块由 modules_zh.py 维护。新抓取结果不会自动覆盖本地内容。
 
-| 小节 | 内容 |
-| --- | --- |
-| 题面 | 中文题面、任务说明、约束、示例（输入/输出/说明） |
-| 指标目标 | 每题的达标阈值与指标含义（IPC、MPKI、平均延迟等） |
-| 起始代码 | 基线实现（可直接复制） |
-| 参考解答 | 优化后实现 |
-| 优化报告 | 摘要 → 瓶颈定位 → 优化思路 → 关键改动 → 为什么更快 → 常见误区 |
-| 要点速记 / 常见误区 | 可复用的经验与边界条件 |
+```sh
+python3 tools/upstream.py
+python3 tools/leetcpu-scraper/main.py --mode static --outdir /tmp/leetcpu-upstream
+python3 tools/upstream.py --from-dir /tmp/leetcpu-upstream
+```
 
-报告刻意保留了**诚实的取舍说明**：例如第 8 题指出 AoS→SoA 的真正收益有限、第 9 题指出水平 stencil 分块贡献不大、
-第 17 题指出纯求和无数据复用时循环交换才是主要收益 —— 避免把「通用套路」包装成万能解。
+第一条命令在线检查，后两条用于抓取并对比本地候选快照。检查发现变化时列出新增、删除或变化字段并返回非零状态。复核候选文件后执行导入。
 
-## 内容来源与版权
+```sh
+python3 tools/upstream.py --from-dir /tmp/leetcpu-upstream --apply
+python3 src/build.py
+```
 
-题面、约束、指标阈值、起始代码与参考解答来自 leetcpu.com 公开页面（由 `tools/leetcpu-scraper` 抓取），
-**中文讲解与优化报告为人工撰写**。题目与代码版权归原站所有，本站仅用于学习交流。
+导入只写入两份原站快照。请核对变动题目的中文题面、代码解读、正确性翻译和课程映射。如果新增原站题号与本站分析题相撞，修改分析题编号并同步正文中的题号引用，保留 slug 以延续已有链接和学习记录。
 
-## 数据来源
+## 验证
 
-`src/build.py` 读取源数据，按以下顺序查找（先命中者生效）：
+```sh
+python3 -m unittest discover -s tests
+python3 tools/leetcpu-scraper/tests/test_js_literal.py
+node --check src/static/app.js
+node --check src/static/labs.js
+```
 
-1. `src/data/problems.json`、`src/data/dataset_curriculum.json` —— 仓库自带快照
-2. `tools/leetcpu-scraper/output/*.json` —— 上游抓取器的最新产物
+构建检查重复题号与 slug、缺失翻译、空代码块、空表格、站内链接和锚点。GitHub Actions 在推送和拉取请求时运行测试、编译 C 示例并检查生成产物。每周一北京时间 09:17 和手动运行时还会联网检查上游，差异显示在任务日志中。
 
-因此克隆本仓库后无需运行抓取器即可重建；若本地有更新的抓取结果，会自动优先使用。
-更新数据后重跑 `python src/build.py` 并推送 `docs/` 即可同步线上。
+## 来源
 
-抓取器的中间抓取缓存（`output/_cache/`、`output/raw/`、`output/snapshot.json`）不入仓库，需要时可重新抓取。
+原站编程题、指标及代码版权归原作者所有。中文讲解、分析题、实践指南和教学实验由本站整理与补充，仅用于学习交流。

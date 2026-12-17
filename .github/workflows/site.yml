@@ -1,0 +1,37 @@
+name: Site checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 1 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m unittest discover -s tests
+      - run: python3 tools/leetcpu-scraper/tests/test_js_literal.py
+      - run: node --check src/static/app.js && node --check src/static/labs.js
+      - name: Verify the benchmark checksum
+        run: |
+          gcc -O3 -g -fno-omit-frame-pointer src/static/scan.c -o /tmp/scan
+          test "$(/tmp/scan)" = 6584622808884
+      - name: Check generated pages
+        run: |
+          python3 src/build.py
+          git status --short -- docs
+          test -z "$(git status --porcelain -- docs)"
+  upstream:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/upstream.py

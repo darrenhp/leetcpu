@@ -11,9 +11,9 @@
 <body data-root="">
 <header class="topbar">
   <a class="brand" href="index.html"><span class="dot">C</span>LeetCPU 中文站</a>
-  <nav class="topnav"><a href="index.html" class="">概览</a><a href="modules.html" class="">知识模块</a><a href="problems.html" class="">全部题目</a><a href="reading.html" class="on">扩展阅读</a></nav>
+  <nav class="topnav"><a href="index.html" class="">概览</a><a href="modules.html" class="">知识模块</a><a href="problems.html" class="">全部题目</a><a href="reading.html" class="on">扩展阅读</a><a href="tools.html" class="">工具与实验</a><a href="study.html" class="">学习记录</a></nav>
   <div class="searchbox">
-    <input id="q" type="search" placeholder="搜索题目 / 模块 / 文章…" autocomplete="off">
+    <input id="q" type="search" aria-label="全文搜索" placeholder="全文搜索 / 代码 / 指标…" autocomplete="off">
     <div id="results"></div>
   </div>
   <button class="iconbtn" data-theme-toggle title="切换明暗主题">◐</button>
@@ -32,6 +32,8 @@
     <a href="index.html#overview">题目总览</a>
     <a href="index.html#modules">知识模块</a>
     <a href="index.html#reading">扩展阅读</a>
+    <a href="tools.html" class="">工具与实验</a>
+    <a href="study.html" class="">学习记录</a>
   </div>
 </details>
 <details class="side-group" name="side-tab">
@@ -60,7 +62,7 @@
       <span class="side-arrow">▶</span>
       <a href="problems.html" class="side-title ">全部题目</a>
     </span>
-    <span class="side-count">26</span>
+    <span class="side-count">40</span>
   </summary>
   <div class="side-body">
     <a href="problems.html" class="">题目总览</a>
@@ -69,6 +71,8 @@
     <a href="problems/branchless-score-window.html" class=""><span class="num">10</span>区间计分：用无符号技巧消除分支</a>
     <a href="problems/masked-saxpy-branchless.html" class=""><span class="num">20</span>掩码 SAXPY：去分支换取吞吐</a>
     <a href="problems/lookup-table-grade-bands.html" class=""><span class="num">22</span>等级分档：用查表替代嵌套分支</a>
+    <a href="problems/indirect-targets.html" class=""><span class="num">30</span>间接跳转的目标序列</a>
+    <a href="problems/sort-branch-break-even.html" class=""><span class="num">31</span>排序何时回本</a>
     <div class="side-subhead">缓存层次</div>
     <a href="problems/matrix-multiply-tiling.html" class=""><span class="num">02</span>矩阵乘法：分块与转置</a>
     <a href="problems/particle-struct-repacking.html" class=""><span class="num">08</span>粒子结构体：AoS 转 SoA</a>
@@ -77,6 +81,10 @@
     <a href="problems/3d-loop-interchange.html" class=""><span class="num">14</span>三维数组：修正循环顺序</a>
     <a href="problems/binary-search-eytzinger.html" class=""><span class="num">15</span>二分查找：Eytzinger 布局 + 预取</a>
     <a href="problems/row-major-cache-locality.html" class=""><span class="num">17</span>二维网格求和：修正列优先遍历</a>
+    <a href="problems/false-sharing.html" class=""><span class="num">27</span>两个计数器为何互相拖慢</a>
+    <a href="problems/cache-set-stride.html" class=""><span class="num">28</span>多一列消除组冲突</a>
+    <a href="problems/atomic-contention.html" class=""><span class="num">38</span>热点原子计数器分片</a>
+    <a href="problems/publish-acquire.html" class=""><span class="num">39</span>发布数据需要什么内存序</a>
     <div class="side-subhead">ILP 与流水线</div>
     <a href="problems/reduction-tree-ilp.html" class=""><span class="num">03</span>规约树：打断依赖链</a>
     <a href="problems/bitset-popcount-throughput.html" class=""><span class="num">07</span>位图统计：用 popcount 硬件替代逐位扫描</a>
@@ -84,20 +92,28 @@
     <a href="problems/streaming-square-sum.html" class=""><span class="num">16</span>流式平方和：多累加器提升 ILP</a>
     <a href="problems/saxpy-auto-vectorize.html" class=""><span class="num">18</span>SAXPY：解锁自动向量化</a>
     <a href="problems/dot-product-eight-accumulators.html" class=""><span class="num">21</span>点积：八个累加器</a>
+    <a href="problems/port-pressure.html" class=""><span class="num">32</span>执行端口的分配下界</a>
+    <a href="problems/recurrence-chains.html" class=""><span class="num">33</span>需要多少独立累加器</a>
     <div class="side-subhead">内存层次与延迟隐藏</div>
     <a href="problems/interleaved-pointer-chasing.html" class=""><span class="num">04</span>指针追逐：恢复内存级并行</a>
     <a href="problems/strided-sum-prefetch.html" class=""><span class="num">06</span>跨步求和：用预取隐藏延迟</a>
     <a href="problems/irregular-gather-prefetch.html" class=""><span class="num">12</span>不规则聚集：为随机访问提前预取</a>
+    <a href="problems/streaming-stores.html" class=""><span class="num">29</span>流式写入能省多少带宽</a>
+    <a href="problems/prefetch-distance.html" class=""><span class="num">36</span>预取应该提前多远</a>
+    <a href="problems/numa-first-touch.html" class=""><span class="num">37</span>谁先触页，谁拥有本地数据</a>
     <div class="side-subhead">ROB 与乱序执行</div>
     <a href="problems/bottleneck-triage.html" class=""><span class="num">05</span>瓶颈会诊：一次修好三个问题</a>
-    <a href="problems/single-bottleneck-rob.html" class=""><span class="num">25</span>ROB：单瓶颈前置分析</a>
+    <a href="problems/single-bottleneck-rob.html" class=""><span class="num">25</span>ROB 与并发未命中</a>
+    <a href="problems/perf-diagnosis.html" class=""><span class="num">40</span>IPC 降了，程序却更快</a>
     <div class="side-subhead">前端与指令缓存</div>
-    <a href="problems/loop-unroll-uop-cache.html" class=""><span class="num">23</span>前端：循环展开与微指令缓存</a>
+    <a href="problems/loop-unroll-uop-cache.html" class=""><span class="num">23</span>循环展开与微指令缓存</a>
     <div class="side-subhead">TLB 与地址转换</div>
     <a href="problems/gather-reorder-cache-clustering.html" class=""><span class="num">19</span>聚集重排：按页聚簇访问</a>
-    <a href="problems/huge-page-benefit.html" class=""><span class="num">26</span>TLB：大页（Huge Pages）的收益判定</a>
+    <a href="problems/huge-page-benefit.html" class=""><span class="num">26</span>大页收益判定</a>
     <div class="side-subhead">SIMD 与向量化</div>
-    <a href="problems/gather-efficiency-threshold.html" class=""><span class="num">24</span>SIMD：向量收集（Gather）的效率阈值</a>
+    <a href="problems/gather-efficiency-threshold.html" class=""><span class="num">24</span>向量收集的效率阈值</a>
+    <a href="problems/vector-alignment.html" class=""><span class="num">34</span>跨行向量加载</a>
+    <a href="problems/vector-tail.html" class=""><span class="num">35</span>向量尾部的安全边界</a>
   </div>
 </details>
 <details class="side-group" name="side-tab" open>
@@ -106,7 +122,7 @@
       <span class="side-arrow">▶</span>
       <a href="reading.html" class="side-title on">扩展阅读</a>
     </span>
-    <span class="side-count">13</span>
+    <span class="side-count">17</span>
   </summary>
   <div class="side-body">
     <a href="reading.html" class="on">文章总览</a>
@@ -121,8 +137,11 @@
     <div class="side-subhead">内存层次与延迟隐藏</div>
     <a href="reading/interconnect-topology-numa.html" class="" title="跨 CCD/跨 socket 的互连拓扑 (Cross-CCD/socket Interconnect Topology)">跨 CCD/跨 socket 的互连拓扑 (Cross-CCD/socket Interconnect Topology)</a>
     <a href="reading/memory-hierarchy-latency-hiding.html" class="" title="内存层次与延迟隐藏：从指针追逐说起">内存层次与延迟隐藏：从指针追逐说起</a>
+    <a href="reading/benchmark-practice.html" class="" title="基准测试：如何判断 3% 的提升是否可信">基准测试：如何判断 3% 的提升是否可信</a>
     <div class="side-subhead">ROB 与乱序执行</div>
     <a href="reading/rob-out-of-order-complete-guide.html" class="" title="ROB 与乱序执行完全指南：一次瓶颈会诊的完整拆解">ROB 与乱序执行完全指南：一次瓶颈会诊的完整拆解</a>
+    <a href="reading/perf-practice.html" class="" title="Linux perf：从整段计数到热点指令">Linux perf：从整段计数到热点指令</a>
+    <a href="reading/topdown-practice.html" class="" title="Top-Down：用流水线槽位定位瓶颈">Top-Down：用流水线槽位定位瓶颈</a>
     <div class="side-subhead">前端与指令缓存</div>
     <a href="reading/frontend-and-instruction-cache.html" class="" title="前端与指令缓存：为什么过度展开反而更慢">前端与指令缓存：为什么过度展开反而更慢</a>
     <div class="side-subhead">TLB 与地址转换</div>
@@ -130,23 +149,25 @@
     <div class="side-subhead">SIMD 与向量化</div>
     <a href="reading/power-and-frequency-management.html" class="" title="功耗与频率管理：性能的无形缰绳">功耗与频率管理：性能的无形缰绳</a>
     <a href="reading/simd-vectorization-complete-guide.html" class="" title="SIMD 与向量化完全指南：从 SAXPY 到 AVX10 与矩阵扩展">SIMD 与向量化完全指南：从 SAXPY 到 AVX10 与矩阵扩展</a>
+    <a href="reading/assembly-practice.html" class="" title="从 C 到汇编：判断分支和向量化是否生效">从 C 到汇编：判断分支和向量化是否生效</a>
     <div class="side-subhead">其他文章</div>
-    <a href="reading/memory-order-and-lock-free.html" class="" title=""内存序与无锁编程：从缓存一致性到硬件底层"">"内存序与无锁编程：从缓存一致性到硬件底层"</a>
+    <a href="reading/memory-order-and-lock-free.html" class="" title="内存序与无锁编程：从缓存一致性到硬件底层">内存序与无锁编程：从缓存一致性到硬件底层</a>
   </div>
 </details></nav>
   <main>
 <h1>扩展阅读</h1>
 <p class="lead">比题目页更长、更完整的专题文章：把一个主题的来龙去脉、算法演进与各家实现一次讲透。</p>
-<p class="sub">共 13 篇。</p>
-<div class="grid g2"><a class="card" href="reading/branch-prediction-guide.html"><span class="badge mod" style="background:#a78bfa">分支预测</span><h3>分支预测完全指南：从一次数据重排优化说起</h3><p>一条线索串起四个问题：一个真实优化案例 → 预测器为什么只能是硬件 → 预测算法如何演进 → ARM 与 x86 各家的具体实现。</p><p class="sub" style="margin-top:8px">2026-09-14 · <span class="tag">分支预测</span><span class="tag">TAGE</span><span class="tag">感知机</span><span class="tag">BTB</span><span class="tag">微架构</span></p></a><a class="card" href="reading/compiler-branch-optimization.html"><span class="badge mod" style="background:#a78bfa">分支预测</span><h3>编译器如何自动优化分支预测</h3><p>从代码布局、cmov 分支消除到掩码向量化，逐层拆开编译器在分支预测上能自动做到哪一步，以及它为什么会在向量化与语义重写处止步。</p><p class="sub" style="margin-top:8px">2026-09-14 · <span class="tag">分支预测</span><span class="tag">编译器优化</span><span class="tag">cmov</span><span class="tag">PGO</span><span class="tag">向量化</span></p></a><a class="card" href="reading/interconnect-topology-numa.html"><span class="badge mod" style="background:#ffa116">内存层次与延迟隐藏</span><h3>跨 CCD/跨 socket 的互连拓扑 (Cross-CCD/socket Interconnect Topology)</h3><p>探讨互连拓扑对访存性能的影响，分析 UPI、Infinity Fabric 等架构在 NUMA 环境下的延迟和带宽特征，以及硬件互连的发展。</p><p class="sub" style="margin-top:8px">2026-09-21</p></a><a class="card" href="reading/power-and-frequency-management.html"><span class="badge mod" style="background:#00b8a3">SIMD 与向量化</span><h3>功耗与频率管理：性能的无形缰绳</h3><p>探讨现代处理器中的功耗与频率管理机制，从DVFS和睿频算法，到C-States/P-States的延迟影响，再到AVX-512的降频策略以及真实的处理器电源管理对比。</p><p class="sub" style="margin-top:8px">2026-09-21 · <span class="tag">Power</span><span class="tag">DVFS</span><span class="tag">Turbo Boost</span><span class="tag">C-States</span><span class="tag">AVX-512</span></p></a><a class="card" href="reading/speculative-execution-security-cost.html"><span class="badge mod" style="background:#a78bfa">分支预测</span><h3>推测执行的安全代价完全指南：从一次 MariaDB 掉 54% 到 Zen 5 的免费缓解</h3><p>同一个 SRSO 补丁，在一台 EPYC 7763 上让 MariaDB 掉 54%，却只让 Blender 慢 1.4%。本文把这个差距拆成可手算的两个因子，按微架构部件逐个清点推测执行留下的痕迹与缓解打在哪一级，复盘 2018 到 2026 被逐个打破的五个假设，最后横向对比 Intel、AMD、Arm、Apple 与 RISC-V 各家默认扛着哪些税。</p><p class="sub" style="margin-top:8px">2026-09-21 · <span class="tag">推测执行</span><span class="tag">Spectre</span><span class="tag">Meltdown</span><span class="tag">retpoline</span><span class="tag">KPTI</span><span class="tag">IBPB</span><span class="tag">侧信道</span><span class="tag">微架构</span></p></a><a class="card" href="reading/memory-order-and-lock-free.html"><h3>"内存序与无锁编程：从缓存一致性到硬件底层"</h3><p>"深入剖析内存序与无锁编程背后的硬件原理。探讨x86 TSO与ARM/RISC-V弱内存模型的差异，分析LOCK指令与LL/SC机制的硬件开销，并对比自旋锁与互斥锁的取舍与CAS重试风暴问题。"</p><p class="sub" style="margin-top:8px">"2026-09-21" · <span class="tag">"Memory Order"</span><span class="tag">"Lock-Free"</span><span class="tag">"x86"</span><span class="tag">"ARM"</span><span class="tag">"RISC-V"</span><span class="tag">"Cache Coherence"</span><span class="tag">"Concurrency"</span></p></a><a class="card" href="reading/cache-hierarchy-complete-guide.html"><span class="badge mod" style="background:#5b9cf6">缓存层次</span><h3>缓存层次完全指南：从一次矩阵乘法分块说起</h3><p>从 N=1024 双精度矩阵乘法的工作集推导出发，算出朴素 ijk 为何有 188 MPKI、分块后算术强度如何跨过机器平衡点，再展开组相联位划分、VIPT 别名、RRIP、MESI/MOESI 与四家当代处理器的实测参数。</p><p class="sub" style="margin-top:8px">2026-09-14 · <span class="tag">缓存层次</span><span class="tag">分块</span><span class="tag">VIPT</span><span class="tag">RRIP</span><span class="tag">伪共享</span><span class="tag">一致性</span></p></a><a class="card" href="reading/ilp-and-pipeline-complete-guide.html"><span class="badge mod" style="background:#00b8a3">ILP 与流水线</span><h3>ILP 与流水线完全指南：从八累加器点积说起</h3><p>把一个累加器拆成八个，理论上是 8 倍加速，实测往往只有 2 到 3 倍。本文从这道点积题出发，推导流水线宽度、端口数、物理寄存器如何一层层压住指令级并行，再横向对比 Intel、AMD、ARM、Apple 当代核心的真实参数。</p><p class="sub" style="margin-top:8px">2026-09-14 · <span class="tag">ILP</span><span class="tag">流水线</span><span class="tag">超标量</span><span class="tag">寄存器重命名</span><span class="tag">Tomasulo</span><span class="tag">依赖链</span></p></a><a class="card" href="reading/memory-hierarchy-latency-hiding.html"><span class="badge mod" style="background:#ffa116">内存层次与延迟隐藏</span><h3>内存层次与延迟隐藏：从指针追逐说起</h3><p>为什么单链表遍历一定吃不满内存带宽？本文用一个可推导的指针追逐实验给出答案：Little's Law 算出需要的并发访存数，MSHR 决定硬件能给多少，内存调度与预取只能在这个上限内做文章。</p><p class="sub" style="margin-top:8px">2026-09-14 · <span class="tag">内存层次</span><span class="tag">MLP</span><span class="tag">MSHR</span><span class="tag">内存调度</span><span class="tag">硬件预取</span></p></a><a class="card" href="reading/rob-out-of-order-complete-guide.html"><span class="badge mod" style="background:#2dd4bf">ROB 与乱序执行</span><h3>ROB 与乱序执行完全指南：一次瓶颈会诊的完整拆解</h3><p>用一道"三重瓶颈"题目建立 ROB 占用率 × IPC × 分支误预测时占用 的三指标诊断框架；讲清 ROB、调度队列、物理寄存器堆与 Load/Store Queue 的分工；再从 Tomasulo 与 Smith-Pleszkun 走到 Lion Cove、Zen 5、Neoverse V2 与 Apple M 系列的真实参数对比。</p><p class="sub" style="margin-top:8px">2026-09-14 · <span class="tag">ROB</span><span class="tag">乱序执行</span><span class="tag">精确异常</span><span class="tag">内存消歧</span><span class="tag">SMT</span><span class="tag">微架构</span></p></a><a class="card" href="reading/frontend-and-instruction-cache.html"><span class="badge mod" style="background:#ef4743">前端与指令缓存</span><h3>前端与指令缓存：为什么过度展开反而更慢</h3><p>循环展开能抬高 ILP，但展开倍数越过某个拐点后，循环体会依次撑爆 loop buffer、uop cache 与 L1 指令缓存，前端从"透明"变成新瓶颈。本文设计一个可复现的展开倍数实验，给出三条硬阈值的手算方法，并横向对比 Intel、AMD、ARM、Apple 四家 2024 年前后的前端参数。</p><p class="sub" style="margin-top:8px">2026-09-14 · <span class="tag">前端</span><span class="tag">指令缓存</span><span class="tag">uop cache</span><span class="tag">循环展开</span><span class="tag">微架构</span></p></a><a class="card" href="reading/simd-vectorization-complete-guide.html"><span class="badge mod" style="background:#00b8a3">SIMD 与向量化</span><h3>SIMD 与向量化完全指南：从 SAXPY 到 AVX10 与矩阵扩展</h3><p>同一份 SAXPY 循环，把向量宽度从 128 位加到 512 位，理论算力涨 4 倍，实测耗时却可能一模一样。本文先用 roofline 把这个反直觉变成可手算的判据，再沿 x86 与 ARM 两条主线梳理从 MMX 到 AVX10、AMX、SME 的取舍，最后对比四家的真实实现宽度。</p><p class="sub" style="margin-top:8px">2026-09-14 · <span class="tag">SIMD</span><span class="tag">AVX-512</span><span class="tag">AVX10</span><span class="tag">SVE</span><span class="tag">roofline</span><span class="tag">向量化</span></p></a><a class="card" href="reading/tlb-address-translation-guide.html"><span class="badge mod" style="background:#2dd4bf">TLB 与地址转换</span><h3>TLB 与地址转换：从一次聚集重排说起</h3><p>把随机聚集访问按页重排后变快，提升的往往不只是 cache 命中率。本文从可推导的数字出发，讲清页表遍历、多级 TLB、大页与虚拟化两层转换的真实代价，并对比 Intel、AMD、ARM、Apple 四家当前处理器。</p><p class="sub" style="margin-top:8px">2026-09-14 · <span class="tag">TLB</span><span class="tag">地址转换</span><span class="tag">大页</span><span class="tag">页表遍历</span><span class="tag">EPT</span><span class="tag">微架构</span></p></a></div>
+<p class="sub">共 17 篇。</p>
+<div class="grid g2"><a class="card" href="reading/branch-prediction-guide.html"><span class="badge mod" style="background:#a78bfa">分支预测</span><h3>分支预测完全指南：从一次数据重排优化说起</h3><p>一条线索串起四个问题：一个真实优化案例 → 预测器为什么只能是硬件 → 预测算法如何演进 → ARM 与 x86 各家的具体实现。</p><p class="sub" style="margin-top:8px">2026-09-14 · <span class="tag">分支预测</span><span class="tag">TAGE</span><span class="tag">感知机</span><span class="tag">BTB</span><span class="tag">微架构</span></p></a><a class="card" href="reading/compiler-branch-optimization.html"><span class="badge mod" style="background:#a78bfa">分支预测</span><h3>编译器如何自动优化分支预测</h3><p>从代码布局、cmov 分支消除到掩码向量化，逐层拆开编译器在分支预测上能自动做到哪一步，以及它为什么会在向量化与语义重写处止步。</p><p class="sub" style="margin-top:8px">2026-09-14 · <span class="tag">分支预测</span><span class="tag">编译器优化</span><span class="tag">cmov</span><span class="tag">PGO</span><span class="tag">向量化</span></p></a><a class="card" href="reading/interconnect-topology-numa.html"><span class="badge mod" style="background:#ffa116">内存层次与延迟隐藏</span><h3>跨 CCD/跨 socket 的互连拓扑 (Cross-CCD/socket Interconnect Topology)</h3><p>探讨互连拓扑对访存性能的影响，分析 UPI、Infinity Fabric 等架构在 NUMA 环境下的延迟和带宽特征，以及硬件互连的发展。</p><p class="sub" style="margin-top:8px">2026-09-21</p></a><a class="card" href="reading/power-and-frequency-management.html"><span class="badge mod" style="background:#00b8a3">SIMD 与向量化</span><h3>功耗与频率管理：性能的无形缰绳</h3><p>探讨现代处理器中的功耗与频率管理机制，从DVFS和睿频算法，到C-States/P-States的延迟影响，再到AVX-512的降频策略以及真实的处理器电源管理对比。</p><p class="sub" style="margin-top:8px">2026-09-21 · <span class="tag">Power</span><span class="tag">DVFS</span><span class="tag">Turbo Boost</span><span class="tag">C-States</span><span class="tag">AVX-512</span></p></a><a class="card" href="reading/speculative-execution-security-cost.html"><span class="badge mod" style="background:#a78bfa">分支预测</span><h3>推测执行的安全代价完全指南：从一次 MariaDB 掉 54% 到 Zen 5 的免费缓解</h3><p>同一个 SRSO 补丁，在一台 EPYC 7763 上让 MariaDB 掉 54%，却只让 Blender 慢 1.4%。本文把这个差距拆成可手算的两个因子，按微架构部件逐个清点推测执行留下的痕迹与缓解打在哪一级，复盘 2018 到 2026 被逐个打破的五个假设，最后横向对比 Intel、AMD、Arm、Apple 与 RISC-V 各家默认扛着哪些税。</p><p class="sub" style="margin-top:8px">2026-09-21 · <span class="tag">推测执行</span><span class="tag">Spectre</span><span class="tag">Meltdown</span><span class="tag">retpoline</span><span class="tag">KPTI</span><span class="tag">IBPB</span><span class="tag">侧信道</span><span class="tag">微架构</span></p></a><a class="card" href="reading/memory-order-and-lock-free.html"><h3>内存序与无锁编程：从缓存一致性到硬件底层</h3><p>深入剖析内存序与无锁编程背后的硬件原理。探讨x86 TSO与ARM/RISC-V弱内存模型的差异，分析LOCK指令与LL/SC机制的硬件开销，并对比自旋锁与互斥锁的取舍与CAS重试风暴问题。</p><p class="sub" style="margin-top:8px">2026-09-21 · <span class="tag">Memory Order</span><span class="tag">Lock-Free</span><span class="tag">x86</span><span class="tag">ARM</span><span class="tag">RISC-V</span><span class="tag">Cache Coherence</span><span class="tag">Concurrency</span></p></a><a class="card" href="reading/cache-hierarchy-complete-guide.html"><span class="badge mod" style="background:#5b9cf6">缓存层次</span><h3>缓存层次完全指南：从一次矩阵乘法分块说起</h3><p>从 N=1024 双精度矩阵乘法的工作集推导出发，算出朴素 ijk 为何有 188 MPKI、分块后算术强度如何跨过机器平衡点，再展开组相联位划分、VIPT 别名、RRIP、MESI/MOESI 与四家当代处理器的实测参数。</p><p class="sub" style="margin-top:8px">2026-09-14 · <span class="tag">缓存层次</span><span class="tag">分块</span><span class="tag">VIPT</span><span class="tag">RRIP</span><span class="tag">伪共享</span><span class="tag">一致性</span></p></a><a class="card" href="reading/ilp-and-pipeline-complete-guide.html"><span class="badge mod" style="background:#00b8a3">ILP 与流水线</span><h3>ILP 与流水线完全指南：从八累加器点积说起</h3><p>把一个累加器拆成八个，理论上是 8 倍加速，实测往往只有 2 到 3 倍。本文从这道点积题出发，推导流水线宽度、端口数、物理寄存器如何一层层压住指令级并行，再横向对比 Intel、AMD、ARM、Apple 当代核心的真实参数。</p><p class="sub" style="margin-top:8px">2026-09-14 · <span class="tag">ILP</span><span class="tag">流水线</span><span class="tag">超标量</span><span class="tag">寄存器重命名</span><span class="tag">Tomasulo</span><span class="tag">依赖链</span></p></a><a class="card" href="reading/memory-hierarchy-latency-hiding.html"><span class="badge mod" style="background:#ffa116">内存层次与延迟隐藏</span><h3>内存层次与延迟隐藏：从指针追逐说起</h3><p>为什么单链表遍历一定吃不满内存带宽？本文用一个可推导的指针追逐实验给出答案：Little&#x27;s Law 算出需要的并发访存数，MSHR 决定硬件能给多少，内存调度与预取只能在这个上限内做文章。</p><p class="sub" style="margin-top:8px">2026-09-14 · <span class="tag">内存层次</span><span class="tag">MLP</span><span class="tag">MSHR</span><span class="tag">内存调度</span><span class="tag">硬件预取</span></p></a><a class="card" href="reading/rob-out-of-order-complete-guide.html"><span class="badge mod" style="background:#2dd4bf">ROB 与乱序执行</span><h3>ROB 与乱序执行完全指南：一次瓶颈会诊的完整拆解</h3><p>用一道&quot;三重瓶颈&quot;题目建立 ROB 占用率 × IPC × 分支误预测时占用 的三指标诊断框架；讲清 ROB、调度队列、物理寄存器堆与 Load/Store Queue 的分工；再从 Tomasulo 与 Smith-Pleszkun 走到 Lion Cove、Zen 5、Neoverse V2 与 Apple M 系列的真实参数对比。</p><p class="sub" style="margin-top:8px">2026-09-14 · <span class="tag">ROB</span><span class="tag">乱序执行</span><span class="tag">精确异常</span><span class="tag">内存消歧</span><span class="tag">SMT</span><span class="tag">微架构</span></p></a><a class="card" href="reading/frontend-and-instruction-cache.html"><span class="badge mod" style="background:#ef4743">前端与指令缓存</span><h3>前端与指令缓存：为什么过度展开反而更慢</h3><p>循环展开能抬高 ILP，但展开倍数越过某个拐点后，循环体会依次撑爆 loop buffer、uop cache 与 L1 指令缓存，前端从&quot;透明&quot;变成新瓶颈。本文设计一个可复现的展开倍数实验，给出三条硬阈值的手算方法，并横向对比 Intel、AMD、ARM、Apple 四家 2024 年前后的前端参数。</p><p class="sub" style="margin-top:8px">2026-09-14 · <span class="tag">前端</span><span class="tag">指令缓存</span><span class="tag">uop cache</span><span class="tag">循环展开</span><span class="tag">微架构</span></p></a><a class="card" href="reading/simd-vectorization-complete-guide.html"><span class="badge mod" style="background:#00b8a3">SIMD 与向量化</span><h3>SIMD 与向量化完全指南：从 SAXPY 到 AVX10 与矩阵扩展</h3><p>同一份 SAXPY 循环，把向量宽度从 128 位加到 512 位，理论算力涨 4 倍，实测耗时却可能一模一样。本文先用 roofline 把这个反直觉变成可手算的判据，再沿 x86 与 ARM 两条主线梳理从 MMX 到 AVX10、AMX、SME 的取舍，最后对比四家的真实实现宽度。</p><p class="sub" style="margin-top:8px">2026-09-14 · <span class="tag">SIMD</span><span class="tag">AVX-512</span><span class="tag">AVX10</span><span class="tag">SVE</span><span class="tag">roofline</span><span class="tag">向量化</span></p></a><a class="card" href="reading/tlb-address-translation-guide.html"><span class="badge mod" style="background:#2dd4bf">TLB 与地址转换</span><h3>TLB 与地址转换：从一次聚集重排说起</h3><p>把随机聚集访问按页重排后变快，提升的往往不只是 cache 命中率。本文从可推导的数字出发，讲清页表遍历、多级 TLB、大页与虚拟化两层转换的真实代价，并对比 Intel、AMD、ARM、Apple 四家当前处理器。</p><p class="sub" style="margin-top:8px">2026-09-14 · <span class="tag">TLB</span><span class="tag">地址转换</span><span class="tag">大页</span><span class="tag">页表遍历</span><span class="tag">EPT</span><span class="tag">微架构</span></p></a><a class="card" href="reading/benchmark-practice.html"><span class="badge mod" style="background:#ffa116">内存层次与延迟隐藏</span><h3>基准测试：如何判断 3% 的提升是否可信</h3><p>用可复现的整数扫描实验学习校验输出、固定工作量、交替采样和判断噪声。</p><p class="sub" style="margin-top:8px">2026-12-18 · <span class="tag">Benchmark</span><span class="tag">taskset</span><span class="tag">time</span></p></a><a class="card" href="reading/perf-practice.html"><span class="badge mod" style="background:#2dd4bf">ROB 与乱序执行</span><h3>Linux perf：从整段计数到热点指令</h3><p>用 perf stat、record、report 和 annotate 验证一次优化，区分事件总量、密度与采样占比。</p><p class="sub" style="margin-top:8px">2026-12-18 · <span class="tag">Linux</span><span class="tag">perf</span><span class="tag">PMU</span><span class="tag">FlameGraph</span></p></a><a class="card" href="reading/topdown-practice.html"><span class="badge mod" style="background:#2dd4bf">ROB 与乱序执行</span><h3>Top-Down：用流水线槽位定位瓶颈</h3><p>从四类槽位比例出发，区分错误推测、前端供给和后端压力，用反例校验归因。</p><p class="sub" style="margin-top:8px">2026-12-18 · <span class="tag">Top-Down</span><span class="tag">TMA</span><span class="tag">Intel</span><span class="tag">PMU</span></p></a><a class="card" href="reading/assembly-practice.html"><span class="badge mod" style="background:#00b8a3">SIMD 与向量化</span><h3>从 C 到汇编：判断分支和向量化是否生效</h3><p>把 GCC 和 Clang 的优化报告与最终机器码对照，识别数据相关跳转、向量归约与尾部路径。</p><p class="sub" style="margin-top:8px">2026-12-18 · <span class="tag">GCC</span><span class="tag">Clang</span><span class="tag">objdump</span><span class="tag">SIMD</span></p></a></div>
 </main>
-  
+
 </div>
 <footer>
   本站为 <a href="https://www.leetcpu.com/">leetcpu.com</a> 课程与题目的中文整理版，
-  仅用于学习交流；题目、代码版权归原站所有。内容由程序从公开页面整理并人工撰写优化报告。
+  原站编程题与代码版权归原作者所有。分析题、中文解析与交互实验由本站补充，仅供学习交流。
 </footer>
 <script src="assets/search.js"></script>
 <script src="assets/app.js"></script>
+
 </body>
 </html>

@@ -1,0 +1,51 @@
+<h1>工具与实验</h1>
+<p class="lead">先选一个性能问题，再用真实程序验证。四篇指南共用一份 C 程序，下面三个实验在浏览器内运行，展示简化模型的预测。</p>
+<div class="grid g2 guides">
+<a class="card" href="reading/benchmark-practice.html"><h3>01　结果可信么？</h3><p>下载测试程序，固定工作量和 CPU，比较重复测量的分布。</p><code>taskset · time</code></a>
+<a class="card" href="reading/perf-practice.html"><h3>02　时间花在哪里？</h3><p>先统计计数器，再采样到函数与指令。</p><code>perf stat · record · report</code></a>
+<a class="card" href="reading/topdown-practice.html"><h3>03　流水线为何停顿？</h3><p>按槽位拆分瓶颈，设计只改一个条件的对照实验。</p><code>perf stat --topdown</code></a>
+<a class="card" href="reading/assembly-practice.html"><h3>04　编译器做了什么？</h3><p>读向量化报告，核对真实二进制与标量尾循环。</p><code>GCC · objdump</code></a>
+</div>
+<p><a href="assets/scan.c" download>下载 scan.c</a>　·　<a href="#cache">缓存映射</a>　·　<a href="#branch">分支预测</a>　·　<a href="#roof">Roofline</a></p>
+<h2>常用命令速查</h2>
+<p>在 Linux 上进入源码目录，先执行第一行。每行命令可单独复制，硬件事件支持情况以本机为准。</p>
+<div id="commands">
+<code>gcc -O3 -g -fno-omit-frame-pointer scan.c -o scan</code>
+<code>perf list</code>
+<code>perf stat -r 5 -e cycles,instructions ./scan</code>
+<code>perf record -g -e cycles ./scan</code>
+<code>perf report --stdio</code>
+<code>perf annotate --stdio -s scan</code>
+<code>objdump -d -S --disassemble=scan ./scan</code>
+</div>
+<section class="lab" id="cache">
+<h2>缓存映射与组冲突</h2>
+<p>从地址 0 开始，每次按步长读取一个字节，重复相同序列两轮。冷启动，64 B 行，按行号取模选组，组内 LRU 替换，无预取。试着把步长从 4096 改为 4160。</p>
+<div class="controls">
+<label>容量 KiB<select name="size"><option>4</option><option>16</option><option selected>32</option><option>64</option></select></label>
+<label>相联度<select name="ways"><option>1</option><option>2</option><option>4</option><option selected>8</option></select></label>
+<label>步长 B<input name="stride" type="number" min="1" max="1048576" value="4096"></label>
+<label>每轮访问数<input name="count" type="number" min="1" max="4096" value="9"></label></div>
+<output></output><div class="visual"></div>
+<p class="sub">方块按访问顺序排列，✓ 表示命中，× 表示未命中。悬停查看地址和组号，每轮最多显示前 64 次，统计包含整轮。</p>
+<a href="problems/cache-set-stride.html">练习 28 · 多一列消除组冲突 →</a>
+</section>
+<section class="lab" id="branch">
+<h2>分支预测状态机</h2>
+<p>同一个分支的连续执行结果。T 表示跳转，N 表示不跳转。1 位预测器初始预测 N，2 位饱和计数器从弱 N（1）开始，达到 2 就预测 T。</p>
+<div class="controls"><label>预测器<select name="bits"><option value="1">1 位</option><option value="2" selected>2 位饱和</option></select></label>
+<label>序列（最多 64 次）<input name="trace" maxlength="64" value="TTTNTTTNTTTN"></label></div>
+<output></output><div class="visual"></div>
+<a href="problems/sort-branch-break-even.html">练习 31 · 排序何时回本 →</a>
+</section>
+<section class="lab" id="roof">
+<h2>Roofline 性能上限</h2>
+<p>选择同一精度与核心规模下的峰值和持续带宽。算术强度为浮点操作数除以实际传输字节数。上限取峰值与带宽乘算术强度两者中的较小值。</p>
+<div class="controls">
+<label>峰值 GFLOP/s<input name="peak" type="number" min="0.001" max="10000000" step="any" value="800"></label>
+<label>带宽 GB/s<input name="band" type="number" min="0.001" max="10000000" step="any" value="100"></label>
+<label>强度 FLOP/B<input name="intensity" type="number" min="0.001" max="10000000" step="any" value="2"></label></div>
+<output></output><div class="visual"></div>
+<p class="sub">横轴为算术强度（对数刻度），纵轴为 GFLOP/s。圆点表示理论上限。延迟、依赖链和并行度会进一步限制实测值。参考 <a href="https://amcr.lbl.gov/departments/computer-science-department/ppan/roofline-performance-model/">Berkeley Lab 的模型介绍</a>。</p>
+<a href="problems/streaming-stores.html">练习 29 · 流式写入能省多少带宽 →</a>
+</section>

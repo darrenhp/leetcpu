@@ -99,3 +99,5 @@ graph TD
 1.  **数据本地化 (Data Locality)**：确保处理数据的线程与数据所在的内存页处于同一个 NUMA 节点。
 2.  **避免跨节点共享伪共享 (False Sharing)**：缓存行在跨 UPI 传输时的代价极其高昂。
 3.  **线程绑定 (Thread Affinity)**：将关键任务的线程固定在特定的 Core 和 CCD 上，以稳定延迟。
+
+先用[内存层次指南](memory-hierarchy-latency-hiding.html)区分单次延迟和并发吞吐，再根据[缓存一致性](cache-hierarchy-complete-guide.html#2-4-mesi-moesi)判断跨节点通信来自页面放置还是共享写入。试做[首次触页练习](../problems/numa-first-touch.html)。

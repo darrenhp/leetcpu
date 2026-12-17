@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top-Down：用流水线槽位定位瓶颈 · LeetCPU 中文站</title>
+<meta name="description" content="从四类槽位比例出发，区分错误推测、前端供给和后端压力，用反例校验归因。">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6feb'/><text x='16' y='23' font-size='19' font-family='monospace' fill='white' text-anchor='middle'>C</text></svg>">
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="dot">C</span>LeetCPU 中文站</a>
+  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../reading.html" class="on">扩展阅读</a><a href="../tools.html" class="">工具与实验</a><a href="../study.html" class="">学习记录</a></nav>
+  <div class="searchbox">
+    <input id="q" type="search" aria-label="全文搜索" placeholder="全文搜索 / 代码 / 指标…" autocomplete="off">
+    <div id="results"></div>
+  </div>
+  <button class="iconbtn" data-theme-toggle title="切换明暗主题">◐</button>
+</header>
+<div class="wrap">
+  <nav class="sidebar"><details class="side-group" name="side-tab">
+  <summary>
+    <span class="side-summary-left">
+      <span class="side-arrow">▶</span>
+      <a href="../index.html" class="side-title ">概览</a>
+    </span>
+  </summary>
+  <div class="side-body">
+    <a href="../index.html" class="">概览首页</a>
+    <a href="../index.html#how">怎么用这个站</a>
+    <a href="../index.html#overview">题目总览</a>
+    <a href="../index.html#modules">知识模块</a>
+    <a href="../index.html#reading">扩展阅读</a>
+    <a href="../tools.html" class="">工具与实验</a>
+    <a href="../study.html" class="">学习记录</a>
+  </div>
+</details>
+<details class="side-group" name="side-tab">
+  <summary>
+    <span class="side-summary-left">
+      <span class="side-arrow">▶</span>
+      <a href="../modules.html" class="side-title ">知识模块</a>
+    </span>
+    <span class="side-count">8</span>
+  </summary>
+  <div class="side-body">
+    <a href="../modules.html" class="">模块总览</a>
+    <a href="../modules/branch.html" class="">分支预测</a>
+    <a href="../modules/cache.html" class="">缓存层次</a>
+    <a href="../modules/ilp.html" class="">ILP 与流水线</a>
+    <a href="../modules/memory.html" class="">内存层次与延迟隐藏</a>
+    <a href="../modules/rob.html" class="">ROB 与乱序执行</a>
+    <a href="../modules/frontend.html" class="">前端与指令缓存</a>
+    <a href="../modules/tlb.html" class="">TLB 与地址转换</a>
+    <a href="../modules/simd.html" class="">SIMD 与向量化</a>
+  </div>
+</details>
+<details class="side-group" name="side-tab">
+  <summary>
+    <span class="side-summary-left">
+      <span class="side-arrow">▶</span>
+      <a href="../problems.html" class="side-title ">全部题目</a>
+    </span>
+    <span class="side-count">40</span>
+  </summary>
+  <div class="side-body">
+    <a href="../problems.html" class="">题目总览</a>
+    <div class="side-subhead">分支预测</div>
+    <a href="../problems/stable-partition-branches.html" class=""><span class="num">01</span>稳定划分：让分支变得可预测</a>
+    <a href="../problems/branchless-score-window.html" class=""><span class="num">10</span>区间计分：用无符号技巧消除分支</a>
+    <a href="../problems/masked-saxpy-branchless.html" class=""><span class="num">20</span>掩码 SAXPY：去分支换取吞吐</a>
+    <a href="../problems/lookup-table-grade-bands.html" class=""><span class="num">22</span>等级分档：用查表替代嵌套分支</a>
+    <a href="../problems/indirect-targets.html" class=""><span class="num">30</span>间接跳转的目标序列</a>
+    <a href="../problems/sort-branch-break-even.html" class=""><span class="num">31</span>排序何时回本</a>
+    <div class="side-subhead">缓存层次</div>
+    <a href="../problems/matrix-multiply-tiling.html" class=""><span class="num">02</span>矩阵乘法：分块与转置</a>
+    <a href="../problems/particle-struct-repacking.html" class=""><span class="num">08</span>粒子结构体：AoS 转 SoA</a>
+    <a href="../problems/image-blur-tiling.html" class=""><span class="num">09</span>图像模糊：让工作集留在缓存里</a>
+    <a href="../problems/ece-jacobi-stencil-lab.html" class=""><span class="num">11</span>Jacobi 五点 stencil：二维分块</a>
+    <a href="../problems/3d-loop-interchange.html" class=""><span class="num">14</span>三维数组：修正循环顺序</a>
+    <a href="../problems/binary-search-eytzinger.html" class=""><span class="num">15</span>二分查找：Eytzinger 布局 + 预取</a>
+    <a href="../problems/row-major-cache-locality.html" class=""><span class="num">17</span>二维网格求和：修正列优先遍历</a>
+    <a href="../problems/false-sharing.html" class=""><span class="num">27</span>两个计数器为何互相拖慢</a>
+    <a href="../problems/cache-set-stride.html" class=""><span class="num">28</span>多一列消除组冲突</a>
+    <a href="../problems/atomic-contention.html" class=""><span class="num">38</span>热点原子计数器分片</a>
+    <a href="../problems/publish-acquire.html" class=""><span class="num">39</span>发布数据需要什么内存序</a>
+    <div class="side-subhead">ILP 与流水线</div>
+    <a href="../problems/reduction-tree-ilp.html" class=""><span class="num">03</span>规约树：打断依赖链</a>
+    <a href="../problems/bitset-popcount-throughput.html" class=""><span class="num">07</span>位图统计：用 popcount 硬件替代逐位扫描</a>
+    <a href="../problems/histogram-dependency-chains.html" class=""><span class="num">13</span>直方图：打断写依赖链</a>
+    <a href="../problems/streaming-square-sum.html" class=""><span class="num">16</span>流式平方和：多累加器提升 ILP</a>
+    <a href="../problems/saxpy-auto-vectorize.html" class=""><span class="num">18</span>SAXPY：解锁自动向量化</a>
+    <a href="../problems/dot-product-eight-accumulators.html" class=""><span class="num">21</span>点积：八个累加器</a>
+    <a href="../problems/port-pressure.html" class=""><span class="num">32</span>执行端口的分配下界</a>
+    <a href="../problems/recurrence-chains.html" class=""><span class="num">33</span>需要多少独立累加器</a>
+    <div class="side-subhead">内存层次与延迟隐藏</div>
+    <a href="../problems/interleaved-pointer-chasing.html" class=""><span class="num">04</span>指针追逐：恢复内存级并行</a>
+    <a href="../problems/strided-sum-prefetch.html" class=""><span class="num">06</span>跨步求和：用预取隐藏延迟</a>
+    <a href="../problems/irregular-gather-prefetch.html" class=""><span class="num">12</span>不规则聚集：为随机访问提前预取</a>
+    <a href="../problems/streaming-stores.html" class=""><span class="num">29</span>流式写入能省多少带宽</a>
+    <a href="../problems/prefetch-distance.html" class=""><span class="num">36</span>预取应该提前多远</a>
+    <a href="../problems/numa-first-touch.html" class=""><span class="num">37</span>谁先触页，谁拥有本地数据</a>
+    <div class="side-subhead">ROB 与乱序执行</div>
+    <a href="../problems/bottleneck-triage.html" class=""><span class="num">05</span>瓶颈会诊：一次修好三个问题</a>
+    <a href="../problems/single-bottleneck-rob.html" class=""><span class="num">25</span>ROB 与并发未命中</a>
+    <a href="../problems/perf-diagnosis.html" class=""><span class="num">40</span>IPC 降了，程序却更快</a>
+    <div class="side-subhead">前端与指令缓存</div>
+    <a href="../problems/loop-unroll-uop-cache.html" class=""><span class="num">23</span>循环展开与微指令缓存</a>
+    <div class="side-subhead">TLB 与地址转换</div>
+    <a href="../problems/gather-reorder-cache-clustering.html" class=""><span class="num">19</span>聚集重排：按页聚簇访问</a>
+    <a href="../problems/huge-page-benefit.html" class=""><span class="num">26</span>大页收益判定</a>
+    <div class="side-subhead">SIMD 与向量化</div>
+    <a href="../problems/gather-efficiency-threshold.html" class=""><span class="num">24</span>向量收集的效率阈值</a>
+    <a href="../problems/vector-alignment.html" class=""><span class="num">34</span>跨行向量加载</a>
+    <a href="../problems/vector-tail.html" class=""><span class="num">35</span>向量尾部的安全边界</a>
+  </div>
+</details>
+<details class="side-group" name="side-tab" open>
+  <summary>
+    <span class="side-summary-left">
+      <span class="side-arrow">▶</span>
+      <a href="../reading.html" class="side-title on">扩展阅读</a>
+    </span>
+    <span class="side-count">17</span>
+  </summary>
+  <div class="side-body">
+    <a href="../reading.html" class="">文章总览</a>
+    <div class="side-subhead">分支预测</div>
+    <a href="../reading/branch-prediction-guide.html" class="" title="分支预测完全指南：从一次数据重排优化说起">分支预测完全指南：从一次数据重排优化说起</a>
+    <a href="../reading/compiler-branch-optimization.html" class="" title="编译器如何自动优化分支预测">编译器如何自动优化分支预测</a>
+    <a href="../reading/speculative-execution-security-cost.html" class="" title="推测执行的安全代价完全指南：从一次 MariaDB 掉 54% 到 Zen 5 的免费缓解">推测执行的安全代价完全指南：从一次 MariaDB 掉 54% 到 Zen 5 的免费缓解</a>
+    <div class="side-subhead">缓存层次</div>
+    <a href="../reading/cache-hierarchy-complete-guide.html" class="" title="缓存层次完全指南：从一次矩阵乘法分块说起">缓存层次完全指南：从一次矩阵乘法分块说起</a>
+    <div class="side-subhead">ILP 与流水线</div>
+    <a href="../reading/ilp-and-pipeline-complete-guide.html" class="" title="ILP 与流水线完全指南：从八累加器点积说起">ILP 与流水线完全指南：从八累加器点积说起</a>
+    <div class="side-subhead">内存层次与延迟隐藏</div>
+    <a href="../reading/interconnect-topology-numa.html" class="" title="跨 CCD/跨 socket 的互连拓扑 (Cross-CCD/socket Interconnect Topology)">跨 CCD/跨 socket 的互连拓扑 (Cross-CCD/socket Interconnect Topology)</a>
+    <a href="../reading/memory-hierarchy-latency-hiding.html" class="" title="内存层次与延迟隐藏：从指针追逐说起">内存层次与延迟隐藏：从指针追逐说起</a>
+    <a href="../reading/benchmark-practice.html" class="" title="基准测试：如何判断 3% 的提升是否可信">基准测试：如何判断 3% 的提升是否可信</a>
+    <div class="side-subhead">ROB 与乱序执行</div>
+    <a href="../reading/rob-out-of-order-complete-guide.html" class="" title="ROB 与乱序执行完全指南：一次瓶颈会诊的完整拆解">ROB 与乱序执行完全指南：一次瓶颈会诊的完整拆解</a>
+    <a href="../reading/perf-practice.html" class="" title="Linux perf：从整段计数到热点指令">Linux perf：从整段计数到热点指令</a>
+    <a href="../reading/topdown-practice.html" class="on" title="Top-Down：用流水线槽位定位瓶颈">Top-Down：用流水线槽位定位瓶颈</a>
+    <div class="side-subhead">前端与指令缓存</div>
+    <a href="../reading/frontend-and-instruction-cache.html" class="" title="前端与指令缓存：为什么过度展开反而更慢">前端与指令缓存：为什么过度展开反而更慢</a>
+    <div class="side-subhead">TLB 与地址转换</div>
+    <a href="../reading/tlb-address-translation-guide.html" class="" title="TLB 与地址转换：从一次聚集重排说起">TLB 与地址转换：从一次聚集重排说起</a>
+    <div class="side-subhead">SIMD 与向量化</div>
+    <a href="../reading/power-and-frequency-management.html" class="" title="功耗与频率管理：性能的无形缰绳">功耗与频率管理：性能的无形缰绳</a>
+    <a href="../reading/simd-vectorization-complete-guide.html" class="" title="SIMD 与向量化完全指南：从 SAXPY 到 AVX10 与矩阵扩展">SIMD 与向量化完全指南：从 SAXPY 到 AVX10 与矩阵扩展</a>
+    <a href="../reading/assembly-practice.html" class="" title="从 C 到汇编：判断分支和向量化是否生效">从 C 到汇编：判断分支和向量化是否生效</a>
+    <div class="side-subhead">其他文章</div>
+    <a href="../reading/memory-order-and-lock-free.html" class="" title="内存序与无锁编程：从缓存一致性到硬件底层">内存序与无锁编程：从缓存一致性到硬件底层</a>
+  </div>
+</details></nav>
+  <main>
+<div class="meta">
+  <span class="badge">扩展阅读</span>
+  <a class="badge mod" style="background:#2dd4bf" href="../modules/rob.html">ROB 与乱序执行</a>
+  <span class="sub">2026-12-18</span>
+</div>
+
+<h1 id="top-down">Top-Down：用流水线槽位定位瓶颈</h1>
+<p>假设优化后程序的后端受限比例从 40% 升到 60%，你会撤销改动吗？要回答这个问题，先弄清楚百分比的分母。本文按 Intel Top-Down 方法介绍第一级诊断，其他架构请使用对应厂商的指标定义。</p>
+<h2 id="1">1. 什么是槽位</h2>
+<p>把流水线每周期可提供给微操作的位置称为槽位。在一个假想的四宽模型中，100 个有效周期提供 400 个槽位。单条机器指令可能对应多个微操作，所以把 IPC 除以 4 不能得到退休槽位比例。</p>
+<table><thead><tr><th>一级指标</th><th>该类槽位说明什么</th><th>下一步检查</th></tr></thead><tbody><tr><td>Retiring</td><td>被最终退休的操作利用</td><td>工作量、冗余指令、向量宽度</td></tr><tr><td>Bad Speculation</td><td>错误路径和恢复等损失</td><td>分支失误、机器清空</td></tr><tr><td>Frontend Bound</td><td>后端能接收，前端供给不足</td><td>指令缓存、取指延迟、译码带宽</td></tr><tr><td>Backend Bound</td><td>后端资源限制了推进</td><td>内存层次、执行端口、依赖链</td></tr></tbody></table>
+<p>四类在同一统计口径下合计约 100%。它们给出资源利用的方向，不能直接当作四段互不重叠的墙钟时间。高 Retiring 也可能来自大量没有必要的工作。</p>
+<h2 id="2">2. 先确认平台支持</h2>
+<p>先按 <a href="perf-practice.html">perf 指南</a>编译 scan.c 并确认热点。在支持该选项及对应 PMU 的 Linux 机器上执行以下命令。</p>
+<div class="codeblock">
+  <div class="codebar"><span class="label">sh</span><button class="copybtn">复制</button></div>
+  <pre data-code="perf list | grep -Ei &#x27;topdown|tma_|slots&#x27;
+perf stat --topdown ./scan"></pre>
+</div>
+<p>perf 版本、处理器型号和 SMT 状态会影响可用级别和统计范围。部分平台要求整核或系统级采集。若无法隔离其他线程贡献，不要将整核指标当作当前进程的值。若没有可用事件，回到通用计数器和热点分析，避免用固定公式拼出缺失的四项比例。见 <a href="https://man7.org/linux/man-pages/man1/perf-stat.1.html" target="_blank" rel="noopener">perf stat 手册</a>。</p>
+<h2 id="3">3. 从占比回到绝对量</h2>
+<p>假设同一核心、同一线程、相同工作量，A 使用 10 亿个槽位，后端受限占 40%，B 使用 5 亿个槽位，后端受限占 60%。换算得 4 亿与 3 亿，后端受限槽位绝对量下降了 25%。其他开销缩减得更快，于是剩余部分的占比变高。</p>
+<p>这组演算无法证明带宽已经饱和。若可获得二级指标，先区分 Memory Bound 与 Core Bound。前者再看缓存层级、访存并发和带宽，后者再看依赖与端口。对照<a href="../problems/port-pressure.html">执行端口练习</a>，试着列出达到吞吐下界所需的指令安排。</p>
+<h2 id="4-scan">4. 为 scan 设计一次反证</h2>
+<ul><li>怀疑错误推测时，先按<a href="assembly-practice.html">汇编指南</a>检查是否保留数据相关跳转。若主循环用掩码计算，就应检查其他分支。可将相同数组排序后在独立计时区间重测，排序本身要单独记账。</li><li>怀疑前端时，改变展开倍数并对照热点代码字节数、前端指标与每元素周期。若变化集中在寄存器溢出，回到后端检查。</li><li>怀疑带宽时，固定线程数，改变数组规模，按实际传输量与<a href="../tools.html#roof">Roofline 模型</a>比较。若吞吐明显低于可持续带宽，继续排查延迟和并行度。</li></ul>
+<p>每次只改变一个因素，复核校验和、耗时和目标指标。完整指标树及解释见 <a href="https://www.intel.com/content/www/us/en/docs/vtune-profiler/cookbook/2024-0/top-down-microarchitecture-analysis-method.html" target="_blank" rel="noopener">Intel Top-Down Microarchitecture Analysis Method</a>。</p>
+<div class="pager"><a href="perf-practice.html"><span class="k">← 上一篇</span>Linux perf：从整段计数到热点指令</a><a href="assembly-practice.html"><span class="k">下一篇 →</span>从 C 到汇编：判断分支和向量化是否生效</a></div>
+<p class="tags"><span class="tag">Top-Down</span><span class="tag">TMA</span><span class="tag">Intel</span><span class="tag">PMU</span></p>
+<div class="pager">
+  <a href="../reading.html"><span class="k">← 返回</span>扩展阅读</a>
+  <a class="next" href="../modules/rob.html"><span class="k">所属模块 →</span>ROB 与乱序执行</a>
+</div>
+</main>
+<aside class="toc"><h4>本页目录</h4><a href="#1" class="lv2">1. 什么是槽位</a><a href="#2" class="lv2">2. 先确认平台支持</a><a href="#3" class="lv2">3. 从占比回到绝对量</a><a href="#4-scan" class="lv2">4. 为 scan 设计一次反证</a></aside>
+</div>
+<footer>
+  本站为 <a href="https://www.leetcpu.com/">leetcpu.com</a> 课程与题目的中文整理版，
+  原站编程题与代码版权归原作者所有。分析题、中文解析与交互实验由本站补充，仅供学习交流。
+</footer>
+<script src="../assets/search.js"></script>
+<script src="../assets/app.js"></script>
+
+</body>
+</html>
