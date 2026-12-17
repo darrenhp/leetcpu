@@ -275,7 +275,7 @@
   window.addEventListener("storage", refresh);
   window.addEventListener("pageshow", refresh);
 
-  for (const cmd of document.querySelectorAll("#commands code")) {
+  for (const cmd of document.querySelectorAll(".commands code")) {
     const btn = document.createElement("button");
     btn.textContent = "复制";
     btn.onclick = async () => {

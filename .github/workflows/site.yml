@@ -20,10 +20,14 @@ jobs:
       - run: python3 -m unittest discover -s tests
       - run: python3 tools/leetcpu-scraper/tests/test_js_literal.py
       - run: node --check src/static/app.js && node --check src/static/labs.js
+      - run: node --check src/static/lab-view.js && node --test tests/labs.test.js
       - name: Verify the benchmark checksum
         run: |
           gcc -O3 -g -fno-omit-frame-pointer src/static/scan.c -o /tmp/scan
           test "$(/tmp/scan)" = 6584622808884
+          gcc -O2 -g -std=c11 -pthread src/static/probe.c -o /tmp/probe
+          for mode in linear shuffle; do test "$(/tmp/probe "$mode")" = 2139095040; done
+          for mode in share pad; do test "$(/tmp/probe "$mode")" = 20000000; done
       - name: Check generated pages
         run: |
           python3 src/build.py

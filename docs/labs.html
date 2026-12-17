@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>微架构实验室 · LeetCPU 中文站</title>
+<meta name="description" content="CPU 性能优化题库，8 个知识模块、40 道题、17 篇扩展阅读。">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6feb'/><text x='16' y='23' font-size='19' font-family='monospace' fill='white' text-anchor='middle'>C</text></svg>">
+</head>
+<body data-root="" data-page="labs">
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="dot">C</span>LeetCPU 中文站</a>
+  <nav class="topnav"><a href="index.html" class="">概览</a><a href="modules.html" class="">知识模块</a><a href="problems.html" class="">全部题目</a><a href="labs.html" class="on">微架构实验室</a><a href="tools.html" class="">性能分析工具</a><a href="reading.html" class="">扩展阅读</a><a href="study.html" class="">学习记录</a></nav>
+  <div class="searchbox">
+    <input id="q" type="search" aria-label="全文搜索" placeholder="全文搜索 / 代码 / 指标…" autocomplete="off">
+    <div id="results"></div>
+  </div>
+  <button class="iconbtn" data-theme-toggle title="切换明暗主题">◐</button>
+</header>
+<div class="wrap">
+  <nav class="sidebar"><a class="side-title" href="labs.html">全部实验</a><a href="labs/cache.html" class="">01　Cache 与缓存缺失</a><a href="labs/tlb.html" class="">02　TLB 与地址转换</a><a href="labs/branch.html" class="">03　分支预测与恢复</a><a href="labs/pipeline.html" class="">04　流水线与冒险</a><a href="labs/ooo.html" class="">05　乱序执行与 ROB</a><a href="labs/ilp.html" class="">06　依赖链与执行端口</a><a href="labs/memory.html" class="">07　内存并行与 DRAM</a><a href="labs/coherence.html" class="">08　MESI 与多核一致性</a><a href="labs/simd.html" class="">09　SIMD 与数据布局</a><a href="labs/performance.html" class="">10　综合性能建模</a></nav>
+  <main><h1>微架构实验室</h1>
+<p class="lead">从一个可复现的问题开始。选择预设，逐步观察状态变化，再调整一项参数，对照两次执行的差异。</p>
+<div class="lab-intro"><b>10 个专题　·　40 组对照实验</b>
+<a href="labs/cache.html">从缓存缺失开始 →</a></div>
+<div class="grid g2 guides"><a class="card lab-card" href="labs/cache.html">
+          <small>01 / CACHE</small>
+          <h3>Cache 与缓存缺失</h3><p>同样读九条缓存行，为什么多跨 64 字节就能全部命中？</p><div><span>组冲突</span><span>替换策略</span><span>矩阵列遍历</span><span>写入流量</span></div></a><a class="card lab-card" href="labs/tlb.html">
+          <small>02 / TLB</small>
+          <h3>TLB 与地址转换</h3><p>一条加载要先查多少次页表？大页在哪一步节省开销？</p><div><span>TLB 覆盖范围</span><span>页表缓存</span><span>两阶段转换</span><span>缺页与失效</span></div></a><a class="card lab-card" href="labs/branch.html">
+          <small>03 / BRANCH</small>
+          <h3>分支预测与恢复</h3><p>预测方向正确，为什么仍会跳到错误的目标？</p><div><span>计数器预热</span><span>全局与局部历史</span><span>混合预测器</span><span>BTB 与返回栈</span></div></a><a class="card lab-card" href="labs/pipeline.html">
+          <small>04 / PIPELINE</small>
+          <h3>流水线与冒险</h3><p>一条相关指令在什么时候可以读到前一条的结果？</p><div><span>RAW 冒险</span><span>加载后使用</span><span>分支冲刷</span><span>调度填空</span></div></a><a class="card lab-card" href="labs/ooo.html">
+          <small>05 / OOO</small>
+          <h3>乱序执行与 ROB</h3><p>长延迟加载阻塞退休时，后面的独立指令还能走多远？</p><div><span>跨过慢加载</span><span>ROB 填满</span><span>寄存器重命名</span><span>访存消歧</span></div></a><a class="card lab-card" href="labs/ilp.html">
+          <small>06 / ILP</small>
+          <h3>依赖链与执行端口</h3><p>增加累加器，何时能把执行端口喂满？</p><div><span>单链延迟</span><span>展开与吞吐</span><span>端口偏置</span><span>边际收益</span></div></a><a class="card lab-card" href="labs/memory.html">
+          <small>07 / MEMORY</small>
+          <h3>内存并行与 DRAM</h3><p>更多在途请求能否抵消 DRAM 行切换的代价？</p><div><span>MSHR 上限</span><span>行缓冲命中</span><span>预取距离</span><span>请求调度</span></div></a><a class="card lab-card" href="labs/coherence.html">
+          <small>08 / COHERENCE</small>
+          <h3>MESI 与多核一致性</h3><p>两个线程没有写同一变量，为什么还会相互失效？</p><div><span>共享读取</span><span>写入失效</span><span>伪共享与填充</span><span>脏行转发</span></div></a><a class="card lab-card" href="labs/simd.html">
+          <small>09 / SIMD</small>
+          <h3>SIMD 与数据布局</h3><p>向量更宽，为什么每次加载触及的缓存行反而更多？</p><div><span>向量宽度</span><span>尾部掩码</span><span>离散 Gather</span><span>对齐与过滤</span></div></a><a class="card lab-card" href="labs/performance.html">
+          <small>10 / PERFORMANCE</small>
+          <h3>综合性能建模</h3><p>IPC 下降时，如何用相同工作量判断性能是否改善？</p><div><span>Roofline</span><span>Amdahl</span><span>Top-Down</span><span>IPC 与 MPKI</span></div></a></div>
+<p>模拟均在浏览器内运行，参数和输入保留在当前页面。每个专题列出模型边界。验证真实程序请使用<a href="tools.html">性能分析工具</a>。</p></main>
+
+</div>
+<footer>
+  本站为 <a href="https://www.leetcpu.com/">leetcpu.com</a> 课程与题目的中文整理版，
+  原站编程题与代码版权归原作者所有。分析题、中文解析与交互实验由本站补充，仅供学习交流。
+</footer>
+<script src="assets/search.js"></script>
+<script src="assets/app.js"></script>
+
+
+</body>
+</html>

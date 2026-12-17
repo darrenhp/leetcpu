@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>内存并行与 DRAM · LeetCPU 中文站</title>
+<meta name="description" content="更多在途请求能否抵消 DRAM 行切换的代价？">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6feb'/><text x='16' y='23' font-size='19' font-family='monospace' fill='white' text-anchor='middle'>C</text></svg>">
+</head>
+<body data-root="../" data-page="labs">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="dot">C</span>LeetCPU 中文站</a>
+  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../labs.html" class="on">微架构实验室</a><a href="../tools.html" class="">性能分析工具</a><a href="../reading.html" class="">扩展阅读</a><a href="../study.html" class="">学习记录</a></nav>
+  <div class="searchbox">
+    <input id="q" type="search" aria-label="全文搜索" placeholder="全文搜索 / 代码 / 指标…" autocomplete="off">
+    <div id="results"></div>
+  </div>
+  <button class="iconbtn" data-theme-toggle title="切换明暗主题">◐</button>
+</header>
+<div class="wrap">
+  <nav class="sidebar"><a class="side-title" href="../labs.html">全部实验</a><a href="../labs/cache.html" class="">01　Cache 与缓存缺失</a><a href="../labs/tlb.html" class="">02　TLB 与地址转换</a><a href="../labs/branch.html" class="">03　分支预测与恢复</a><a href="../labs/pipeline.html" class="">04　流水线与冒险</a><a href="../labs/ooo.html" class="">05　乱序执行与 ROB</a><a href="../labs/ilp.html" class="">06　依赖链与执行端口</a><a href="../labs/memory.html" class="on">07　内存并行与 DRAM</a><a href="../labs/coherence.html" class="">08　MESI 与多核一致性</a><a href="../labs/simd.html" class="">09　SIMD 与数据布局</a><a href="../labs/performance.html" class="">10　综合性能建模</a></nav>
+  <main><a class="crumb" href="../labs.html">← 微架构实验室</a>
+<h1>内存并行与 DRAM</h1>
+<p class="lead">更多在途请求能否抵消 DRAM 行切换的代价？</p>
+<div id="workbench" data-lab="memory">
+<nav class="case-list"><a id="case-1" href="#case-1" data-task="增加槽位，检查吞吐是否受到 bank 数限制。">1　MSHR 上限</a><a id="case-2" href="#case-2" data-task="改动步长让请求集中到同一 bank，观察排队。">2　行缓冲命中</a><a id="case-3" href="#case-3" data-task="比较预取完成与需求到达的先后，识别太晚的预取。">3　预取距离</a><a id="case-4" href="#case-4" data-task="在同一 bank 的队列里让行命中优先，检查是否牺牲最老请求。">4　请求调度</a></nav>
+<p id="task">增加槽位，检查吞吐是否受到 bank 数限制。</p>
+<fieldset id="transport">
+  <button id="first">起点</button><button id="back">后退</button>
+  <button id="play">播放</button><button id="next">单步</button><button id="last">终点</button>
+  <input type="range" aria-label="观察步骤" min="1" id="position"><output id="counter"></output>
+  <select aria-label="播放速率" id="speed"><option value="1000">1 步/秒</option><option value="333" selected>3 步/秒</option><option value="100">10 步/秒</option><option value="25">40 步/秒</option></select>
+</fieldset>
+<div class="options"><span>初始显示最终结果，播放从第 1 步开始。较短的一侧停在终点。</span>
+<button id="copy-settings">复制 A 到 B</button><button id="reset">恢复预设</button></div>
+<div role="alert" id="warning"></div>
+<noscript>启用 JavaScript 后可操作实验。</noscript>
+<div class="comparisons"><section class="compare side-a">
+      <details><summary><b>A</b> 调整参数 <span id="diff-0"></span></summary>
+      <form id="form-a" class="controls"></form></details>
+      <div id="view-0"></div></section><section class="compare side-b">
+      <details><summary><b>B</b> 调整参数 <span id="diff-1"></span></summary>
+      <form id="form-b" class="controls"></form></details>
+      <div id="view-1"></div></section></div>
+</div>
+
+<h2>如何读图</h2>
+<p>时间线仅列出发生事件的周期，两侧按事件序号对照。每项为独立的缓存行请求，重复地址也按新请求计。行号取模分配 bank，每个 bank 的一行含四条线，开放行命中耗时 4 周期，其他访问使用设置的总延迟。每 bank 串行，跨 bank 并行，完成时释放 MSHR。预取只在空闲槽位投递，假设返回的数据始终保留。未模拟共享总线、刷新和真实地址散列。</p>
+<h2>继续验证</h2><div class="lab-links"><a href="../modules/memory.html">内存层次与延迟隐藏</a><a href="../tools.html#bandwidth">内存带宽与 NUMA</a><a href="../reading/memory-hierarchy-latency-hiding.html">内存层次与延迟隐藏：从指针追逐说起</a><a href="../problems/prefetch-distance.html">预取应该提前多远</a><a href="../problems/interleaved-pointer-chasing.html">指针追逐：恢复内存级并行</a><a href="../problems/strided-sum-prefetch.html">跨步求和：用预取隐藏延迟</a><a href="../problems/numa-first-touch.html">谁先触页，谁拥有本地数据</a></div></main>
+
+</div>
+<footer>
+  本站为 <a href="https://www.leetcpu.com/">leetcpu.com</a> 课程与题目的中文整理版，
+  原站编程题与代码版权归原作者所有。分析题、中文解析与交互实验由本站补充，仅供学习交流。
+</footer>
+<script src="../assets/search.js"></script>
+<script src="../assets/app.js"></script>
+
+<script src="../assets/models.js"></script><script src="../assets/lab-view.js"></script>
+</body>
+</html>

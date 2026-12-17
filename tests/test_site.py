@@ -53,6 +53,21 @@ class SiteTests(unittest.TestCase):
         self.assertIn("GCC", article["tags"])
         self.assertFalse(article["title"].startswith('"'))
 
+    def test_experiment_navigation(self):
+        tools = self.pages[self.out / "tools.html"]
+        for slug, lab in build.LABS.items():
+            path = f"labs/{slug}.html"
+            page = self.pages[self.out / path]
+            self.assertIn(path, self.pages[self.out / "labs.html"])
+            self.assertIn(path, tools)
+            self.assertIn(f'id="{lab.tool}"', tools)
+            self.assertEqual(page.count('data-task='), 4)
+            self.assertIn('src="../assets/models.js"', page)
+            for problem in lab.problems.split():
+                self.assertIn(path, self.pages[self.out / "problems" / (problem + ".html")])
+        for page in (self.out / "problems").glob("*.html"):
+            self.assertIn("关联实验", self.pages[page])
+
     def test_full_text(self):
         index = json.loads((self.out / "assets/search.json").read_text(encoding="utf-8"))
         entries = {item["url"]: item["text"] for item in index}
@@ -65,6 +80,8 @@ class SiteTests(unittest.TestCase):
             path = Path(folder)
             (path / "test.html").write_text('<a href="#missing">x</a><pre data-code=""></pre>')
             self.assertEqual(len(build.check_internal_links(path)), 2)
+            (path / "test.html").write_text('<h2 id="dup"></h2><div id="dup"></div>')
+            self.assertIn("重复锚点", build.check_internal_links(path)[0][1])
         with patch.object(build, "EXERCISES", build.EXERCISES * 2):
             with self.assertRaises(ValueError):
                 build.load()

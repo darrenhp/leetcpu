@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6feb'/><text x='16' y='23' font-size='19' font-family='monospace' fill='white' text-anchor='middle'>C</text></svg>">
 </head>
-<body data-root="../">
+<body data-root="../" data-page="reading">
 <header class="topbar">
   <a class="brand" href="../index.html"><span class="dot">C</span>LeetCPU 中文站</a>
-  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../reading.html" class="on">扩展阅读</a><a href="../tools.html" class="">工具与实验</a><a href="../study.html" class="">学习记录</a></nav>
+  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../labs.html" class="">微架构实验室</a><a href="../tools.html" class="">性能分析工具</a><a href="../reading.html" class="on">扩展阅读</a><a href="../study.html" class="">学习记录</a></nav>
   <div class="searchbox">
     <input id="q" type="search" aria-label="全文搜索" placeholder="全文搜索 / 代码 / 指标…" autocomplete="off">
     <div id="results"></div>
@@ -32,7 +32,8 @@
     <a href="../index.html#overview">题目总览</a>
     <a href="../index.html#modules">知识模块</a>
     <a href="../index.html#reading">扩展阅读</a>
-    <a href="../tools.html" class="">工具与实验</a>
+    <a href="../labs.html">微架构实验室</a>
+    <a href="../tools.html" class="">性能分析工具</a>
     <a href="../study.html" class="">学习记录</a>
   </div>
 </details>
@@ -323,7 +324,7 @@ long solve(int *arr, int n) {
   <a href="../reading.html"><span class="k">← 返回</span>扩展阅读</a>
   <a class="next" href="../modules/rob.html"><span class="k">所属模块 →</span>ROB 与乱序执行</a>
 </div>
-</main>
+<div class="lab-links"><b>关联实验</b><a href="../labs/ooo.html">乱序执行与 ROB</a><a href="../tools.html#mca">实测工具 →</a></div></main>
 <aside class="toc"><h4>本页目录</h4><a href="#sec-2" class="lv2">一、现象：三重瓶颈，与一套可复用的诊断框架</a><a href="#sec-3" class="lv3">题目与基线数字</a><a href="#ipc" class="lv3">只看 IPC，一定会误判</a><a href="#sec-5" class="lv3">三指标交叉定位框架</a><a href="#little-s-law" class="lv3">定量锚点：Little&#x27;s Law 与&quot;窗口够不够&quot;</a><a href="#sec-7" class="lv3">为什么&quot;改对了一项却没提速&quot;</a><a href="#rob-load-store-queue" class="lv2">二、硬件全景：ROB、调度队列、物理寄存器堆与 Load/Store Queue</a><a href="#sec-9" class="lv3">ROB 条目里到底装了什么</a><a href="#sec-10" class="lv3">环形缓冲的头尾指针</a><a href="#sec-11" class="lv3">最常见的误解：ROB 不是调度器</a><a href="#sec-12" class="lv3">四个结构的分工与数据流</a><a href="#load-store-queue" class="lv3">Load/Store Queue 与内存消歧</a><a href="#sec-14" class="lv3">精确异常：为什么非得顺序退休</a><a href="#sec-15" class="lv3">分支误预测恢复：代价是&quot;已投入的窗口深度&quot;</a><a href="#sec-16" class="lv2">三、演进史：每一步解决了什么，引入了什么代价</a><a href="#tomasulo" class="lv3">Tomasulo：真正的乱序，但没有精确异常</a><a href="#smith-pleszkun" class="lv3">Smith &amp; Pleszkun：五种方案，以及&quot;收益饱和&quot;的第一次观测</a><a href="#p6" class="lv3">P6：用顺序退休换回精确异常</a><a href="#prf" class="lv3">现代 PRF 方案：解耦之后窗口才能做大</a><a href="#sec-21" class="lv3">从统一调度队列到分布式</a><a href="#smt" class="lv3">SMT：分割还是共享？</a><a href="#sec-23" class="lv3">被淘汰的思路</a><a href="#sec-24" class="lv2">四、真实处理器对比</a><a href="#intel-amd" class="lv3">Intel / AMD 的世代演进</a><a href="#arm-apple" class="lv3">ARM 与 Apple</a><a href="#sec-27" class="lv3">统一叙事：Intel 赌深度，AMD 赌宽度</a><a href="#sec-28" class="lv2">五、延伸知识点</a><a href="#sec-29" class="lv2">参考来源</a><a href="#sec-30" class="lv2">系列导航：处理器微架构深度指南</a></aside>
 </div>
 <footer>
@@ -332,6 +333,7 @@ long solve(int *arr, int n) {
 </footer>
 <script src="../assets/search.js"></script>
 <script src="../assets/app.js"></script>
+
 
 </body>
 </html>

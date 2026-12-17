@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6feb'/><text x='16' y='23' font-size='19' font-family='monospace' fill='white' text-anchor='middle'>C</text></svg>">
 </head>
-<body data-root="../">
+<body data-root="../" data-page="reading">
 <header class="topbar">
   <a class="brand" href="../index.html"><span class="dot">C</span>LeetCPU 中文站</a>
-  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../reading.html" class="on">扩展阅读</a><a href="../tools.html" class="">工具与实验</a><a href="../study.html" class="">学习记录</a></nav>
+  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../labs.html" class="">微架构实验室</a><a href="../tools.html" class="">性能分析工具</a><a href="../reading.html" class="on">扩展阅读</a><a href="../study.html" class="">学习记录</a></nav>
   <div class="searchbox">
     <input id="q" type="search" aria-label="全文搜索" placeholder="全文搜索 / 代码 / 指标…" autocomplete="off">
     <div id="results"></div>
@@ -32,7 +32,8 @@
     <a href="../index.html#overview">题目总览</a>
     <a href="../index.html#modules">知识模块</a>
     <a href="../index.html#reading">扩展阅读</a>
-    <a href="../tools.html" class="">工具与实验</a>
+    <a href="../labs.html">微架构实验室</a>
+    <a href="../tools.html" class="">性能分析工具</a>
     <a href="../study.html" class="">学习记录</a>
   </div>
 </details>
@@ -409,7 +410,7 @@ Zen 2+: L1 = hashed perceptron   ← 1 周期出结果
   <a href="../reading.html"><span class="k">← 返回</span>扩展阅读</a>
   <a class="next" href="../modules/branch.html"><span class="k">所属模块 →</span>分支预测</a>
 </div>
-</main>
+<div class="lab-links"><b>关联实验</b><a href="../labs/branch.html">分支预测与恢复</a><a href="../tools.html#lbr">实测工具 →</a></div></main>
 <aside class="toc"><h4>本页目录</h4><a href="#sec-2" class="lv2">第一部分：一个案例 —— 稳定划分让分支变得可预测</a><a href="#sec-3" class="lv3">题目背景</a><a href="#o-n" class="lv3">解法：一次 O(n) 稳定划分</a><a href="#sec-5" class="lv3">为什么有效：本质是降低序列的熵</a><a href="#sec-6" class="lv3">量化差距</a><a href="#sec-7" class="lv3">三个值得多想一层的点</a><a href="#sec-8" class="lv3">速记</a><a href="#cpu" class="lv2">第二部分：预测器是 CPU 硬件实现的吗？</a><a href="#sec-10" class="lv3">是，纯硬件，在前端</a><a href="#sec-11" class="lv3">硬件部件分工</a><a href="#sec-12" class="lv3">误预测的代价也是硬件决定的</a><a href="#sec-13" class="lv3">那软件侧还能做什么</a><a href="#sec-14" class="lv2">第三部分：预测算法全景</a><a href="#sec-15" class="lv3">总览</a><a href="#sec-16" class="lv3">第一代：从&quot;倾向&quot;到&quot;模式&quot;</a><a href="#sec-19" class="lv3">第二代：全局历史 —— 捕捉分支间的相关性</a><a href="#sec-20" class="lv3">第三代：组合与自适应</a><a href="#jim-nez-lin-2001" class="lv3">另一条路：感知机预测器（Jiménez &amp; Lin, 2001）</a><a href="#sec-24" class="lv3">一个容易被忽略的工程难点：历史寄存器的投机更新</a><a href="#loop-predictor" class="lv3">特殊兵种：Loop Predictor</a><a href="#sec-26" class="lv3">统一的视角</a><a href="#sec-27" class="lv3">为什么不用更聪明的算法？</a><a href="#arm-x86" class="lv2">第四部分：ARM 与 x86 各家的具体实现</a><a href="#intel-x86-tage" class="lv3">Intel（x86）：TAGE，一路拉长历史</a><a href="#amd-x86-tage" class="lv3">AMD（x86）：感知机 + TAGE 的双层，业界独一份</a><a href="#arm-cortex-x-neoverse" class="lv3">ARM 公版（Cortex-X / Neoverse）：官方只给组件清单</a><a href="#apple-arm-6-tage-80kb" class="lv3">Apple / 高通（ARM 指令集，自研微架构）：6 表 TAGE，80KB</a><a href="#sec-33" class="lv3">横向对比</a><a href="#sec-34" class="lv2">收束：回到那个优化案例</a><a href="#sec-35" class="lv3">一句话总结</a><a href="#sec-36" class="lv2">参考资料</a><a href="#sec-37" class="lv2">系列导航：处理器微架构深度指南</a></aside>
 </div>
 <footer>
@@ -418,6 +419,7 @@ Zen 2+: L1 = hashed perceptron   ← 1 周期出结果
 </footer>
 <script src="../assets/search.js"></script>
 <script src="../assets/app.js"></script>
+
 
 </body>
 </html>

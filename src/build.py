@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import html
 import json
 import re
@@ -24,6 +25,9 @@ from problems_zh_a import PROBLEMS_ZH as ZH_A            # noqa: E402
 from problems_zh_b import PROBLEMS_ZH as ZH_B            # noqa: E402
 from problems_zh_c import EXERCISES
 from expected import EXPECTED
+from laboratory import LABS
+from lab_pages import cards, experiment, related, connections
+from tool_guides import TOPICS, tool_body
 
 if ZH_A.keys() & ZH_B.keys():
     raise ValueError("原站翻译 slug 重复")
@@ -411,7 +415,8 @@ def sidebar(root: str, active: str, problems, mod_of, articles) -> str:
     <a href="{root}index.html#overview">题目总览</a>
     <a href="{root}index.html#modules">知识模块</a>
     <a href="{root}index.html#reading">扩展阅读</a>
-    <a href="{root}tools.html" class="{_on(active, 'tools')}">工具与实验</a>
+    <a href="{root}labs.html">微架构实验室</a>
+    <a href="{root}tools.html" class="{_on(active, 'tools')}">性能分析工具</a>
     <a href="{root}study.html" class="{_on(active, 'study')}">学习记录</a>
   </div>"""
     groups.append(f"""<details class="side-group" name="side-tab"{open_idx}>
@@ -518,6 +523,8 @@ def layout(*, root: str, title: str, active: str, body: str, toc: str = "",
     elif active == "reading" or active.startswith("art:"):
         active_tab = "reading"
 
+    if active.startswith("lab:") or active == "labs":
+        active_tab = "labs"
     if active in ("tools", "study"):
         active_tab = active
     desc = desc or f"CPU 性能优化题库，{len(MODULES)} 个知识模块、{len(problems)} 道题、{len(articles)} 篇扩展阅读。"
@@ -525,13 +532,22 @@ def layout(*, root: str, title: str, active: str, body: str, toc: str = "",
         ("index", "概览", f"{root}index.html"),
         ("modules", "知识模块", f"{root}modules.html"),
         ("problems", "全部题目", f"{root}problems.html"),
+        ("labs", "微架构实验室", f"{root}labs.html"),
+        ("tools", "性能分析工具", f"{root}tools.html"),
         ("reading", "扩展阅读", f"{root}reading.html"),
-        ("tools", "工具与实验", f"{root}tools.html"),
         ("study", "学习记录", f"{root}study.html"),
     ]
     navhtml = "".join(
         f'<a href="{u}" class="{_on(active_tab, k)}">{t}</a>' for k, t, u in nav)
     side = sidebar(root, active, problems or [], mod_of or {}, articles or [])
+    if active_tab == "labs":
+        side = f'<a class="side-title" href="{root}labs.html">全部实验</a>' + "".join(
+            f'<a href="{root}labs/{slug}.html" class="{_on(active, "lab:"+slug)}">{i:02}　{lab.title}</a>'
+            for i, (slug, lab) in enumerate(LABS.items(), 1))
+    if active == "tools":
+        side = '<a class="side-title" href="labs.html">微架构实验室</a>' + "".join(
+            f'<a href="#{slug}">{label}</a>' for slug, label in TOPICS.items())
+    body += connections(active, root, mod_of)
     toc_html = f'<aside class="toc"><h4>本页目录</h4>{toc}</aside>' if toc else ""
     return f"""<!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
@@ -543,7 +559,7 @@ def layout(*, root: str, title: str, active: str, body: str, toc: str = "",
 <link rel="stylesheet" href="{root}assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6feb'/><text x='16' y='23' font-size='19' font-family='monospace' fill='white' text-anchor='middle'>C</text></svg>">
 </head>
-<body data-root="{root}">
+<body data-root="{root}" data-page="{active_tab}">
 <header class="topbar">
   <a class="brand" href="{root}index.html"><span class="dot">C</span>LeetCPU 中文站</a>
   <nav class="topnav">{navhtml}</nav>
@@ -565,6 +581,7 @@ def layout(*, root: str, title: str, active: str, body: str, toc: str = "",
 <script src="{root}assets/search.js"></script>
 <script src="{root}assets/app.js"></script>
 {'<script src="assets/labs.js"></script>' if active == "tools" else ""}
+{'<script src="../assets/models.js"></script><script src="../assets/lab-view.js"></script>' if active.startswith("lab:") else ""}
 </body>
 </html>
 """
@@ -637,7 +654,7 @@ def page_index(root, problems, mod_of, articles) -> str:
   <li>再按模块进入对应的<strong>题目</strong>：先读题面与约束，自己想一想瓶颈在哪。</li>
   <li>最后对照<strong>优化报告</strong>：先看“瓶颈定位”，再看“关键改动”，最后看“常见误区”。</li>
 </ol>
-<div class="callout"><a href="tools.html">工具与实验</a> 提供实测指南与可调参数的教学模型。编程题可复制到本地验证，在线提交和 ChampSim 仿真请访问 <a href="https://www.leetcpu.com/">原站</a>。</div>
+<div class="callout"><a href="labs.html">微架构实验室</a> 提供逐步对照实验，<a href="tools.html">性能分析工具</a> 帮你在本机验证。编程题可复制到本地验证，在线提交和 ChampSim 仿真请访问 <a href="https://www.leetcpu.com/">原站</a>。</div>
 
 <h2 id="overview">题目总览</h2>
 <p class="sub">共 {len(problems)} 题。点击标题进入题目页与优化报告。</p>
@@ -928,7 +945,7 @@ def build(out: Path) -> dict:
         raise ValueError("文章 slug 重复")
     # 只清理本生成器的已知产物，绝不 rmtree 整个 out：
     # docs/ 处于 git 版本控制下，误删整个目录会有丢数据风险。
-    for name in ("modules", "problems", "reading", "assets"):
+    for name in ("modules", "problems", "reading", "labs", "assets"):
         d = out / name
         if d.exists():
             shutil.rmtree(d)
@@ -936,6 +953,7 @@ def build(out: Path) -> dict:
         f = out / name
         if f.exists():
             f.unlink()
+    (out / "labs").mkdir(parents=True)
     (out / "modules").mkdir(parents=True)
     (out / "problems").mkdir(parents=True)
     (out / "reading").mkdir(parents=True)
@@ -943,7 +961,7 @@ def build(out: Path) -> dict:
     # 禁用 Jekyll：否则 Pages 会忽略下划线开头的文件并拖慢构建
     (out / ".nojekyll").write_text("", encoding="utf-8")
 
-    for f in ("style.css", "app.js", "labs.js", "scan.c"):
+    for f in ("style.css", "app.js", "labs.js", "scan.c", "models.js", "lab-view.js", "probe.c"):
         shutil.copy(HERE / "static" / f, out / "assets" / f)
 
     # 搜索索引（同时内嵌为 JS，保证 file:// 直接打开也能用）
@@ -961,7 +979,7 @@ def build(out: Path) -> dict:
         index.append({"kind": "文章", "mod": m["zh"] if m else "", "zh": a["title"],
                       "title": a["title"], "bottleneck": "", "sum": a["summary"],
                       "url": f"reading/{a['slug']}.html"})
-    index.append({"kind": "工具", "zh": "工具与实验", "title": "Cache Branch Roofline perf",
+    index.append({"kind": "工具", "zh": "性能分析工具", "title": "Cache Branch Roofline perf",
                   "mod": "", "bottleneck": "", "sum": "性能分析工具与教学实验", "url": "tools.html"})
     pages = {
         out / "index.html": page_index("", problems, mod_of, articles),
@@ -981,10 +999,23 @@ def build(out: Path) -> dict:
         pages[out / "reading" / f"{a['slug']}.html"] = page_article(
             "../", a, problems, mod_of, articles)
 
-    for name, title in (("tools", "工具与实验"), ("study", "学习记录")):
-        pages[out / f"{name}.html"] = layout(
-            root="", title=title, active=name, problems=problems, mod_of=mod_of, articles=articles,
-            body=(HERE / "content" / f"{name}.html").read_text(encoding="utf-8"))
+    pages[out / "study.html"] = layout(
+        root="", title="学习记录", active="study", problems=problems, mod_of=mod_of, articles=articles,
+        body=(HERE / "content/study.html").read_text(encoding="utf-8"))
+    pages[out / "tools.html"] = layout(
+        root="", title="性能分析工具", active="tools", problems=problems, mod_of=mod_of, articles=articles,
+        body=tool_body((HERE / "content/tools.html").read_text(encoding="utf-8"), codeblock))
+    pages[out / "labs.html"] = layout(root="", title="微架构实验室", active="labs",
+        body=cards(), problems=problems, mod_of=mod_of, articles=articles)
+    index.append({"kind": "实验", "zh": "微架构实验室", "title": "Labs", "mod": "",
+                  "bottleneck": "", "sum": "逐步执行和 A/B 对照实验", "url": "labs.html"})
+    for slug, lab in LABS.items():
+        url = f"labs/{slug}.html"
+        links = related(slug, "../", TOPICS, ZH, MODULES, articles)
+        pages[out / url] = layout(root="../", title=lab.title, active="lab:" + slug,
+            body=experiment(slug, links), problems=problems, mod_of=mod_of, articles=articles, desc=lab.question)
+        index.append({"kind": "实验", "zh": lab.title, "mod": MODULES[lab.module]["zh"],
+                      "title": slug, "bottleneck": "", "sum": lab.question, "url": url})
 
     for item in index:
         main = pages[out / item["url"]].split("<main>", 1)[1].split("</main>", 1)[0]
@@ -1000,9 +1031,9 @@ def build(out: Path) -> dict:
 
     broken = check_internal_links(out)
     print(f"生成完成：{out}")
-    print(f"  页面 {len(pages)} 个：首页 1 + 模块总览 1 + 题目总览 1 + 扩展阅读 1 + 工具与记录 2 "
+    print(f"  页面 {len(pages)} 个：首页 1 + 模块总览 1 + 题目总览 1 + 扩展阅读 1 + 工具与记录 2 + 实验 {len(LABS)+1} "
           f"+ 模块 {len(MODULES)} + 题目 {len(problems)} + 文章 {len(articles)}")
-    print(f"  资源：assets/style.css, assets/app.js, assets/labs.js, assets/scan.c, assets/search.json, assets/search.js")
+    print(f"  资源：assets/style.css, assets/app.js, assets/labs.js, assets/models.js, assets/lab-view.js, assets/scan.c, assets/probe.c, assets/search.json, assets/search.js")
     if broken:
         print(f"  [错误] 页面校验失败 {len(broken)} 条：")
         for src, href in broken:
@@ -1032,9 +1063,12 @@ def check_internal_links(out: Path) -> list:
     out = out.resolve()
     broken = []
     files = {path.resolve(): path.read_text(encoding="utf-8") for path in out.rglob("*.html")}
-    ids = {path: set(re.findall(r' id="([^"]+)"', source)) for path, source in files.items()}
+    ids = {path: Counter(re.findall(r' id="([^"]+)"', source)) for path, source in files.items()}
     for path, source in files.items():
         rel = path.relative_to(out).as_posix()
+        for anchor, count in ids[path].items():
+            if count > 1:
+                broken.append((rel, f"重复锚点 #{anchor}"))
         if re.search(r'data-code="\s*"|<tbody>\s*</tbody>', source):
             broken.append((rel, "空代码块或空表格"))
         for href in RE_HREF.findall(source) + re.findall(r'<script src="([^"]+)"', source):

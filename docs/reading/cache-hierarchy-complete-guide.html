@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6feb'/><text x='16' y='23' font-size='19' font-family='monospace' fill='white' text-anchor='middle'>C</text></svg>">
 </head>
-<body data-root="../">
+<body data-root="../" data-page="reading">
 <header class="topbar">
   <a class="brand" href="../index.html"><span class="dot">C</span>LeetCPU 中文站</a>
-  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../reading.html" class="on">扩展阅读</a><a href="../tools.html" class="">工具与实验</a><a href="../study.html" class="">学习记录</a></nav>
+  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../labs.html" class="">微架构实验室</a><a href="../tools.html" class="">性能分析工具</a><a href="../reading.html" class="on">扩展阅读</a><a href="../study.html" class="">学习记录</a></nav>
   <div class="searchbox">
     <input id="q" type="search" aria-label="全文搜索" placeholder="全文搜索 / 代码 / 指标…" autocomplete="off">
     <div id="results"></div>
@@ -32,7 +32,8 @@
     <a href="../index.html#overview">题目总览</a>
     <a href="../index.html#modules">知识模块</a>
     <a href="../index.html#reading">扩展阅读</a>
-    <a href="../tools.html" class="">工具与实验</a>
+    <a href="../labs.html">微架构实验室</a>
+    <a href="../tools.html" class="">性能分析工具</a>
     <a href="../study.html" class="">学习记录</a>
   </div>
 </details>
@@ -313,7 +314,7 @@ void matmul(const double *A, const double *B, double *C) {
   <a href="../reading.html"><span class="k">← 返回</span>扩展阅读</a>
   <a class="next" href="../modules/cache.html"><span class="k">所属模块 →</span>缓存层次</a>
 </div>
-</main>
+<div class="lab-links"><b>关联实验</b><a href="../labs/cache.html">Cache 与缓存缺失</a><a href="../tools.html#mem">实测工具 →</a></div></main>
 <aside class="toc"><h4>本页目录</h4><a href="#n-1024" class="lv2">一、现象与量化案例：N=1024 矩阵乘法的工作集</a><a href="#1-1" class="lv3">1.1 题目与参数</a><a href="#1-2-ijk" class="lv3">1.2 朴素 ijk 的访存模式</a><a href="#1-3-mpki" class="lv3">1.3 失效次数、MPKI 与命中率</a><a href="#1-4" class="lv3">1.4 分块：工作集与算术强度</a><a href="#1-5-roofline-l2" class="lv3">1.5 Roofline：为什么分块到 L2 就够了</a><a href="#1-6-vs" class="lv3">1.6 换循环序 vs 分块：两件事，收益差一个数量级</a><a href="#sec-9" class="lv2">二、硬件全景：从地址切分到一致性</a><a href="#2-1" class="lv3">2.1 层级与分工</a><a href="#2-2" class="lv3">2.2 组相联与地址位划分</a><a href="#2-3-lru-rrip" class="lv3">2.3 替换策略：从 LRU 到 RRIP</a><a href="#2-4-mesi-moesi" class="lv3">2.4 一致性：MESI、MOESI 与伪共享</a><a href="#2-5-l1d" class="lv3">2.5 写策略，以及 L1D 真正稀缺的三种资源</a><a href="#2-6-inclusive-non-inclusive-exclusive" class="lv3">2.6 包含策略：inclusive / non-inclusive / exclusive</a><a href="#sec-16" class="lv2">三、演进史：每一步解决了什么、代价是什么</a><a href="#3-1" class="lv3">3.1 直接映射 → 组相联 → 路数增长的边际递减</a><a href="#3-2-lru-pseudo-lru-rrip" class="lv3">3.2 替换策略：LRU → Pseudo-LRU → RRIP</a><a href="#3-3" class="lv3">3.3 预取器出现之后，&quot;命中率&quot;这个指标开始失真</a><a href="#3-4" class="lv3">3.4 被淘汰的思路</a><a href="#2024-2026" class="lv2">四、真实处理器对比（2024–2026）</a><a href="#4-1" class="lv3">4.1 参数总表</a><a href="#4-2-zen-5" class="lv3">4.2 Zen 5 的当代变化：容量不动，带宽翻倍</a><a href="#4-3-3d-v-cache" class="lv3">4.3 3D V-Cache：哪些负载收益大，哪些几乎没收益</a><a href="#sec-25" class="lv2">五、延伸知识点</a><a href="#sec-26" class="lv2">参考来源</a><a href="#sec-27" class="lv2">系列导航：处理器微架构深度指南</a></aside>
 </div>
 <footer>
@@ -322,6 +323,7 @@ void matmul(const double *A, const double *B, double *C) {
 </footer>
 <script src="../assets/search.js"></script>
 <script src="../assets/app.js"></script>
+
 
 </body>
 </html>

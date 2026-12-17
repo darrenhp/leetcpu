@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6feb'/><text x='16' y='23' font-size='19' font-family='monospace' fill='white' text-anchor='middle'>C</text></svg>">
 </head>
-<body data-root="../">
+<body data-root="../" data-page="modules">
 <header class="topbar">
   <a class="brand" href="../index.html"><span class="dot">C</span>LeetCPU 中文站</a>
-  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="on">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../reading.html" class="">扩展阅读</a><a href="../tools.html" class="">工具与实验</a><a href="../study.html" class="">学习记录</a></nav>
+  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="on">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../labs.html" class="">微架构实验室</a><a href="../tools.html" class="">性能分析工具</a><a href="../reading.html" class="">扩展阅读</a><a href="../study.html" class="">学习记录</a></nav>
   <div class="searchbox">
     <input id="q" type="search" aria-label="全文搜索" placeholder="全文搜索 / 代码 / 指标…" autocomplete="off">
     <div id="results"></div>
@@ -32,7 +32,8 @@
     <a href="../index.html#overview">题目总览</a>
     <a href="../index.html#modules">知识模块</a>
     <a href="../index.html#reading">扩展阅读</a>
-    <a href="../tools.html" class="">工具与实验</a>
+    <a href="../labs.html">微架构实验室</a>
+    <a href="../tools.html" class="">性能分析工具</a>
     <a href="../study.html" class="">学习记录</a>
   </div>
 </details>
@@ -175,7 +176,7 @@
 <table><thead><tr><th>题目</th><th style='width:64px'>难度</th><th>解题线索</th></tr></thead><tbody><tr><td><a href="../problems/gather-efficiency-threshold.html">24 · 向量收集的效率阈值</a></td><td><span class="badge medium">中等</span></td><td>至少做几轮计算，向量路径才严格更快？</td></tr><tr><td><a href="../problems/vector-alignment.html">34 · 跨行向量加载</a></td><td><span class="badge easy">简单</span></td><td>多少次加载跨越缓存行？总共覆盖几条线？</td></tr><tr><td><a href="../problems/vector-tail.html">35 · 向量尾部的安全边界</a></td><td><span class="badge medium">中等</span></td><td>完整向量有几组？最后一组如何避免越界？</td></tr></tbody></table>
 
 <h2 id="reading">扩展阅读</h2><p class="sub">与本模块相关的专题长文。</p><table><thead><tr><th style="width:240px">文章</th><th style="width:96px">日期</th><th>摘要</th></tr></thead><tbody><tr><td><a href="../reading/power-and-frequency-management.html">功耗与频率管理：性能的无形缰绳</a></td><td class="sub">2026-09-21</td><td>探讨现代处理器中的功耗与频率管理机制，从DVFS和睿频算法，到C-States/P-States的延迟影响，再到AVX-512的降频策略以及真实的处理器电源管理对比。</td></tr><tr><td><a href="../reading/simd-vectorization-complete-guide.html">SIMD 与向量化完全指南：从 SAXPY 到 AVX10 与矩阵扩展</a></td><td class="sub">2026-09-14</td><td>同一份 SAXPY 循环，把向量宽度从 128 位加到 512 位，理论算力涨 4 倍，实测耗时却可能一模一样。本文先用 roofline 把这个反直觉变成可手算的判据，再沿 x86 与 ARM 两条主线梳理从 MMX 到 AVX10、AMX、SME 的取舍，最后对比四家的真实实现宽度。</td></tr><tr><td><a href="../reading/assembly-practice.html">从 C 到汇编：判断分支和向量化是否生效</a></td><td class="sub">2026-12-18</td><td>把 GCC 和 Clang 的优化报告与最终机器码对照，识别数据相关跳转、向量归约与尾部路径。</td></tr></tbody></table>
-</main>
+<div class="lab-links"><b>关联实验</b><a href="../labs/simd.html">SIMD 与数据布局</a><a href="../tools.html#asm">实测工具 →</a></div></main>
 <aside class="toc"><h4>本页目录</h4><a href="#concepts">概念讲解</a><a href="#c1">SIMD 何时最有效</a><a href="#c2">什么会阻止向量化</a><a href="#c3">如何促成向量化</a><a href="#metrics">关键指标</a><a href="#problems">配套题目</a><a href="#reading">扩展阅读</a></aside>
 </div>
 <footer>
@@ -184,6 +185,7 @@
 </footer>
 <script src="../assets/search.js"></script>
 <script src="../assets/app.js"></script>
+
 
 </body>
 </html>

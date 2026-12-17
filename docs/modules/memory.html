@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6feb'/><text x='16' y='23' font-size='19' font-family='monospace' fill='white' text-anchor='middle'>C</text></svg>">
 </head>
-<body data-root="../">
+<body data-root="../" data-page="modules">
 <header class="topbar">
   <a class="brand" href="../index.html"><span class="dot">C</span>LeetCPU 中文站</a>
-  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="on">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../reading.html" class="">扩展阅读</a><a href="../tools.html" class="">工具与实验</a><a href="../study.html" class="">学习记录</a></nav>
+  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="on">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../labs.html" class="">微架构实验室</a><a href="../tools.html" class="">性能分析工具</a><a href="../reading.html" class="">扩展阅读</a><a href="../study.html" class="">学习记录</a></nav>
   <div class="searchbox">
     <input id="q" type="search" aria-label="全文搜索" placeholder="全文搜索 / 代码 / 指标…" autocomplete="off">
     <div id="results"></div>
@@ -32,7 +32,8 @@
     <a href="../index.html#overview">题目总览</a>
     <a href="../index.html#modules">知识模块</a>
     <a href="../index.html#reading">扩展阅读</a>
-    <a href="../tools.html" class="">工具与实验</a>
+    <a href="../labs.html">微架构实验室</a>
+    <a href="../tools.html" class="">性能分析工具</a>
     <a href="../study.html" class="">学习记录</a>
   </div>
 </details>
@@ -175,7 +176,7 @@
 <table><thead><tr><th>题目</th><th style='width:64px'>难度</th><th>解题线索</th></tr></thead><tbody><tr><td><a href="../problems/interleaved-pointer-chasing.html">04 · 指针追逐：恢复内存级并行</a></td><td><span class="badge medium">中等</span></td><td>一条链表是串行的 N 次失效；8 条链表交错遍历，就变成 8 路并行失效。</td></tr><tr><td><a href="../problems/strided-sum-prefetch.html">06 · 跨步求和：用预取隐藏延迟</a></td><td><span class="badge medium">中等</span></td><td>每次访问都是一条新缓存行 —— 那就提前把未来 32 行取进来。</td></tr><tr><td><a href="../problems/irregular-gather-prefetch.html">12 · 不规则聚集：为随机访问提前预取</a></td><td><span class="badge medium">中等</span></td><td>索引流是顺序的、数据流是随机的 —— 那就用前者去预取后者。</td></tr><tr><td><a href="../problems/streaming-stores.html">29 · 流式写入能省多少带宽</a></td><td><span class="badge medium">中等</span></td><td>只考虑目标数组，在 32 GiB/s 的共享读写带宽下，两种时间下界是多少？</td></tr><tr><td><a href="../problems/prefetch-distance.html">36 · 预取应该提前多远</a></td><td><span class="badge medium">中等</span></td><td>理想预取距离是多少？现有并发量能否维持目标？</td></tr><tr><td><a href="../problems/numa-first-touch.html">37 · 谁先触页，谁拥有本地数据</a></td><td><span class="badge medium">中等</span></td><td>两线程各扫描自己的区间一次，远程读取比例是多少？怎样降低？</td></tr></tbody></table>
 
 <h2 id="reading">扩展阅读</h2><p class="sub">与本模块相关的专题长文。</p><table><thead><tr><th style="width:240px">文章</th><th style="width:96px">日期</th><th>摘要</th></tr></thead><tbody><tr><td><a href="../reading/interconnect-topology-numa.html">跨 CCD/跨 socket 的互连拓扑 (Cross-CCD/socket Interconnect Topology)</a></td><td class="sub">2026-09-21</td><td>探讨互连拓扑对访存性能的影响，分析 UPI、Infinity Fabric 等架构在 NUMA 环境下的延迟和带宽特征，以及硬件互连的发展。</td></tr><tr><td><a href="../reading/memory-hierarchy-latency-hiding.html">内存层次与延迟隐藏：从指针追逐说起</a></td><td class="sub">2026-09-14</td><td>为什么单链表遍历一定吃不满内存带宽？本文用一个可推导的指针追逐实验给出答案：Little&#x27;s Law 算出需要的并发访存数，MSHR 决定硬件能给多少，内存调度与预取只能在这个上限内做文章。</td></tr><tr><td><a href="../reading/benchmark-practice.html">基准测试：如何判断 3% 的提升是否可信</a></td><td class="sub">2026-12-18</td><td>用可复现的整数扫描实验学习校验输出、固定工作量、交替采样和判断噪声。</td></tr></tbody></table>
-</main>
+<div class="lab-links"><b>关联实验</b><a href="../labs/memory.html">内存并行与 DRAM</a><a href="../tools.html#bandwidth">实测工具 →</a></div></main>
 <aside class="toc"><h4>本页目录</h4><a href="#concepts">概念讲解</a><a href="#c1">延迟 vs 带宽</a><a href="#c2">硬件预取与软件预取</a><a href="#c3">行缓冲与 DRAM 时序</a><a href="#metrics">关键指标</a><a href="#problems">配套题目</a><a href="#reading">扩展阅读</a></aside>
 </div>
 <footer>
@@ -184,6 +185,7 @@
 </footer>
 <script src="../assets/search.js"></script>
 <script src="../assets/app.js"></script>
+
 
 </body>
 </html>

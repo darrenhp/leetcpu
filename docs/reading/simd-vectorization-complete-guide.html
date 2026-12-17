@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6feb'/><text x='16' y='23' font-size='19' font-family='monospace' fill='white' text-anchor='middle'>C</text></svg>">
 </head>
-<body data-root="../">
+<body data-root="../" data-page="reading">
 <header class="topbar">
   <a class="brand" href="../index.html"><span class="dot">C</span>LeetCPU 中文站</a>
-  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../reading.html" class="on">扩展阅读</a><a href="../tools.html" class="">工具与实验</a><a href="../study.html" class="">学习记录</a></nav>
+  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../labs.html" class="">微架构实验室</a><a href="../tools.html" class="">性能分析工具</a><a href="../reading.html" class="on">扩展阅读</a><a href="../study.html" class="">学习记录</a></nav>
   <div class="searchbox">
     <input id="q" type="search" aria-label="全文搜索" placeholder="全文搜索 / 代码 / 指标…" autocomplete="off">
     <div id="results"></div>
@@ -32,7 +32,8 @@
     <a href="../index.html#overview">题目总览</a>
     <a href="../index.html#modules">知识模块</a>
     <a href="../index.html#reading">扩展阅读</a>
-    <a href="../tools.html" class="">工具与实验</a>
+    <a href="../labs.html">微架构实验室</a>
+    <a href="../tools.html" class="">性能分析工具</a>
     <a href="../study.html" class="">学习记录</a>
   </div>
 </details>
@@ -358,7 +359,7 @@ __m512 r = _mm512_mask_fmadd_ps(av, k1, xv, yv);   /* k1=0 的 lane 保持 yv �
   <a href="../reading.html"><span class="k">← 返回</span>扩展阅读</a>
   <a class="next" href="../modules/simd.html"><span class="k">所属模块 →</span>SIMD 与向量化</a>
 </div>
-</main>
+<div class="lab-links"><b>关联实验</b><a href="../labs/simd.html">SIMD 与数据布局</a><a href="../tools.html#asm">实测工具 →</a></div></main>
 <aside class="toc"><h4>本页目录</h4><a href="#saxpy" class="lv2">一、一个可复现实验：SAXPY 的四档向量宽度</a><a href="#sec-3" class="lv3">实验设计</a><a href="#4-8-16" class="lv3">理论加速比：4 → 8 → 16</a><a href="#roofline" class="lv3">为什么实测达不到：roofline 与算术强度</a><a href="#n-512" class="lv3">大 n：带宽接管之后，512 位白给</a><a href="#n-l1" class="lv3">小 n：驻留 L1 时，宽度是真的有用</a><a href="#gemm" class="lv3">反例：寄存器分块的 GEMM</a><a href="#sec-9" class="lv3">判据小结</a><a href="#sec-10" class="lv2">二、硬件全景：向量宽度到底由哪一级决定</a><a href="#xmm-zmm-v-z" class="lv3">寄存器堆：从 xmm 到 zmm，从 V 到 Z</a><a href="#sec-12" class="lv3">执行端口与数据通路宽度</a><a href="#avx-512-license" class="lv3">频率惩罚：AVX-512 的 license 三档</a><a href="#sec-14" class="lv3">掩码寄存器：可变长度向量的条件执行</a><a href="#gather-scatter" class="lv3">Gather / Scatter：不连续访问的代价</a><a href="#sec-16" class="lv3">在整条流水线上的位置</a><a href="#sec-17" class="lv2">三、演进史：每一步解决了什么、付出了什么</a><a href="#x86-mmx-sse-avx-avx2-avx-512" class="lv3">x86 主线：MMX → SSE → AVX/AVX2 → AVX-512</a><a href="#alder-lake-avx-512" class="lv3">Alder Lake 与 AVX-512 的&quot;启用—禁用&quot;反复</a><a href="#avx10-intel-2023" class="lv3">AVX10：Intel 的统一方案（2023 起）</a><a href="#arm-neon-sve-sve2-sme" class="lv3">ARM 主线：NEON → SVE/SVE2 → SME</a><a href="#amx-sme" class="lv3">矩阵扩展：三个都叫 AMX / SME，但完全不是一回事</a><a href="#2024-2026" class="lv2">四、真实处理器对比（2024–2026）</a><a href="#sec-24" class="lv3">各家当前实现</a><a href="#intel-avx-512" class="lv3">Intel：哪些型号有 AVX-512，哪些被阉割</a><a href="#amd-zen-4-zen-5-512-bit" class="lv3">AMD：Zen 4 与 Zen 5 的 512-bit 差别</a><a href="#arm-isa-2048-128" class="lv3">ARM：ISA 到 2048 位，实现停在 128 位的落差</a><a href="#apple-neon-sme-amx" class="lv3">Apple：NEON + SME + 那个不公开的 AMX</a><a href="#sec-29" class="lv2">五、延伸知识点</a><a href="#sec-30" class="lv2">参考来源</a><a href="#sec-31" class="lv2">系列导航：处理器微架构深度指南</a></aside>
 </div>
 <footer>
@@ -367,6 +368,7 @@ __m512 r = _mm512_mask_fmadd_ps(av, k1, xv, yv);   /* k1=0 的 lane 保持 yv �
 </footer>
 <script src="../assets/search.js"></script>
 <script src="../assets/app.js"></script>
+
 
 </body>
 </html>

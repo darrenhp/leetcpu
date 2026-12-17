@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6feb'/><text x='16' y='23' font-size='19' font-family='monospace' fill='white' text-anchor='middle'>C</text></svg>">
 </head>
-<body data-root="../">
+<body data-root="../" data-page="reading">
 <header class="topbar">
   <a class="brand" href="../index.html"><span class="dot">C</span>LeetCPU 中文站</a>
-  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../reading.html" class="on">扩展阅读</a><a href="../tools.html" class="">工具与实验</a><a href="../study.html" class="">学习记录</a></nav>
+  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../labs.html" class="">微架构实验室</a><a href="../tools.html" class="">性能分析工具</a><a href="../reading.html" class="on">扩展阅读</a><a href="../study.html" class="">学习记录</a></nav>
   <div class="searchbox">
     <input id="q" type="search" aria-label="全文搜索" placeholder="全文搜索 / 代码 / 指标…" autocomplete="off">
     <div id="results"></div>
@@ -32,7 +32,8 @@
     <a href="../index.html#overview">题目总览</a>
     <a href="../index.html#modules">知识模块</a>
     <a href="../index.html#reading">扩展阅读</a>
-    <a href="../tools.html" class="">工具与实验</a>
+    <a href="../labs.html">微架构实验室</a>
+    <a href="../tools.html" class="">性能分析工具</a>
     <a href="../study.html" class="">学习记录</a>
   </div>
 </details>
@@ -274,7 +275,7 @@ DSB 覆盖率   = idq.dsb_uops / (idq.dsb_uops + idq.mite_uops + lsd.uops)
   <a href="../reading.html"><span class="k">← 返回</span>扩展阅读</a>
   <a class="next" href="../modules/frontend.html"><span class="k">所属模块 →</span>前端与指令缓存</a>
 </div>
-</main>
+<div class="lab-links"><b>关联实验</b><a href="../labs/pipeline.html">流水线与冒险</a><a href="../tools.html#asm">实测工具 →</a></div></main>
 <aside class="toc"><h4>本页目录</h4><a href="#sec-2" class="lv2">一、一个展开倍数实验：三道台阶</a><a href="#sec-3" class="lv3">实验设计</a><a href="#sec-4" class="lv3">三道台阶的具体数字</a><a href="#sec-5" class="lv3">实测锚点：三道台阶确实存在</a><a href="#sec-6" class="lv3">一个必须给出的限定条件</a><a href="#idq" class="lv2">二、硬件全景：从取指地址到 IDQ</a><a href="#sec-8" class="lv3">全链路与分工</a><a href="#uop-cache-miss" class="lv3">uop cache 什么时候会 miss</a><a href="#op" class="lv3">融合：用一条 μop 的价钱买两条指令</a><a href="#arm-apple" class="lv3">ARM / Apple 侧的差异</a><a href="#sec-12" class="lv2">三、演进史：四次&quot;绕过译码&quot;的尝试</a><a href="#1" class="lv3">1. 顺序取指 → 分支预测辅助取指</a><a href="#2-x86-sandy-bridge-uop-cache" class="lv3">2. x86 的译码墙 → Sandy Bridge 的 uop cache</a><a href="#3-arm-risc-v-uop-cache" class="lv3">3. ARM / RISC-V 这类定长指令集需要 uop cache 吗</a><a href="#4-loop-buffer" class="lv3">4. loop buffer 的兴衰</a><a href="#5-pentium-4-trace-cache" class="lv3">5. 被淘汰的思路：Pentium 4 的 trace cache</a><a href="#sec-18" class="lv2">四、真实处理器对比</a><a href="#sec-19" class="lv3">三个值得单独拎出来说的点</a><a href="#sec-20" class="lv2">五、延伸知识点</a><a href="#sec-21" class="lv2">参考来源</a><a href="#sec-22" class="lv2">系列导航：处理器微架构深度指南</a></aside>
 </div>
 <footer>
@@ -283,6 +284,7 @@ DSB 覆盖率   = idq.dsb_uops / (idq.dsb_uops + idq.mite_uops + lsd.uops)
 </footer>
 <script src="../assets/search.js"></script>
 <script src="../assets/app.js"></script>
+
 
 </body>
 </html>

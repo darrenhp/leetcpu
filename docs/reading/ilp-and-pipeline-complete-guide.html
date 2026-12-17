@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6feb'/><text x='16' y='23' font-size='19' font-family='monospace' fill='white' text-anchor='middle'>C</text></svg>">
 </head>
-<body data-root="../">
+<body data-root="../" data-page="reading">
 <header class="topbar">
   <a class="brand" href="../index.html"><span class="dot">C</span>LeetCPU 中文站</a>
-  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../reading.html" class="on">扩展阅读</a><a href="../tools.html" class="">工具与实验</a><a href="../study.html" class="">学习记录</a></nav>
+  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../labs.html" class="">微架构实验室</a><a href="../tools.html" class="">性能分析工具</a><a href="../reading.html" class="on">扩展阅读</a><a href="../study.html" class="">学习记录</a></nav>
   <div class="searchbox">
     <input id="q" type="search" aria-label="全文搜索" placeholder="全文搜索 / 代码 / 指标…" autocomplete="off">
     <div id="results"></div>
@@ -32,7 +32,8 @@
     <a href="../index.html#overview">题目总览</a>
     <a href="../index.html#modules">知识模块</a>
     <a href="../index.html#reading">扩展阅读</a>
-    <a href="../tools.html" class="">工具与实验</a>
+    <a href="../labs.html">微架构实验室</a>
+    <a href="../tools.html" class="">性能分析工具</a>
     <a href="../study.html" class="">学习记录</a>
   </div>
 </details>
@@ -344,7 +345,7 @@ perf stat -M tma_ports_utilized_3m   # 每周期 ≥3 uop 的周期占比"></pre
   <a href="../reading.html"><span class="k">← 返回</span>扩展阅读</a>
   <a class="next" href="../modules/ilp.html"><span class="k">所属模块 →</span>ILP 与流水线</a>
 </div>
-</main>
+<div class="lab-links"><b>关联实验</b><a href="../labs/ilp.html">依赖链与执行端口</a><a href="../tools.html#mca">实测工具 →</a></div></main>
 <aside class="toc"><h4>本页目录</h4><a href="#sec-2" class="lv2">一、现象：八个累加器为什么跑不满八倍</a><a href="#1-1" class="lv3">1.1 单累加器：一条依赖链就锁死了下界</a><a href="#1-2-k-k" class="lv3">1.2 k 条链：理论 k× 加速和它的三条硬上限</a><a href="#1-3-2-0" class="lv3">1.3 为什么实测还是到不了 2.0</a><a href="#1-4" class="lv3">1.4 超过拐点还会变慢：寄存器压力</a><a href="#1-5-perf" class="lv3">1.5 用 perf 验证而不是猜</a><a href="#sec-8" class="lv2">二、硬件全景：一条指令要过的九道关卡</a><a href="#2-1" class="lv3">2.1 从五级到二十级：为什么深流水线换高频</a><a href="#2-2" class="lv3">2.2 宽度从来不一致：所以要有解耦缓冲</a><a href="#2-3-raw" class="lv3">2.3 寄存器重命名：只有 RAW 是真相关</a><a href="#2-4" class="lv3">2.4 执行端口与调度队列：资源冲突的物理位置</a><a href="#2-5-stage" class="lv3">2.5 数据前递：把写回 stage 提前一级</a><a href="#2-6" class="lv3">2.6 顺序退休：只讲它在流水线里的位置</a><a href="#sec-15" class="lv2">三、演进史：每一步解决了什么问题，又引入了什么代价</a><a href="#3-1-cdc-6600-1964-scoreboard" class="lv3">3.1 CDC 6600（1964）：scoreboard，动态调度的雏形</a><a href="#3-2-ibm-system-360-model-91-1967-tomasulo" class="lv3">3.2 IBM System/360 Model 91（1967）：Tomasulo 算法</a><a href="#3-3" class="lv3">3.3 超标量顺序执行：被假相关卡住的一代</a><a href="#3-4-p6-pentium-pro-1995-rob-tomasulo" class="lv3">3.4 P6 / Pentium Pro（1995）：ROB 把 Tomasulo 的思路做成可量产的通用核心</a><a href="#3-5-prf-based-1990" class="lv3">3.5 现代 PRF-based 设计（1990 年代末至今）</a><a href="#3-6-2024-ooo" class="lv3">3.6 2024 这一代的&quot;分裂&quot;:双译码集群与拆分 OoO 引擎</a><a href="#3-7-epic" class="lv3">3.7 被淘汰的两条路：EPIC 和超长流水线</a><a href="#2024-2026" class="lv2">四、真实处理器对比（2024–2026）</a><a href="#4-1" class="lv3">4.1 前端宽度</a><a href="#4-2-apple-8-10-uop-clk-arm" class="lv3">4.2 Apple 为什么能做到 8–10 uop/clk：不只是&quot;ARM 指令规整&quot;</a><a href="#4-3" class="lv3">4.3 后端：端口、寄存器、调度队列</a><a href="#4-4" class="lv3">4.4 同一代的两个答案</a><a href="#sec-28" class="lv2">五、延伸知识点</a><a href="#sec-29" class="lv2">参考来源</a><a href="#sec-30" class="lv2">系列导航：处理器微架构深度指南</a></aside>
 </div>
 <footer>
@@ -353,6 +354,7 @@ perf stat -M tma_ports_utilized_3m   # 每周期 ≥3 uop 的周期占比"></pre
 </footer>
 <script src="../assets/search.js"></script>
 <script src="../assets/app.js"></script>
+
 
 </body>
 </html>

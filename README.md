@@ -1,8 +1,8 @@
 # LeetCPU 中文站
 
-[访问站点](https://darrenhp.github.io/leetcpu/) · [题库](https://darrenhp.github.io/leetcpu/problems.html) · [工具与实验](https://darrenhp.github.io/leetcpu/tools.html)
+[访问站点](https://darrenhp.github.io/leetcpu/) · [题库](https://darrenhp.github.io/leetcpu/problems.html) · [微架构实验室](https://darrenhp.github.io/leetcpu/labs.html) · [性能分析工具](https://darrenhp.github.io/leetcpu/tools.html)
 
-全站 71 页，包含 8 个知识模块、22 道原站编程题、18 道本站分析题和 17 篇扩展阅读。编程题提供中文正确性要求、原文、指标目标、起始代码、参考实现与优化报告。分析题可先独立推导，再展开答案查看验证方法与适用边界。
+全站 82 页，包含 8 个知识模块、22 道原站编程题、18 道本站分析题和 17 篇扩展阅读。编程题提供中文正确性要求、原文、指标目标、起始代码、参考实现与优化报告。分析题可先独立推导，再展开答案查看验证方法与适用边界。
 
 ## 运行
 
@@ -13,21 +13,42 @@ python3 src/build.py
 python3 -m http.server 8000 --directory docs
 ```
 
-访问 <http://localhost:8000/>。直接打开 `docs/index.html` 也能搜索正文、代码和指标，运行三个教学实验。收藏、完成状态、稍后读和最近访问由 localStorage 按站点路径保存，浏览器在 file 模式下可能隔离各页记录。记录不会上传或跨设备同步。
+访问 <http://localhost:8000/>。直接打开 `docs/index.html` 也能搜索正文、代码和指标，运行全部教学模型。收藏、完成状态、稍后读和最近访问由 localStorage 按站点路径保存，浏览器在 file 模式下可能隔离各页记录。记录不会上传或跨设备同步。
 
-站点使用 GitHub Pages 从 main 的 docs 目录发布。提交源码改动时请一并提交重建的 docs。自定义输出可使用 `python3 src/build.py --out /tmp/leetcpu-preview`，生成器会重建目标目录下的 assets、modules、problems 和 reading 子目录。
+站点使用 GitHub Pages 从 main 的 docs 目录发布。提交源码改动时请一并提交重建的 docs。自定义输出可使用 `python3 src/build.py --out /tmp/leetcpu-preview`，生成器会重建目标目录下的 assets、labs、modules、problems 和 reading 子目录。
 
-## 工具与实验
+## 微架构实验室
 
-四篇指南用 [scan.c](src/static/scan.c) 串起基准测试、Linux perf、Top-Down 和汇编分析。示例程序的校验和为 `6584622808884`。硬件事件取决于处理器、系统和权限。
+10 个专题各含 4 组可编辑的 A/B 对照实验。打开实验后默认显示终点，点击播放可从头回放，支持单步、回退、变速和拖动。直接分享带 #case-2 等片段的链接可以定位预设，自定义参数只留在当前页面。
 
-| 实验 | 可调参数 | 观察结果 |
-| --- | --- | --- |
-| Cache | 容量、相联度、步长、访问次数 | 组映射、两轮命中情况 |
-| 分支预测 | 1 位或 2 位预测器、T/N 序列 | 状态变化和预测准确率 |
-| Roofline | 计算峰值、带宽、算术强度 | 理论上限、拐点和受限因素 |
+| 专题 | 主要观察对象 |
+| --- | --- |
+| [Cache](https://darrenhp.github.io/leetcpu/labs/cache.html) | 三级缓存、替换、写策略、3C 分类和组访问热力图 |
+| [TLB](https://darrenhp.github.io/leetcpu/labs/tlb.html) | 虚拟地址、两级 TLB、页表缓存、嵌套转换和失效 |
+| [分支预测](https://darrenhp.github.io/leetcpu/labs/branch.html) | 方向预测器、简化 TAGE、BTB 和返回栈 |
+| [流水线](https://darrenhp.github.io/leetcpu/labs/pipeline.html) | 旁路、加载相关、冲刷和调度 |
+| [乱序执行](https://darrenhp.github.io/leetcpu/labs/ooo.html) | 逐周期执行、依赖图、寄存器映射、发射与退休 |
+| 指令级并行 | 依赖链、端口和展开收益 |
+| 内存系统 | MSHR、bank、预取与调度 |
+| 缓存一致性 | MESI、MOESI、伪共享与写回 |
+| SIMD | 向量宽度、尾部、Gather、掩码和对齐 |
+| 综合性能 | Roofline、Amdahl、Top-Down 和 IPC / MPKI |
 
-实验采用简化模型。在线提交 C 代码与 ChampSim 仿真请使用 [LeetCPU 原站](https://www.leetcpu.com/)。
+每个专题给出模型假设与简化范围。使用相同输入和模型参数可以重放同一轨迹。浏览器的模拟结果不能替代真实 PMU 计数。
+
+## 性能分析工具
+
+四篇实践指南和 12 个实测主题覆盖 Linux perf、LLVM-MCA、VTune、AMD uProf、Instruments、Cachegrind、ChampSim 等，工具页保留原三个基础计算器的链接。软件依赖和命令按平台选择，运行需要对应硬件与权限。
+
+```sh
+cc -O3 -g -fno-omit-frame-pointer src/static/scan.c -o scan
+cc -O2 -g -std=c11 -pthread src/static/probe.c -o probe
+./scan
+./probe linear && ./probe shuffle
+./probe share && ./probe pad
+```
+
+预期 scan 输出 6584622808884。两个跨页模式输出 2139095040，两个原子计数模式输出 20000000。在线提交与 ChampSim 仿真请使用 [LeetCPU 原站](https://www.leetcpu.com/)。
 
 ## 内容维护
 
@@ -40,6 +61,8 @@ python3 -m http.server 8000 --directory docs
 | `src/content/problems_zh_c.py` | 本站分析题、编号、模块和解析 |
 | `src/content/reading/` | 扩展阅读 Markdown |
 | `src/content/tools.html`、`study.html` | 工具和学习记录页 |
+| `src/lab_pages.py`、`src/content/laboratory.py`、`src/content/tool_guides.py` | 实验页面、预设任务、工具指南与关联关系 |
+| `src/static/models.js`、`lab-view.js` | 教学模型、配置和统一回放界面 |
 | `src/static/` | 样式、浏览器脚本与示例程序 |
 | `tools/leetcpu-scraper/` | 原站抓取器和历史输出 |
 | `tools/upstream.py` | 对比原站和显式导入快照 |
@@ -85,6 +108,8 @@ python3 -m unittest discover -s tests
 python3 tools/leetcpu-scraper/tests/test_js_literal.py
 node --check src/static/app.js
 node --check src/static/labs.js
+node --check src/static/lab-view.js
+node --test tests/labs.test.js
 ```
 
 构建检查重复题号与 slug、缺失翻译、空代码块、空表格、站内链接和锚点。GitHub Actions 在推送和拉取请求时运行测试、编译 C 示例并检查生成产物。每周一北京时间 09:17 和手动运行时还会联网检查上游，差异显示在任务日志中。

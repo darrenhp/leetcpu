@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6feb'/><text x='16' y='23' font-size='19' font-family='monospace' fill='white' text-anchor='middle'>C</text></svg>">
 </head>
-<body data-root="../">
+<body data-root="../" data-page="reading">
 <header class="topbar">
   <a class="brand" href="../index.html"><span class="dot">C</span>LeetCPU 中文站</a>
-  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../reading.html" class="on">扩展阅读</a><a href="../tools.html" class="">工具与实验</a><a href="../study.html" class="">学习记录</a></nav>
+  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../labs.html" class="">微架构实验室</a><a href="../tools.html" class="">性能分析工具</a><a href="../reading.html" class="on">扩展阅读</a><a href="../study.html" class="">学习记录</a></nav>
   <div class="searchbox">
     <input id="q" type="search" aria-label="全文搜索" placeholder="全文搜索 / 代码 / 指标…" autocomplete="off">
     <div id="results"></div>
@@ -32,7 +32,8 @@
     <a href="../index.html#overview">题目总览</a>
     <a href="../index.html#modules">知识模块</a>
     <a href="../index.html#reading">扩展阅读</a>
-    <a href="../tools.html" class="">工具与实验</a>
+    <a href="../labs.html">微架构实验室</a>
+    <a href="../tools.html" class="">性能分析工具</a>
     <a href="../study.html" class="">学习记录</a>
   </div>
 </details>
@@ -279,7 +280,7 @@ long chase1(node *p) {          // 串行依赖：下一步地址来自上一步
   <a href="../reading.html"><span class="k">← 返回</span>扩展阅读</a>
   <a class="next" href="../modules/memory.html"><span class="k">所属模块 →</span>内存层次与延迟隐藏</a>
 </div>
-</main>
+<div class="lab-links"><b>关联实验</b><a href="../labs/memory.html">内存并行与 DRAM</a><a href="../tools.html#bandwidth">实测工具 →</a></div></main>
 <aside class="toc"><h4>本页目录</h4><a href="#little-s-law" class="lv2">一、从一次指针追逐到 Little&#x27;s Law</a><a href="#sec-3" class="lv3">最小实验：串行依赖链</a><a href="#n" class="lv3">N 路交错：把延迟换成带宽</a><a href="#sec-5" class="lv3">用 Little&#x27;s Law 反推需要多高的并发度</a><a href="#miss" class="lv2">二、硬件全景：谁在决定&quot;同时能有几个 miss 在飞&quot;</a><a href="#mshr-line-fill-buffer-mlp" class="lv3">MSHR / Line Fill Buffer：真正的 MLP 上限</a><a href="#sec-8" class="lv3">第二道天花板：指令窗口</a><a href="#dram" class="lv3">DRAM 内部：为什么&quot;并行&quot;必须靠结构提供</a><a href="#fr-fcfs" class="lv3">内存控制器调度：FR-FCFS 与它的代价</a><a href="#mshr" class="lv3">硬件预取器：既是帮手，也是 MSHR 的竞争者</a><a href="#sec-12" class="lv2">三、演进史：每一步解决了什么，引入了什么代价</a><a href="#sec-13" class="lv3">被淘汰或降级的思路</a><a href="#sec-14" class="lv3">关于&quot;预取器也要学&quot;</a><a href="#2024-2025" class="lv2">四、真实处理器对比（2024–2025 世代）</a><a href="#sec-16" class="lv3">怎么读这张表</a><a href="#sec-17" class="lv3">服务器一侧的例外</a><a href="#sec-18" class="lv2">五、延伸知识点</a><a href="#sec-19" class="lv2">参考来源</a><a href="#sec-20" class="lv2">系列导航：处理器微架构深度指南</a></aside>
 </div>
 <footer>
@@ -288,6 +289,7 @@ long chase1(node *p) {          // 串行依赖：下一步地址来自上一步
 </footer>
 <script src="../assets/search.js"></script>
 <script src="../assets/app.js"></script>
+
 
 </body>
 </html>

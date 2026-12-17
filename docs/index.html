@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6feb'/><text x='16' y='23' font-size='19' font-family='monospace' fill='white' text-anchor='middle'>C</text></svg>">
 </head>
-<body data-root="">
+<body data-root="" data-page="index">
 <header class="topbar">
   <a class="brand" href="index.html"><span class="dot">C</span>LeetCPU 中文站</a>
-  <nav class="topnav"><a href="index.html" class="on">概览</a><a href="modules.html" class="">知识模块</a><a href="problems.html" class="">全部题目</a><a href="reading.html" class="">扩展阅读</a><a href="tools.html" class="">工具与实验</a><a href="study.html" class="">学习记录</a></nav>
+  <nav class="topnav"><a href="index.html" class="on">概览</a><a href="modules.html" class="">知识模块</a><a href="problems.html" class="">全部题目</a><a href="labs.html" class="">微架构实验室</a><a href="tools.html" class="">性能分析工具</a><a href="reading.html" class="">扩展阅读</a><a href="study.html" class="">学习记录</a></nav>
   <div class="searchbox">
     <input id="q" type="search" aria-label="全文搜索" placeholder="全文搜索 / 代码 / 指标…" autocomplete="off">
     <div id="results"></div>
@@ -32,7 +32,8 @@
     <a href="index.html#overview">题目总览</a>
     <a href="index.html#modules">知识模块</a>
     <a href="index.html#reading">扩展阅读</a>
-    <a href="tools.html" class="">工具与实验</a>
+    <a href="labs.html">微架构实验室</a>
+    <a href="tools.html" class="">性能分析工具</a>
     <a href="study.html" class="">学习记录</a>
   </div>
 </details>
@@ -166,7 +167,7 @@
   <li>再按模块进入对应的<strong>题目</strong>：先读题面与约束，自己想一想瓶颈在哪。</li>
   <li>最后对照<strong>优化报告</strong>：先看“瓶颈定位”，再看“关键改动”，最后看“常见误区”。</li>
 </ol>
-<div class="callout"><a href="tools.html">工具与实验</a> 提供实测指南与可调参数的教学模型。编程题可复制到本地验证，在线提交和 ChampSim 仿真请访问 <a href="https://www.leetcpu.com/">原站</a>。</div>
+<div class="callout"><a href="labs.html">微架构实验室</a> 提供逐步对照实验，<a href="tools.html">性能分析工具</a> 帮你在本机验证。编程题可复制到本地验证，在线提交和 ChampSim 仿真请访问 <a href="https://www.leetcpu.com/">原站</a>。</div>
 
 <h2 id="overview">题目总览</h2>
 <p class="sub">共 40 题。点击标题进入题目页与优化报告。</p>
@@ -190,6 +191,7 @@
 </footer>
 <script src="assets/search.js"></script>
 <script src="assets/app.js"></script>
+
 
 </body>
 </html>

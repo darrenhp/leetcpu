@@ -1,15 +1,26 @@
-<h1>工具与实验</h1>
-<p class="lead">先选一个性能问题，再用真实程序验证。四篇指南共用一份 C 程序，下面三个实验在浏览器内运行，展示简化模型的预测。</p>
+<h1>性能分析工具</h1>
+<p class="lead">先确认工作量和结果，再选取计数器、热点采样或模拟器。想直接观察处理器内部状态，可进入<a href="labs.html">微架构实验室</a>。</p>
 <div class="grid g2 guides">
 <a class="card" href="reading/benchmark-practice.html"><h3>01　结果可信么？</h3><p>下载测试程序，固定工作量和 CPU，比较重复测量的分布。</p><code>taskset · time</code></a>
 <a class="card" href="reading/perf-practice.html"><h3>02　时间花在哪里？</h3><p>先统计计数器，再采样到函数与指令。</p><code>perf stat · record · report</code></a>
 <a class="card" href="reading/topdown-practice.html"><h3>03　流水线为何停顿？</h3><p>按槽位拆分瓶颈，设计只改一个条件的对照实验。</p><code>perf stat --topdown</code></a>
 <a class="card" href="reading/assembly-practice.html"><h3>04　编译器做了什么？</h3><p>读向量化报告，核对真实二进制与标量尾循环。</p><code>GCC · objdump</code></a>
 </div>
-<p><a href="assets/scan.c" download>下载 scan.c</a>　·　<a href="#cache">缓存映射</a>　·　<a href="#branch">分支预测</a>　·　<a href="#roof">Roofline</a></p>
+<h2>准备对照程序</h2>
+<p>下载 <a href="assets/scan.c" download>scan.c</a> 和 <a href="assets/probe.c" download>probe.c</a>。在同一目录编译，确认每组输出一致后再比较耗时。下方命令按各平台独立运行。</p>
+<div class="commands">
+<code>cc -O3 -g -fno-omit-frame-pointer scan.c -o scan</code>
+<code>cc -O2 -g -std=c11 -pthread probe.c -o probe</code>
+<code>./scan</code>
+<code>./probe linear &amp;&amp; ./probe shuffle</code>
+<code>./probe share &amp;&amp; ./probe pad</code>
+</div>
+<p class="sub">scan 输出 6584622808884。linear 与 shuffle 顺序或乱序读取相同的 128 MiB 区域中的采样点，均输出 2139095040。share 与 pad 分别让两个线程更新相邻和间隔 64 B 的原子计数器，均输出 20000000。</p>
+<h2>按问题选择工具</h2>
+<!-- GUIDES -->
 <h2>常用命令速查</h2>
 <p>在 Linux 上进入源码目录，先执行第一行。每行命令可单独复制，硬件事件支持情况以本机为准。</p>
-<div id="commands">
+<div class="commands">
 <code>gcc -O3 -g -fno-omit-frame-pointer scan.c -o scan</code>
 <code>perf list</code>
 <code>perf stat -r 5 -e cycles,instructions ./scan</code>
@@ -18,6 +29,8 @@
 <code>perf annotate --stdio -s scan</code>
 <code>objdump -d -S --disassemble=scan ./scan</code>
 </div>
+<h2>快速估算</h2>
+<p>以下保留基础计算器。需要逐步回放或 A/B 对照时，请进入<a href="labs.html">完整实验室</a>。</p>
 <section class="lab" id="cache">
 <h2>缓存映射与组冲突</h2>
 <p>从地址 0 开始，每次按步长读取一个字节，重复相同序列两轮。冷启动，64 B 行，按行号取模选组，组内 LRU 替换，无预取。试着把步长从 4096 改为 4160。</p>

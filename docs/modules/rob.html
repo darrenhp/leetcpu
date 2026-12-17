@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6feb'/><text x='16' y='23' font-size='19' font-family='monospace' fill='white' text-anchor='middle'>C</text></svg>">
 </head>
-<body data-root="../">
+<body data-root="../" data-page="modules">
 <header class="topbar">
   <a class="brand" href="../index.html"><span class="dot">C</span>LeetCPU 中文站</a>
-  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="on">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../reading.html" class="">扩展阅读</a><a href="../tools.html" class="">工具与实验</a><a href="../study.html" class="">学习记录</a></nav>
+  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="on">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../labs.html" class="">微架构实验室</a><a href="../tools.html" class="">性能分析工具</a><a href="../reading.html" class="">扩展阅读</a><a href="../study.html" class="">学习记录</a></nav>
   <div class="searchbox">
     <input id="q" type="search" aria-label="全文搜索" placeholder="全文搜索 / 代码 / 指标…" autocomplete="off">
     <div id="results"></div>
@@ -32,7 +32,8 @@
     <a href="../index.html#overview">题目总览</a>
     <a href="../index.html#modules">知识模块</a>
     <a href="../index.html#reading">扩展阅读</a>
-    <a href="../tools.html" class="">工具与实验</a>
+    <a href="../labs.html">微架构实验室</a>
+    <a href="../tools.html" class="">性能分析工具</a>
     <a href="../study.html" class="">学习记录</a>
   </div>
 </details>
@@ -175,7 +176,7 @@
 <table><thead><tr><th>题目</th><th style='width:64px'>难度</th><th>解题线索</th></tr></thead><tbody><tr><td><a href="../problems/bottleneck-triage.html">05 · 瓶颈会诊：一次修好三个问题</a></td><td><span class="badge hard">困难</span></td><td>访存跨行、分支随机、冗余依赖 —— 三处病灶需要同时处理。</td></tr><tr><td><a href="../problems/single-bottleneck-rob.html">25 · ROB 与并发未命中</a></td><td><span class="badge medium">中等</span></td><td>最多多少条未命中在途？仅将 ROB 翻倍有用吗？</td></tr><tr><td><a href="../problems/perf-diagnosis.html">40 · IPC 降了，程序却更快</a></td><td><span class="badge hard">困难</span></td><td>计算两版 IPC、Branch MPKI 和加速比。下一步测什么？</td></tr></tbody></table>
 
 <h2 id="reading">扩展阅读</h2><p class="sub">与本模块相关的专题长文。</p><table><thead><tr><th style="width:240px">文章</th><th style="width:96px">日期</th><th>摘要</th></tr></thead><tbody><tr><td><a href="../reading/rob-out-of-order-complete-guide.html">ROB 与乱序执行完全指南：一次瓶颈会诊的完整拆解</a></td><td class="sub">2026-09-14</td><td>用一道&quot;三重瓶颈&quot;题目建立 ROB 占用率 × IPC × 分支误预测时占用 的三指标诊断框架；讲清 ROB、调度队列、物理寄存器堆与 Load/Store Queue 的分工；再从 Tomasulo 与 Smith-Pleszkun 走到 Lion Cove、Zen 5、Neoverse V2 与 Apple M 系列的真实参数对比。</td></tr><tr><td><a href="../reading/perf-practice.html">Linux perf：从整段计数到热点指令</a></td><td class="sub">2026-12-18</td><td>用 perf stat、record、report 和 annotate 验证一次优化，区分事件总量、密度与采样占比。</td></tr><tr><td><a href="../reading/topdown-practice.html">Top-Down：用流水线槽位定位瓶颈</a></td><td class="sub">2026-12-18</td><td>从四类槽位比例出发，区分错误推测、前端供给和后端压力，用反例校验归因。</td></tr></tbody></table>
-</main>
+<div class="lab-links"><b>关联实验</b><a href="../labs/ooo.html">乱序执行与 ROB</a><a href="../labs/performance.html">综合性能建模</a><a href="../tools.html#mca">实测工具 →</a></div></main>
 <aside class="toc"><h4>本页目录</h4><a href="#concepts">概念讲解</a><a href="#c1">ROB 如何工作</a><a href="#c2">如何读 ROB 占用率</a><a href="#c3">用 ROB 指标定位瓶颈</a><a href="#metrics">关键指标</a><a href="#problems">配套题目</a><a href="#reading">扩展阅读</a></aside>
 </div>
 <footer>
@@ -184,6 +185,7 @@
 </footer>
 <script src="../assets/search.js"></script>
 <script src="../assets/app.js"></script>
+
 
 </body>
 </html>

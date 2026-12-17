@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>流水线与冒险 · LeetCPU 中文站</title>
+<meta name="description" content="一条相关指令在什么时候可以读到前一条的结果？">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6feb'/><text x='16' y='23' font-size='19' font-family='monospace' fill='white' text-anchor='middle'>C</text></svg>">
+</head>
+<body data-root="../" data-page="labs">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="dot">C</span>LeetCPU 中文站</a>
+  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../labs.html" class="on">微架构实验室</a><a href="../tools.html" class="">性能分析工具</a><a href="../reading.html" class="">扩展阅读</a><a href="../study.html" class="">学习记录</a></nav>
+  <div class="searchbox">
+    <input id="q" type="search" aria-label="全文搜索" placeholder="全文搜索 / 代码 / 指标…" autocomplete="off">
+    <div id="results"></div>
+  </div>
+  <button class="iconbtn" data-theme-toggle title="切换明暗主题">◐</button>
+</header>
+<div class="wrap">
+  <nav class="sidebar"><a class="side-title" href="../labs.html">全部实验</a><a href="../labs/cache.html" class="">01　Cache 与缓存缺失</a><a href="../labs/tlb.html" class="">02　TLB 与地址转换</a><a href="../labs/branch.html" class="">03　分支预测与恢复</a><a href="../labs/pipeline.html" class="on">04　流水线与冒险</a><a href="../labs/ooo.html" class="">05　乱序执行与 ROB</a><a href="../labs/ilp.html" class="">06　依赖链与执行端口</a><a href="../labs/memory.html" class="">07　内存并行与 DRAM</a><a href="../labs/coherence.html" class="">08　MESI 与多核一致性</a><a href="../labs/simd.html" class="">09　SIMD 与数据布局</a><a href="../labs/performance.html" class="">10　综合性能建模</a></nav>
+  <main><a class="crumb" href="../labs.html">← 微架构实验室</a>
+<h1>流水线与冒险</h1>
+<p class="lead">一条相关指令在什么时候可以读到前一条的结果？</p>
+<div id="workbench" data-lab="pipeline">
+<nav class="case-list"><a id="case-1" href="#case-1" data-task="跟踪连续两次读取刚写入寄存器的指令，对比旁路开关。">1　RAW 冒险</a><a id="case-2" href="#case-2" data-task="加载结果在 M 结束才可用，记录 D 级等待周期。">2　加载后使用</a><a id="case-3" href="#case-3" data-task="找到 BR 到达 E 的周期，观察 F 和 D 中的工作如何作废。">3　分支冲刷</a><a id="case-4" href="#case-4" data-task="把独立运算移到加载和消费者之间，观察总周期。">4　调度填空</a></nav>
+<p id="task">跟踪连续两次读取刚写入寄存器的指令，对比旁路开关。</p>
+<fieldset id="transport">
+  <button id="first">起点</button><button id="back">后退</button>
+  <button id="play">播放</button><button id="next">单步</button><button id="last">终点</button>
+  <input type="range" aria-label="观察步骤" min="1" id="position"><output id="counter"></output>
+  <select aria-label="播放速率" id="speed"><option value="1000">1 步/秒</option><option value="333" selected>3 步/秒</option><option value="100">10 步/秒</option><option value="25">40 步/秒</option></select>
+</fieldset>
+<div class="options"><span>初始显示最终结果，播放从第 1 步开始。较短的一侧停在终点。</span>
+<button id="copy-settings">复制 A 到 B</button><button id="reset">恢复预设</button></div>
+<div role="alert" id="warning"></div>
+<noscript>启用 JavaScript 后可操作实验。</noscript>
+<div class="comparisons"><section class="compare side-a">
+      <details><summary><b>A</b> 调整参数 <span id="diff-0"></span></summary>
+      <form id="form-a" class="controls"></form></details>
+      <div id="view-0"></div></section><section class="compare side-b">
+      <details><summary><b>B</b> 调整参数 <span id="diff-1"></span></summary>
+      <form id="form-b" class="controls"></form></details>
+      <div id="view-1"></div></section></div>
+</div>
+
+<h2>如何读图</h2>
+<p>单发射顺序五级流水线。F 取指、D 译码、E 执行、M 访存、W 写回。允许同周期先写后读。BR 表示已知误预测，在 E 级末清空两个年轻槽位，输入列出正确路径，冲刷后从正确路径重新取指。</p><p>每行一条指令，或用分号分隔。寄存器为 R0 到 R15。支持 <code>LD R1,[A]</code>、<code>ST [B],R2</code>、<code>ADD R2,R1,R3</code>、SUB、MUL。流水线还支持 BR。方括号中的名称表示内存地址。</p>
+<h2>继续验证</h2><div class="lab-links"><a href="../modules/frontend.html">前端与指令缓存</a><a href="../tools.html#asm">汇编、向量化与流水线</a><a href="../reading/frontend-and-instruction-cache.html">前端与指令缓存：为什么过度展开反而更慢</a><a href="../problems/loop-unroll-uop-cache.html">循环展开与微指令缓存</a><a href="../problems/bottleneck-triage.html">瓶颈会诊：一次修好三个问题</a></div></main>
+
+</div>
+<footer>
+  本站为 <a href="https://www.leetcpu.com/">leetcpu.com</a> 课程与题目的中文整理版，
+  原站编程题与代码版权归原作者所有。分析题、中文解析与交互实验由本站补充，仅供学习交流。
+</footer>
+<script src="../assets/search.js"></script>
+<script src="../assets/app.js"></script>
+
+<script src="../assets/models.js"></script><script src="../assets/lab-view.js"></script>
+</body>
+</html>

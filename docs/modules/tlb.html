@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6feb'/><text x='16' y='23' font-size='19' font-family='monospace' fill='white' text-anchor='middle'>C</text></svg>">
 </head>
-<body data-root="../">
+<body data-root="../" data-page="modules">
 <header class="topbar">
   <a class="brand" href="../index.html"><span class="dot">C</span>LeetCPU 中文站</a>
-  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="on">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../reading.html" class="">扩展阅读</a><a href="../tools.html" class="">工具与实验</a><a href="../study.html" class="">学习记录</a></nav>
+  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="on">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../labs.html" class="">微架构实验室</a><a href="../tools.html" class="">性能分析工具</a><a href="../reading.html" class="">扩展阅读</a><a href="../study.html" class="">学习记录</a></nav>
   <div class="searchbox">
     <input id="q" type="search" aria-label="全文搜索" placeholder="全文搜索 / 代码 / 指标…" autocomplete="off">
     <div id="results"></div>
@@ -32,7 +32,8 @@
     <a href="../index.html#overview">题目总览</a>
     <a href="../index.html#modules">知识模块</a>
     <a href="../index.html#reading">扩展阅读</a>
-    <a href="../tools.html" class="">工具与实验</a>
+    <a href="../labs.html">微架构实验室</a>
+    <a href="../tools.html" class="">性能分析工具</a>
     <a href="../study.html" class="">学习记录</a>
   </div>
 </details>
@@ -175,7 +176,7 @@
 <table><thead><tr><th>题目</th><th style='width:64px'>难度</th><th>解题线索</th></tr></thead><tbody><tr><td><a href="../problems/gather-reorder-cache-clustering.html">19 · 聚集重排：按页聚簇访问</a></td><td><span class="badge medium">中等</span></td><td>用计数排序把随机索引按页分组，让访存在物理页上聚集。</td></tr><tr><td><a href="../problems/huge-page-benefit.html">26 · 大页收益判定</a></td><td><span class="badge medium">中等</span></td><td>两种页大小下的稳态命中率各是多少？</td></tr></tbody></table>
 
 <h2 id="reading">扩展阅读</h2><p class="sub">与本模块相关的专题长文。</p><table><thead><tr><th style="width:240px">文章</th><th style="width:96px">日期</th><th>摘要</th></tr></thead><tbody><tr><td><a href="../reading/tlb-address-translation-guide.html">TLB 与地址转换：从一次聚集重排说起</a></td><td class="sub">2026-09-14</td><td>把随机聚集访问按页重排后变快，提升的往往不只是 cache 命中率。本文从可推导的数字出发，讲清页表遍历、多级 TLB、大页与虚拟化两层转换的真实代价，并对比 Intel、AMD、ARM、Apple 四家当前处理器。</td></tr></tbody></table>
-</main>
+<div class="lab-links"><b>关联实验</b><a href="../labs/tlb.html">TLB 与地址转换</a><a href="../tools.html#tlb">实测工具 →</a></div></main>
 <aside class="toc"><h4>本页目录</h4><a href="#concepts">概念讲解</a><a href="#c1">为什么 TLB 重要</a><a href="#c2">什么导致 TLB 未命中</a><a href="#c3">如何降低 TLB 压力</a><a href="#metrics">关键指标</a><a href="#problems">配套题目</a><a href="#reading">扩展阅读</a></aside>
 </div>
 <footer>
@@ -184,6 +185,7 @@
 </footer>
 <script src="../assets/search.js"></script>
 <script src="../assets/app.js"></script>
+
 
 </body>
 </html>

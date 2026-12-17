@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6feb'/><text x='16' y='23' font-size='19' font-family='monospace' fill='white' text-anchor='middle'>C</text></svg>">
 </head>
-<body data-root="../">
+<body data-root="../" data-page="modules">
 <header class="topbar">
   <a class="brand" href="../index.html"><span class="dot">C</span>LeetCPU 中文站</a>
-  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="on">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../reading.html" class="">扩展阅读</a><a href="../tools.html" class="">工具与实验</a><a href="../study.html" class="">学习记录</a></nav>
+  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="on">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../labs.html" class="">微架构实验室</a><a href="../tools.html" class="">性能分析工具</a><a href="../reading.html" class="">扩展阅读</a><a href="../study.html" class="">学习记录</a></nav>
   <div class="searchbox">
     <input id="q" type="search" aria-label="全文搜索" placeholder="全文搜索 / 代码 / 指标…" autocomplete="off">
     <div id="results"></div>
@@ -32,7 +32,8 @@
     <a href="../index.html#overview">题目总览</a>
     <a href="../index.html#modules">知识模块</a>
     <a href="../index.html#reading">扩展阅读</a>
-    <a href="../tools.html" class="">工具与实验</a>
+    <a href="../labs.html">微架构实验室</a>
+    <a href="../tools.html" class="">性能分析工具</a>
     <a href="../study.html" class="">学习记录</a>
   </div>
 </details>
@@ -175,7 +176,7 @@
 <table><thead><tr><th>题目</th><th style='width:64px'>难度</th><th>解题线索</th></tr></thead><tbody><tr><td><a href="../problems/loop-unroll-uop-cache.html">23 · 循环展开与微指令缓存</a></td><td><span class="badge medium">中等</span></td><td>展开 4、100、3000 倍时，循环分别能在哪一级完整驻留？</td></tr></tbody></table>
 
 <h2 id="reading">扩展阅读</h2><p class="sub">与本模块相关的专题长文。</p><table><thead><tr><th style="width:240px">文章</th><th style="width:96px">日期</th><th>摘要</th></tr></thead><tbody><tr><td><a href="../reading/frontend-and-instruction-cache.html">前端与指令缓存：为什么过度展开反而更慢</a></td><td class="sub">2026-09-14</td><td>循环展开能抬高 ILP，但展开倍数越过某个拐点后，循环体会依次撑爆 loop buffer、uop cache 与 L1 指令缓存，前端从&quot;透明&quot;变成新瓶颈。本文设计一个可复现的展开倍数实验，给出三条硬阈值的手算方法，并横向对比 Intel、AMD、ARM、Apple 四家 2024 年前后的前端参数。</td></tr></tbody></table>
-</main>
+<div class="lab-links"><b>关联实验</b><a href="../labs/pipeline.html">流水线与冒险</a><a href="../tools.html#asm">实测工具 →</a></div></main>
 <aside class="toc"><h4>本页目录</h4><a href="#concepts">概念讲解</a><a href="#c1">前端做什么</a><a href="#c2">为什么会发生前端停顿</a><a href="#c3">如何改善</a><a href="#metrics">关键指标</a><a href="#problems">配套题目</a><a href="#reading">扩展阅读</a></aside>
 </div>
 <footer>
@@ -184,6 +185,7 @@
 </footer>
 <script src="../assets/search.js"></script>
 <script src="../assets/app.js"></script>
+
 
 </body>
 </html>

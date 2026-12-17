@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MESI 与多核一致性 · LeetCPU 中文站</title>
+<meta name="description" content="两个线程没有写同一变量，为什么还会相互失效？">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6feb'/><text x='16' y='23' font-size='19' font-family='monospace' fill='white' text-anchor='middle'>C</text></svg>">
+</head>
+<body data-root="../" data-page="labs">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="dot">C</span>LeetCPU 中文站</a>
+  <nav class="topnav"><a href="../index.html" class="">概览</a><a href="../modules.html" class="">知识模块</a><a href="../problems.html" class="">全部题目</a><a href="../labs.html" class="on">微架构实验室</a><a href="../tools.html" class="">性能分析工具</a><a href="../reading.html" class="">扩展阅读</a><a href="../study.html" class="">学习记录</a></nav>
+  <div class="searchbox">
+    <input id="q" type="search" aria-label="全文搜索" placeholder="全文搜索 / 代码 / 指标…" autocomplete="off">
+    <div id="results"></div>
+  </div>
+  <button class="iconbtn" data-theme-toggle title="切换明暗主题">◐</button>
+</header>
+<div class="wrap">
+  <nav class="sidebar"><a class="side-title" href="../labs.html">全部实验</a><a href="../labs/cache.html" class="">01　Cache 与缓存缺失</a><a href="../labs/tlb.html" class="">02　TLB 与地址转换</a><a href="../labs/branch.html" class="">03　分支预测与恢复</a><a href="../labs/pipeline.html" class="">04　流水线与冒险</a><a href="../labs/ooo.html" class="">05　乱序执行与 ROB</a><a href="../labs/ilp.html" class="">06　依赖链与执行端口</a><a href="../labs/memory.html" class="">07　内存并行与 DRAM</a><a href="../labs/coherence.html" class="on">08　MESI 与多核一致性</a><a href="../labs/simd.html" class="">09　SIMD 与数据布局</a><a href="../labs/performance.html" class="">10　综合性能建模</a></nav>
+  <main><a class="crumb" href="../labs.html">← 微架构实验室</a>
+<h1>MESI 与多核一致性</h1>
+<p class="lead">两个线程没有写同一变量，为什么还会相互失效？</p>
+<div id="workbench" data-lab="coherence">
+<nav class="case-list"><a id="case-1" href="#case-1" data-task="第一次读取得 E，第二个核加入后观察两份副本。">1　共享读取</a><a id="case-2" href="#case-2" data-task="共享者写入时，哪些核心要丢弃副本？">2　写入失效</a><a id="case-3" href="#case-3" data-task="比较地址 0 和 8、0 和 64 的写入流量。">3　伪共享与填充</a><a id="case-4" href="#case-4" data-task="比较 MESI 与 MOESI 中读到其他核脏行后的写回次数。">4　脏行转发</a></nav>
+<p id="task">第一次读取得 E，第二个核加入后观察两份副本。</p>
+<fieldset id="transport">
+  <button id="first">起点</button><button id="back">后退</button>
+  <button id="play">播放</button><button id="next">单步</button><button id="last">终点</button>
+  <input type="range" aria-label="观察步骤" min="1" id="position"><output id="counter"></output>
+  <select aria-label="播放速率" id="speed"><option value="1000">1 步/秒</option><option value="333" selected>3 步/秒</option><option value="100">10 步/秒</option><option value="25">40 步/秒</option></select>
+</fieldset>
+<div class="options"><span>初始显示最终结果，播放从第 1 步开始。较短的一侧停在终点。</span>
+<button id="copy-settings">复制 A 到 B</button><button id="reset">恢复预设</button></div>
+<div role="alert" id="warning"></div>
+<noscript>启用 JavaScript 后可操作实验。</noscript>
+<div class="comparisons"><section class="compare side-a">
+      <details><summary><b>A</b> 调整参数 <span id="diff-0"></span></summary>
+      <form id="form-a" class="controls"></form></details>
+      <div id="view-0"></div></section><section class="compare side-b">
+      <details><summary><b>B</b> 调整参数 <span id="diff-1"></span></summary>
+      <form id="form-b" class="controls"></form></details>
+      <div id="view-1"></div></section></div>
+</div>
+
+<h2>如何读图</h2>
+<p>格式为核心号、R/W、字节地址，如 0W8。三个核心使用 64 B 行，总线按序执行，每次操作展示一次稳定态转换。M 修改、E 独占、S 共享、I 无效、O 脏共享所有者。忽略瞬态、替换和网络时延。脏行转发次数不能直接等同于具体 PMU 的 HITM 计数。</p>
+<h2>继续验证</h2><div class="lab-links"><a href="../modules/cache.html">缓存层次</a><a href="../tools.html#c2c">伪共享与缓存行争用</a><a href="../reading/memory-order-and-lock-free.html">内存序与无锁编程：从缓存一致性到硬件底层</a><a href="../problems/false-sharing.html">两个计数器为何互相拖慢</a><a href="../problems/atomic-contention.html">热点原子计数器分片</a><a href="../problems/publish-acquire.html">发布数据需要什么内存序</a></div></main>
+
+</div>
+<footer>
+  本站为 <a href="https://www.leetcpu.com/">leetcpu.com</a> 课程与题目的中文整理版，
+  原站编程题与代码版权归原作者所有。分析题、中文解析与交互实验由本站补充，仅供学习交流。
+</footer>
+<script src="../assets/search.js"></script>
+<script src="../assets/app.js"></script>
+
+<script src="../assets/models.js"></script><script src="../assets/lab-view.js"></script>
+</body>
+</html>
